@@ -1,0 +1,28 @@
+# Authoring environment for the Simspace labs, based on
+# github.com/dockersamples/simspace-starter. Uses the prebuilt Simspace images
+# and mounts only ./labs, so you never need Node or the app source.
+#
+#   cd simspace
+#   docker compose up dev                 # live preview at http://localhost:5173
+#   docker compose run --rm validate      # validate labs (fails on errors)
+#
+# The starter's optional `pulse` analytics service is left out on purpose:
+# the published site makes no backend calls.
+
+name: dockerworkshop-simspace
+
+services:
+  dev:
+    image: ${SIMSPACE_AUTHORING_IMAGE:-dockersamples/simspace-authoring:latest}
+    command: npm run dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./labs:/usr/local/app/public/labs
+
+  validate:
+    image: ${SIMSPACE_AUTHORING_IMAGE:-dockersamples/simspace-authoring:latest}
+    profiles: ["tools"]
+    command: npm run validate-lab -- /labs
+    volumes:
+      - ./labs:/labs

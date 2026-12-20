@@ -1,0 +1,44 @@
+name: Simspace
+
+# Validates the simulated labs on every PR and push that touches them:
+#   1. Simspace's own validator (format, references, milestones, unmatched commands)
+#   2. Scenario tests (every supported command, every step, unsupported commands fail)
+#   3. site/simspace/ matches simspace/dist/, and the committed bundle in simspace/dist/ carries the same lab files as simspace/labs/
+#
+# Deployment is unchanged: Vercel serves the committed site/ directory, which
+# includes site/simspace/ (copied there by hooks/simspace.py on `mkdocs build`).
+on:
+  push:
+    branches: [main]
+    paths: ["simspace/**", "scripts/build-simspace.sh", "hooks/simspace.py", ".github/workflows/simspace.yml"]
+  pull_request:
+    paths: ["simspace/**", "scripts/build-simspace.sh", "hooks/simspace.py", ".github/workflows/simspace.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Checked first, against the committed files, before anything is rebuilt.
+      - name: site/simspace matches the committed simspace/dist
+        run: |
+          diff -r simspace/dist site/simspace \
+            || { echo "::error::site/simspace is out of date. Run mkdocs build and commit site/."; exit 1; }
+
+      - name: Validate labs, run scenario tests, build bundle
+        run: scripts/build-simspace.sh --test
+
+      - name: Committed bundle matches lab sources
+        run: |
+          git diff --exit-code -- simspace/dist/labs simspace/dist/labs.json simspace/dist/config.json \
+            || { echo "::error::simspace/dist is out of date. Run scripts/build-simspace.sh and commit simspace/dist/."; exit 1; }
+

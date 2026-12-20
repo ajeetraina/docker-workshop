@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{#
+  Learning-mode bar: Labspace | Simspace.
+
+  Rendered just below the header on every page, at every screen size.
+  - Labspace is this MkDocs site (the existing hands-on workshop).
+  - Simspace is the separate, browser-based simulation app served at /simspace/.
+
+  Everything else in base.html (header, sidebar, search, footer, SEO tags) is
+  inherited unchanged.
+#}
+{% block tabs %}
+  <nav class="dw-modes" aria-label="Learning mode">
+    <div class="md-grid dw-modes__inner">
+      <a class="dw-modes__link dw-modes__link--active" href="{{ base_url }}/" aria-current="page" title="Hands-on workshops on your own Docker setup">
+        Labspace
+      </a>
+      <span class="dw-modes__sep" aria-hidden="true">|</span>
+      <a class="dw-modes__link" href="{{ base_url }}/simspace/" title="Browser-based simulated labs. No Docker install needed.">
+        Simspace
+        <span class="dw-modes__badge">simulated</span>
+      </a>
+    </div>
+  </nav>
+  {{ super() }}
+{% endblock %}

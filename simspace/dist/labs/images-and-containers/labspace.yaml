@@ -1,0 +1,51 @@
+title: "Understanding Images and Containers (Simulated)"
+description: "See how one read-only image becomes many isolated containers. Simulated in your browser."
+version: "1.0.0"
+
+catalog:
+  title: "Understanding Images and Containers"
+  description: "Pull an image, look at its layers, and start two containers from it to see what they share and what they keep to themselves."
+  icon: layers
+  tags: ["Beginner", "Simulated"]
+  order: 2
+
+simulator: simulator.yaml
+
+terminals:
+  - id: host
+    title: Terminal (simulated)
+    icon: terminal
+
+sections:
+  - title: Introduction
+    contentPath: 00-intro.md
+  - title: Pull an image
+    contentPath: 01-pull.md
+    steps:
+      - id: pull-image
+        title: "Pull the nginx image"
+      - id: list-images
+        title: "List local images"
+  - title: Look inside the image
+    contentPath: 02-layers.md
+    steps:
+      - id: view-history
+        title: "View the image layers"
+  - title: One image, many containers
+    contentPath: 03-two-containers.md
+    steps:
+      - id: run-web1
+        title: "Start container web1"
+      - id: run-web2
+        title: "Start container web2 from the same image"
+      - id: list-containers
+        title: "List both running containers"
+  - title: Each container has its own files
+    contentPath: 04-isolation.md
+    steps:
+      - id: write-file
+        title: "Create a file inside web1"
+      - id: check-isolation
+        title: "Confirm web2 does not see the file"
+  - title: Next steps
+    contentPath: 05-next.md

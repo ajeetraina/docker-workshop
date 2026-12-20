@@ -1,0 +1,81 @@
+/* ============================================================
+   Learning modes: Labspace | Simspace
+   - top bar (overrides/main.html)
+   - homepage selector cards (docs/index.md, .dw-mode-cards)
+   Uses the theme's own blue palette variables.
+   ============================================================ */
+
+/* ── Top bar ── */
+.dw-modes {
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.dw-modes__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 0.8rem;
+  min-height: 2.2rem;
+  overflow-x: auto;
+}
+
+.dw-modes__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--md-primary-bg-color) !important;
+  opacity: 0.8;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.dw-modes__link:hover,
+.dw-modes__link:focus-visible {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dw-modes__link--active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.dw-modes__sep {
+  opacity: 0.5;
+  font-size: 0.75rem;
+}
+
+.dw-modes__badge {
+  font-size: 0.55rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* ── Homepage selector cards ── */
+.md-typeset .dw-mode-cards {
+  margin: 1rem 0 1.5rem;
+}
+
+.md-typeset .dw-mode-cards .dw-mode-tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: var(--md-accent-fg-color--transparent);
+  color: var(--md-accent-fg-color);
+  vertical-align: middle;
+}

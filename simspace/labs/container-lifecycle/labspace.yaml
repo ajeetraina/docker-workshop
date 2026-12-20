@@ -1,0 +1,47 @@
+title: "Docker Container Lifecycle (Simulated)"
+description: "Take one container through create, start, stop, restart and remove. Simulated in your browser."
+version: "1.0.0"
+
+catalog:
+  title: "Docker Container Lifecycle"
+  description: "Move a container through every state: created, running, exited and removed. Learn why Docker refuses to remove a running container."
+  icon: autorenew
+  tags: ["Beginner", "Simulated"]
+  order: 3
+
+simulator: simulator.yaml
+
+terminals:
+  - id: host
+    title: Terminal (simulated)
+    icon: terminal
+
+sections:
+  - title: Introduction
+    contentPath: 00-intro.md
+  - title: Create a container
+    contentPath: 01-create.md
+    steps:
+      - id: create-container
+        title: "Create the container without starting it"
+  - title: Start it
+    contentPath: 02-start.md
+    steps:
+      - id: start-container
+        title: "Start the created container"
+  - title: Stop and restart it
+    contentPath: 03-stop.md
+    steps:
+      - id: stop-container
+        title: "Stop the running container"
+      - id: restart-container
+        title: "Start the stopped container again"
+  - title: Remove it
+    contentPath: 04-remove.md
+    steps:
+      - id: remove-blocked
+        title: "See Docker refuse to remove a running container"
+      - id: remove-container
+        title: "Stop and remove the container"
+  - title: Next steps
+    contentPath: 05-next.md

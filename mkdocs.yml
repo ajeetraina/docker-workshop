@@ -216,6 +216,11 @@ nav:
     - "Bonus: Compose to Kubernetes with Compose Bridge": kubernetes-101/compose-bridge.md
     - "Bonus: Talk to Your Model & Wrap-Up": kubernetes-101/genai-on-kubernetes.md
 
+# Hooks
+# Copies the prebuilt Simspace app (simspace/dist/) to site/simspace/ after each build.
+hooks:
+  - hooks/simspace.py
+
 # Markdown extensions
 markdown_extensions:
   - admonition
@@ -232,6 +237,7 @@ markdown_extensions:
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
   features:
     - navigation.sections
@@ -253,3 +259,4 @@ extra_css:
   - css/styles.css
   - css/dark-mode.css
   - css/sidebar.css
+  - css/learning-modes.css

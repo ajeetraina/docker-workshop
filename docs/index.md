@@ -3,6 +3,28 @@
 A hands-on, workshop covering the full Docker developer experience - from inner-loop workflows and containerization basics all the way to AI agents, MCP servers, security hardening, and Sandboxing.
 
 
+## Choose how you want to learn
+
+<div class="grid cards dw-mode-cards" markdown>
+
+-   🛠️ __Labspace__ <span class="dw-mode-tag">hands-on</span>
+
+    ---
+
+    Real hands-on workshops using Docker, containers and development tools.
+
+    [Explore Labspace →](#whats-covered)
+
+-   🖥️ __Simspace__ <span class="dw-mode-tag">simulated</span>
+
+    ---
+
+    Learn Docker concepts through interactive browser-based simulations.
+
+    [Explore Simspace →](simspace/)
+
+</div>
+
 ## 🗺️ What's Covered
 
 Pick any track and go - each card links to that track's starting point.

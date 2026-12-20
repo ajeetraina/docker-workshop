@@ -1,0 +1,376 @@
+version: "2.0"
+
+metadata:
+  id: images-and-containers
+  title: "Understanding Images and Containers"
+  summary: "Pull an image, view its layers, start two containers from it, and see that each keeps its own writable layer. Simulated."
+  authors: ["Docker Workshop"]
+
+objectives:
+  - "Pull an image from Docker Hub and list local images"
+  - "Explain that an image is a stack of read-only layers"
+  - "Start several containers from one image"
+  - "Show that each container has its own writable layer"
+
+settings:
+  pace:
+    pull: 700
+
+state:
+  nginx:
+    pulled: false
+  web1:
+    running: false
+    hasFile: false
+  web2:
+    running: false
+
+defaults:
+  unmatched:
+    stderr:
+      - "simspace: this command is not part of this simulated lab."
+      - "Supported here: docker pull nginx, docker images, docker image history nginx,"
+      - "docker run -d --name web1|web2 nginx, docker ps, docker exec web1|web2 ..., ls, cat"
+    exit: 127
+
+scenarios:
+  # ── docker pull ─────────────────────────────────────────────────────────────
+  - id: pull-nginx
+    completes: pull-image
+    when:
+      command: docker pull
+      args:
+        0: { oneOf: ["nginx", "nginx:latest"] }
+      state: { nginx.pulled: false }
+    then:
+      state: { nginx.pulled: true }
+      output:
+        - "Using default tag: latest"
+        - "latest: Pulling from library/nginx"
+        - { text: "d107e437f729: Pull complete", delay: pull }
+        - { text: "cb497a329a81: Pull complete", delay: pull }
+        - { text: "f1c4d397f477: Pull complete", delay: short }
+        - { text: "f72106e86507: Pull complete", delay: short }
+        - { text: "899c83fc198b: Pull complete", delay: short }
+        - { text: "a785b80f5a67: Pull complete", delay: short }
+        - { text: "6c50e4e0c439: Pull complete", delay: short }
+        - "Digest: sha256:5ed8fcc66f4ed123c1b2560ed708dc148755b6e4cbd8b943fab094f2c6bfa91e"
+        - "Status: Downloaded newer image for nginx:latest"
+        - "docker.io/library/nginx:latest"
+
+  - id: pull-nginx-cached
+    completes: pull-image
+    when:
+      command: docker pull
+      args:
+        0: { oneOf: ["nginx", "nginx:latest"] }
+      state: { nginx.pulled: true }
+    then:
+      output:
+        - "Using default tag: latest"
+        - "latest: Pulling from library/nginx"
+        - "Digest: sha256:5ed8fcc66f4ed123c1b2560ed708dc148755b6e4cbd8b943fab094f2c6bfa91e"
+        - "Status: Image is up to date for nginx:latest"
+        - "docker.io/library/nginx:latest"
+
+  - id: pull-other
+    when:
+      command: docker pull
+    then:
+      stderr:
+        - "simspace: this lab only simulates 'docker pull nginx'."
+      exit: 1
+
+  # ── docker images ───────────────────────────────────────────────────────────
+  - id: images-nginx
+    completes: list-images
+    when:
+      command: docker images
+      state: { nginx.pulled: true }
+    then:
+      output:
+        - "REPOSITORY   TAG       IMAGE ID       CREATED      SIZE"
+        - "nginx        latest    a830707172e8   2 weeks ago  192MB"
+
+  - id: images-empty
+    when:
+      command: docker images
+    then:
+      output:
+        - "REPOSITORY   TAG       IMAGE ID   CREATED   SIZE"
+        - "(No images yet. Run 'docker pull nginx' first.)"
+
+  # `docker image ls` is the newer spelling of `docker images`.
+  - id: image-ls-nginx
+    completes: list-images
+    when:
+      command: docker image ls
+      state: { nginx.pulled: true }
+    then:
+      output:
+        - "REPOSITORY   TAG       IMAGE ID       CREATED      SIZE"
+        - "nginx        latest    a830707172e8   2 weeks ago  192MB"
+
+  - id: image-ls-empty
+    when:
+      command: docker image ls
+    then:
+      output:
+        - "REPOSITORY   TAG       IMAGE ID   CREATED   SIZE"
+
+  # ── docker image history ────────────────────────────────────────────────────
+  - id: history-nginx
+    completes: view-history
+    when:
+      command: docker image history
+      args:
+        0: { oneOf: ["nginx", "nginx:latest"] }
+      state: { nginx.pulled: true }
+    then:
+      output:
+        - "IMAGE          CREATED       CREATED BY                                      SIZE      COMMENT"
+        - "a830707172e8   2 weeks ago   CMD [\"nginx\" \"-g\" \"daemon off;\"]                0B        buildkit.dockerfile.v0"
+        - "<missing>      2 weeks ago   STOPSIGNAL SIGQUIT                              0B        buildkit.dockerfile.v0"
+        - "<missing>      2 weeks ago   EXPOSE map[80/tcp:{}]                           0B        buildkit.dockerfile.v0"
+        - "<missing>      2 weeks ago   ENTRYPOINT [\"/docker-entrypoint.sh\"]            0B        buildkit.dockerfile.v0"
+        - "<missing>      2 weeks ago   COPY 30-tune-worker-processes.sh /docker-ent…   4.62kB    buildkit.dockerfile.v0"
+        - "<missing>      2 weeks ago   COPY docker-entrypoint.sh / # buildkit          1.62kB    buildkit.dockerfile.v0"
+        - "<missing>      2 weeks ago   RUN /bin/sh -c set -x && groupadd --system …    112MB     buildkit.dockerfile.v0"
+        - "<missing>      2 weeks ago   ENV NGINX_VERSION=1.29.4                        0B        buildkit.dockerfile.v0"
+        - "<missing>      3 weeks ago   # debian.sh --arch 'amd64' out/ 'trixie' '@1…   78.6MB    debuerreotype 0.17"
+
+  - id: history-not-pulled
+    when:
+      command: docker image history
+      args:
+        0: { oneOf: ["nginx", "nginx:latest"] }
+    then:
+      stderr:
+        - "Error response from daemon: No such image: nginx:latest"
+        - "(Run 'docker pull nginx' first.)"
+      exit: 1
+
+  - id: history-other
+    when:
+      command: docker image history
+    then:
+      stderr:
+        - "simspace: this lab only simulates 'docker image history nginx'."
+      exit: 1
+
+  # ── docker run -d --name web1|web2 nginx ────────────────────────────────────
+  - id: run-web1-exists
+    when:
+      command: docker run
+      args: { name: "web1" }
+      state: { web1.running: true }
+    then:
+      stderr:
+        - "docker: Error response from daemon: Conflict. The container name \"/web1\" is already in use by container \"4c9e1f0a7b3d\"."
+        - "You have to remove (or rename) that container to be able to reuse that name."
+      exit: 125
+
+  - id: run-web2-exists
+    when:
+      command: docker run
+      args: { name: "web2" }
+      state: { web2.running: true }
+    then:
+      stderr:
+        - "docker: Error response from daemon: Conflict. The container name \"/web2\" is already in use by container \"9a2d6e5b1c8f\"."
+        - "You have to remove (or rename) that container to be able to reuse that name."
+      exit: 125
+
+  - id: run-web1
+    completes: run-web1
+    when:
+      command: docker run
+      args:
+        -d: true
+        --name: "web1"
+        0: { oneOf: ["nginx", "nginx:latest"] }
+      state: { nginx.pulled: true }
+    then:
+      state: { web1.running: true }
+      output:
+        - "4c9e1f0a7b3d52e8a61c0f9d2b7e4a13c58d6f20b9e7a1c4d3f8e2b5a6c9d0e1"
+
+  - id: run-web2
+    completes: run-web2
+    when:
+      command: docker run
+      args:
+        -d: true
+        --name: "web2"
+        0: { oneOf: ["nginx", "nginx:latest"] }
+      state: { nginx.pulled: true }
+    then:
+      state: { web2.running: true }
+      output:
+        - "9a2d6e5b1c8f47a03e6d2c9b1f5a8e7d40c3b6a9f2e1d8c7b5a4f3e2d1c0b9a8"
+
+  # Not pulled yet: docker run pulls automatically, like real Docker.
+  - id: run-web1-autopull
+    completes: run-web1
+    when:
+      command: docker run
+      args:
+        -d: true
+        --name: "web1"
+        0: { oneOf: ["nginx", "nginx:latest"] }
+    then:
+      state:
+        nginx.pulled: true
+        web1.running: true
+      output:
+        - "Unable to find image 'nginx:latest' locally"
+        - { text: "latest: Pulling from library/nginx", delay: short }
+        - { text: "d107e437f729: Pull complete", delay: pull }
+        - "Status: Downloaded newer image for nginx:latest"
+        - "4c9e1f0a7b3d52e8a61c0f9d2b7e4a13c58d6f20b9e7a1c4d3f8e2b5a6c9d0e1"
+
+  - id: run-web2-autopull
+    completes: run-web2
+    when:
+      command: docker run
+      args:
+        -d: true
+        --name: "web2"
+        0: { oneOf: ["nginx", "nginx:latest"] }
+    then:
+      state:
+        nginx.pulled: true
+        web2.running: true
+      output:
+        - "Unable to find image 'nginx:latest' locally"
+        - { text: "latest: Pulling from library/nginx", delay: short }
+        - { text: "d107e437f729: Pull complete", delay: pull }
+        - "Status: Downloaded newer image for nginx:latest"
+        - "9a2d6e5b1c8f47a03e6d2c9b1f5a8e7d40c3b6a9f2e1d8c7b5a4f3e2d1c0b9a8"
+
+  - id: run-unsupported
+    when:
+      command: docker run
+    then:
+      stderr:
+        - "simspace: this lab simulates exactly these two commands:"
+        - "  docker run -d --name web1 nginx"
+        - "  docker run -d --name web2 nginx"
+      exit: 1
+
+  # ── docker ps ───────────────────────────────────────────────────────────────
+  # Every container in this lab is running, so `docker ps` and `docker ps -a`
+  # show the same list.
+  - id: ps-both
+    completes: list-containers
+    when:
+      command: docker ps
+      state: { web1.running: true, web2.running: true }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS     NAMES"
+        - "9a2d6e5b1c8f   nginx     \"/docker-entrypoint.…\"   10 seconds ago   Up 9 seconds    80/tcp    web2"
+        - "4c9e1f0a7b3d   nginx     \"/docker-entrypoint.…\"   30 seconds ago   Up 29 seconds   80/tcp    web1"
+
+  - id: ps-web1
+    when:
+      command: docker ps
+      state: { web1.running: true }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS     NAMES"
+        - "4c9e1f0a7b3d   nginx     \"/docker-entrypoint.…\"   30 seconds ago   Up 29 seconds   80/tcp    web1"
+
+  - id: ps-web2
+    when:
+      command: docker ps
+      state: { web2.running: true }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS     NAMES"
+        - "9a2d6e5b1c8f   nginx     \"/docker-entrypoint.…\"   10 seconds ago   Up 9 seconds    80/tcp    web2"
+
+  - id: ps-none
+    when:
+      command: docker ps
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES"
+
+  # ── docker exec ─────────────────────────────────────────────────────────────
+  - id: exec-web1-missing
+    when:
+      command: docker exec
+      args: { 0: "web1" }
+      state: { web1.running: false }
+    then:
+      stderr: ["Error response from daemon: No such container: web1"]
+      exit: 1
+
+  - id: exec-web2-missing
+    when:
+      command: docker exec
+      args: { 0: "web2" }
+      state: { web2.running: false }
+    then:
+      stderr: ["Error response from daemon: No such container: web2"]
+      exit: 1
+
+  - id: exec-web1-touch
+    completes: write-file
+    when:
+      command: docker exec
+      args: { 0: "web1", 1: "touch", 2: "/tmp/hello.txt" }
+    then:
+      state: { web1.hasFile: true }
+
+  - id: exec-web1-ls-file
+    when:
+      command: docker exec
+      args: { 0: "web1", 1: "ls", 2: "/tmp" }
+      state: { web1.hasFile: true }
+    then:
+      output: ["hello.txt"]
+
+  - id: exec-web1-ls-empty
+    when:
+      command: docker exec
+      args: { 0: "web1", 1: "ls", 2: "/tmp" }
+    then:
+      output: []
+
+  - id: exec-web2-ls-after-write
+    completes: check-isolation
+    when:
+      command: docker exec
+      args: { 0: "web2", 1: "ls", 2: "/tmp" }
+      state: { web1.hasFile: true }
+    then:
+      output:
+        - "(empty: hello.txt exists only in web1's writable layer)"
+
+  - id: exec-web2-ls
+    when:
+      command: docker exec
+      args: { 0: "web2", 1: "ls", 2: "/tmp" }
+    then:
+      output: []
+
+  - id: exec-unsupported
+    when:
+      command: docker exec
+    then:
+      stderr:
+        - "simspace: this lab simulates only these exec commands:"
+        - "  docker exec web1 touch /tmp/hello.txt"
+        - "  docker exec web1 ls /tmp"
+        - "  docker exec web2 ls /tmp"
+      exit: 1
+
+  - id: docker-other
+    when:
+      command: docker
+    then:
+      stderr:
+        - "simspace: this docker command is not simulated in this lab."
+      exit: 1

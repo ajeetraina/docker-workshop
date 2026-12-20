@@ -1,0 +1,360 @@
+version: "2.0"
+
+metadata:
+  id: container-lifecycle
+  title: "Docker Container Lifecycle"
+  summary: "Create, start, stop, restart and remove one container, and see each state with docker ps -a. Simulated."
+  authors: ["Docker Workshop"]
+
+objectives:
+  - "Create a container without starting it"
+  - "Start, stop and restart a container"
+  - "Remove a container, and see why a running one is protected"
+
+settings:
+  pace:
+    pull: 700
+
+# web.status is one of: none | created | running | exited
+state:
+  nginx:
+    pulled: false
+  web:
+    status: none
+
+defaults:
+  unmatched:
+    stderr:
+      - "simspace: this command is not part of this simulated lab."
+      - "Supported here: docker create --name web nginx, docker start|stop|restart|rm web,"
+      - "docker rm -f web, docker ps, docker ps -a, ls, cat"
+    exit: 127
+
+scenarios:
+  # ── docker create ───────────────────────────────────────────────────────────
+  - id: create-conflict
+    when:
+      command: docker create
+      args: { name: "web" }
+      state: { web.status: created }
+    then: &conflict
+      stderr:
+        - "Error response from daemon: Conflict. The container name \"/web\" is already in use by container \"b7e3a1c9d2f4\"."
+        - "You have to remove (or rename) that container to be able to reuse that name."
+      exit: 1
+
+  - id: create-conflict-running
+    when:
+      command: docker create
+      args: { name: "web" }
+      state: { web.status: running }
+    then: *conflict
+
+  - id: create-conflict-exited
+    when:
+      command: docker create
+      args: { name: "web" }
+      state: { web.status: exited }
+    then: *conflict
+
+  - id: create-web
+    completes: create-container
+    when:
+      command: docker create
+      args:
+        --name: "web"
+        0: { oneOf: ["nginx", "nginx:latest"] }
+      state: { nginx.pulled: true }
+    then:
+      state: { web.status: created }
+      output:
+        - "b7e3a1c9d2f45e80a6c1d9f3b2e7a4c5d8f0e1b3a6c9d2f4e7b0a3c6d9f2e5b8"
+
+  - id: create-web-pull
+    completes: create-container
+    when:
+      command: docker create
+      args:
+        --name: "web"
+        0: { oneOf: ["nginx", "nginx:latest"] }
+    then:
+      state:
+        nginx.pulled: true
+        web.status: created
+      output:
+        - "Unable to find image 'nginx:latest' locally"
+        - { text: "latest: Pulling from library/nginx", delay: short }
+        - { text: "d107e437f729: Pull complete", delay: pull }
+        - "Status: Downloaded newer image for nginx:latest"
+        - "b7e3a1c9d2f45e80a6c1d9f3b2e7a4c5d8f0e1b3a6c9d2f4e7b0a3c6d9f2e5b8"
+
+  - id: create-unsupported
+    when:
+      command: docker create
+    then:
+      stderr:
+        - "simspace: this lab simulates exactly: docker create --name web nginx"
+      exit: 1
+
+  # docker run would skip the 'created' state this lab is teaching.
+  - id: run-not-here
+    when:
+      command: docker run
+    then:
+      stderr:
+        - "simspace: 'docker run' is not simulated in this lab."
+        - "This lab uses 'docker create' and 'docker start' so you can see each state."
+      exit: 1
+
+  # ── docker start web ────────────────────────────────────────────────────────
+  - id: start-created
+    completes: start-container
+    when:
+      command: docker start
+      args: { 0: "web" }
+      state: { web.status: created }
+    then:
+      state: { web.status: running }
+      output: ["web"]
+
+  - id: start-exited
+    completes: restart-container
+    when:
+      command: docker start
+      args: { 0: "web" }
+      state: { web.status: exited }
+    then:
+      state: { web.status: running }
+      output: ["web"]
+
+  - id: start-running
+    when:
+      command: docker start
+      args: { 0: "web" }
+      state: { web.status: running }
+    then:
+      output: ["web"]
+
+  # ── docker restart web ──────────────────────────────────────────────────────
+  - id: restart-running
+    completes: restart-container
+    when:
+      command: docker restart
+      args: { 0: "web" }
+      state: { web.status: running }
+    then:
+      output: ["web"]
+
+  - id: restart-exited
+    completes: restart-container
+    when:
+      command: docker restart
+      args: { 0: "web" }
+      state: { web.status: exited }
+    then:
+      state: { web.status: running }
+      output: ["web"]
+
+  - id: restart-created
+    when:
+      command: docker restart
+      args: { 0: "web" }
+      state: { web.status: created }
+    then:
+      state: { web.status: running }
+      output: ["web"]
+
+  # ── docker stop web ─────────────────────────────────────────────────────────
+  - id: stop-running
+    completes: stop-container
+    when:
+      command: docker stop
+      args: { 0: "web" }
+      state: { web.status: running }
+    then:
+      state: { web.status: exited }
+      output:
+        - { text: "web", delay: medium }
+
+  - id: stop-not-running
+    when:
+      command: docker stop
+      args: { 0: "web" }
+      state: { web.status: exited }
+    then:
+      output: ["web"]
+
+  - id: stop-created
+    when:
+      command: docker stop
+      args: { 0: "web" }
+      state: { web.status: created }
+    then:
+      output: ["web"]
+
+  # ── docker rm ───────────────────────────────────────────────────────────────
+  # -f / --force take the next token as their value, so the container name
+  # lands in the flag, not in a positional arg.
+  - id: rm-force
+    completes: remove-container
+    when:
+      command: docker rm
+      args: { f: "web" }
+      state: { web.status: running }
+    then:
+      state: { web.status: none }
+      output: ["web"]
+
+  - id: rm-force-long
+    completes: remove-container
+    when:
+      command: docker rm
+      args: { force: "web" }
+      state: { web.status: running }
+    then:
+      state: { web.status: none }
+      output: ["web"]
+
+  - id: rm-force-stopped
+    completes: remove-container
+    when:
+      command: docker rm
+      args: { f: "web" }
+      state: { web.status: exited }
+    then:
+      state: { web.status: none }
+      output: ["web"]
+
+  - id: rm-force-created
+    completes: remove-container
+    when:
+      command: docker rm
+      args: { f: "web" }
+      state: { web.status: created }
+    then:
+      state: { web.status: none }
+      output: ["web"]
+
+  - id: rm-running
+    completes: remove-blocked
+    when:
+      command: docker rm
+      args: { 0: "web" }
+      state: { web.status: running }
+    then:
+      stderr:
+        - "Error response from daemon: cannot remove container \"/web\": container is running: stop the container before removing or force remove"
+      exit: 1
+
+  - id: rm-exited
+    completes: remove-container
+    when:
+      command: docker rm
+      args: { 0: "web" }
+      state: { web.status: exited }
+    then:
+      state: { web.status: none }
+      output: ["web"]
+
+  - id: rm-created
+    completes: remove-container
+    when:
+      command: docker rm
+      args: { 0: "web" }
+      state: { web.status: created }
+    then:
+      state: { web.status: none }
+      output: ["web"]
+
+  # ── No such container (any name, or web after removal) ──────────────────────
+  - id: rm-force-missing
+    when:
+      command: docker rm
+      args: { f: { any: true } }
+    then:
+      stderr: ["Error response from daemon: No such container: {{ args.f }}"]
+      exit: 1
+
+  - id: lifecycle-missing
+    when:
+      command: [docker]
+      args:
+        0: { oneOf: ["start", "stop", "restart", "rm"] }
+        1: { any: true }
+    then:
+      stderr: ["Error response from daemon: No such container: {{ args.1 }}"]
+      exit: 1
+
+  - id: lifecycle-no-arg
+    when:
+      command: [docker]
+      args:
+        0: { oneOf: ["start", "stop", "restart", "rm"] }
+    then:
+      stderr:
+        - "\"docker {{ args.0 }}\" requires at least 1 argument."
+        - "In this lab, use the container name: web"
+      exit: 1
+
+  # ── docker ps ───────────────────────────────────────────────────────────────
+  - id: ps-all-created
+    when:
+      command: docker ps
+      args: { a: true }
+      state: { web.status: created }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS    PORTS     NAMES"
+        - "b7e3a1c9d2f4   nginx     \"/docker-entrypoint.…\"   20 seconds ago   Created             web"
+
+  - id: ps-all-running
+    when:
+      command: docker ps
+      args: { a: true }
+      state: { web.status: running }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS     NAMES"
+        - "b7e3a1c9d2f4   nginx     \"/docker-entrypoint.…\"   1 minute ago    Up 5 seconds   80/tcp    web"
+
+  - id: ps-all-exited
+    when:
+      command: docker ps
+      args: { a: true }
+      state: { web.status: exited }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS                     PORTS     NAMES"
+        - "b7e3a1c9d2f4   nginx     \"/docker-entrypoint.…\"   2 minutes ago   Exited (0) 3 seconds ago             web"
+
+  - id: ps-all-none
+    when:
+      command: docker ps
+      args: { a: true }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES"
+
+  - id: ps-running
+    when:
+      command: docker ps
+      state: { web.status: running }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS     NAMES"
+        - "b7e3a1c9d2f4   nginx     \"/docker-entrypoint.…\"   1 minute ago    Up 5 seconds   80/tcp    web"
+
+  - id: ps-empty
+    when:
+      command: docker ps
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES"
+
+  - id: docker-other
+    when:
+      command: docker
+    then:
+      stderr:
+        - "simspace: this docker command is not simulated in this lab."
+      exit: 1
