@@ -1,0 +1,46 @@
+{
+  "labs": [
+    {
+      "id": "docker-101-first-commands",
+      "path": "labs/docker-101-first-commands/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker 101: First Docker Commands",
+      "description": "Check your Docker setup, run hello-world, and list containers. Every command is simulated in your browser.",
+      "icon": "rocket_launch",
+      "tags": [
+        "Beginner",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "images-and-containers",
+      "path": "labs/images-and-containers/labspace.yaml",
+      "kind": "lab",
+      "title": "Understanding Images and Containers",
+      "description": "Pull an image, look at its layers, and start two containers from it to see what they share and what they keep to themselves.",
+      "icon": "layers",
+      "tags": [
+        "Beginner",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "container-lifecycle",
+      "path": "labs/container-lifecycle/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Container Lifecycle",
+      "description": "Move a container through every state: created, running, exited and removed. Learn why Docker refuses to remove a running container.",
+      "icon": "autorenew",
+      "tags": [
+        "Beginner",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    }
+  ]
+}

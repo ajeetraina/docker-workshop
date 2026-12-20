@@ -57,6 +57,8 @@
     
       <link rel="stylesheet" href="css/sidebar.css">
     
+      <link rel="stylesheet" href="css/learning-modes.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -192,10 +194,24 @@
     <div class="md-container" data-md-component="container">
       
       
+  <nav class="dw-modes" aria-label="Learning mode">
+    <div class="md-grid dw-modes__inner">
+      <a class="dw-modes__link dw-modes__link--active" href="./" aria-current="page" title="Hands-on workshops on your own Docker setup">
+        Labspace
+      </a>
+      <span class="dw-modes__sep" aria-hidden="true">|</span>
+      <a class="dw-modes__link" href="./simspace/" title="Browser-based simulated labs. No Docker install needed.">
+        Simspace
+        <span class="dw-modes__badge">simulated</span>
+      </a>
+    </div>
+  </nav>
+  
         
           
         
       
+
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
           
@@ -297,6 +313,17 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#choose-how-you-want-to-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose how you want to learn
+      
+    </span>
+  </a>
+  
+</li>
       
         <li class="md-nav__item">
   <a href="#whats-covered" class="md-nav__link">
@@ -7061,6 +7088,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#choose-how-you-want-to-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose how you want to learn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#whats-covered" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7154,6 +7192,23 @@
 
 <h1 id="welcome-to-docker-workshop">Welcome to Docker Workshop</h1>
 <p>A hands-on, workshop covering the full Docker developer experience - from inner-loop workflows and containerization basics all the way to AI agents, MCP servers, security hardening, and Sandboxing.</p>
+<h2 id="choose-how-you-want-to-learn">Choose how you want to learn</h2>
+<div class="grid cards dw-mode-cards">
+<ul>
+<li>
+<p>🛠️ <strong>Labspace</strong> <span class="dw-mode-tag">hands-on</span></p>
+<hr />
+<p>Real hands-on workshops using Docker, containers and development tools.</p>
+<p><a href="#whats-covered">Explore Labspace →</a></p>
+</li>
+<li>
+<p>🖥️ <strong>Simspace</strong> <span class="dw-mode-tag">simulated</span></p>
+<hr />
+<p>Learn Docker concepts through interactive browser-based simulations.</p>
+<p><a href="simspace/">Explore Simspace →</a></p>
+</li>
+</ul>
+</div>
 <h2 id="whats-covered">🗺️ What's Covered</h2>
 <p>Pick any track and go - each card links to that track's starting point.</p>
 <h3 id="docker-fundamentals">🐳 Docker Fundamentals</h3>
