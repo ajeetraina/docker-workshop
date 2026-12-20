@@ -1,0 +1,46 @@
+{
+  "labs": [
+    {
+      "id": "docker-101-first-commands",
+      "path": "labs/docker-101-first-commands/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker 101: First Docker Commands",
+      "description": "Talk to the Docker daemon, run hello-world, and list running and stopped containers — in a simulated terminal.",
+      "icon": "rocket_launch",
+      "tags": [
+        "Beginner",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "images-and-containers",
+      "path": "labs/images-and-containers/labspace.yaml",
+      "kind": "lab",
+      "title": "Understanding Images and Containers",
+      "description": "Pull a tagged image, inspect its read-only layers, and run two independent containers from the same image — in a simulated terminal.",
+      "icon": "layers",
+      "tags": [
+        "Beginner",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "container-lifecycle",
+      "path": "labs/container-lifecycle/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Container Lifecycle",
+      "description": "Walk a container through created → running → exited → removed, read its logs, and see why docker run is create + start — in a simulated terminal.",
+      "icon": "autorenew",
+      "tags": [
+        "Beginner",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    }
+  ]
+}

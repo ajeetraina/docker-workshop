@@ -1,0 +1,44 @@
+title: "Understanding Images and Containers (Simulated)"
+description: "A simulated, in-browser terminal — no Docker install needed. Pull an image, look at its layers, and run two containers from it."
+version: "1.0.0"
+
+catalog:
+  title: "Understanding Images and Containers"
+  description: "Pull a tagged image, inspect its read-only layers, and run two independent containers from the same image — in a simulated terminal."
+  icon: layers
+  tags: ["Beginner", "Simulated"]
+  order: 2
+
+simulator: simulator.yaml
+
+terminals:
+  - id: host
+    title: Simulated terminal
+    icon: terminal
+
+sections:
+  - title: Welcome
+    contentPath: 00-welcome.md
+  - title: Pull an image
+    contentPath: 01-pull.md
+    steps:
+      - id: pull-image
+        title: "Pull the postgres:13 image"
+  - title: Look inside the image
+    contentPath: 02-inspect.md
+    steps:
+      - id: list-images
+        title: "List local images"
+      - id: image-history
+        title: "Show the image's layers"
+  - title: One image, many containers
+    contentPath: 03-containers.md
+    steps:
+      - id: run-first
+        title: "Run the postgres1 container"
+      - id: run-second
+        title: "Run the postgres2 container"
+      - id: list-containers
+        title: "See both containers running"
+  - title: Wrap-up
+    contentPath: 04-wrap-up.md

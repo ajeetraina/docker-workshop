@@ -55,6 +55,8 @@
     
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
+      <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -185,10 +187,27 @@
     <div class="md-container" data-md-component="container">
       
       
+  
         
           
         
       
+  <nav class="dw-modes" aria-label="Learning mode">
+  <div class="dw-modes__inner md-grid">
+    <a class="dw-modes__link dw-modes__link--active" href="../../../" aria-current="true"
+       title="Real hands-on workshops in your own Docker environment">
+      <span class="dw-modes__label">Labspace</span>
+      <span class="dw-modes__hint">Hands-on</span>
+    </a>
+    <span class="dw-modes__sep" aria-hidden="true">|</span>
+    <a class="dw-modes__link" href="../../../simspace/"
+       title="Browser-based simulated labs - no Docker install needed">
+      <span class="dw-modes__label">Simspace</span>
+      <span class="dw-modes__hint">Simulated, in-browser</span>
+    </a>
+  </div>
+</nav>
+
       <main class="md-main" data-md-component="main">
         <div class="md-main__inner md-grid">
           

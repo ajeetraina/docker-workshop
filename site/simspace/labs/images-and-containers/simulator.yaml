@@ -1,0 +1,420 @@
+version: "2.0"
+
+metadata:
+  id: images-and-containers
+  title: "Understanding Images and Containers"
+  summary: "Pull an image, look at its layers, and run two independent containers from it."
+
+objectives:
+  - "Pull a tagged image with `docker pull`"
+  - "List images and inspect an image's layers"
+  - "Run two independent containers from the same image"
+
+# Outputs are based on real postgres:13 output captured from Docker Engine 29
+# (IDs, sizes and timestamps are illustrative).
+state:
+  image:
+    pulled: false
+  pg1: false   # container "postgres1" is running
+  pg2: false   # container "postgres2" is running
+
+settings:
+  pace:
+    pull: 600
+
+defaults:
+  unmatched:
+    stderr:
+      - "simspace: command not found in this simulation."
+      - "Type 'help' to list the commands this lab supports."
+    exit: 127
+
+scenarios:
+  # ---------------------------------------------------------------- help
+  - id: help
+    when:
+      command: help
+    then:
+      output:
+        - "This is a SIMULATED terminal — nothing here runs real Docker."
+        - ""
+        - "Supported commands in this lab:"
+        - "  docker pull postgres:13"
+        - "  docker images                       (also: docker image ls)"
+        - "  docker image history postgres:13"
+        - "  docker run -d --name postgres1 -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:13"
+        - "  docker run -d --name postgres2 -e POSTGRES_PASSWORD=dev -p 5433:5432 postgres:13"
+        - "  docker ps                           (also: docker ps -a)"
+        - "  clear"
+        - ""
+        - "Anything else returns an error. Use Reset to start over."
+
+  # ---------------------------------------------------------------- pull
+  - id: pull-postgres13
+    completes: pull-image
+    when:
+      command: docker pull
+      args:
+        0: { oneOf: ["postgres:13", "docker.io/library/postgres:13"] }
+      state: { image.pulled: false }
+    then:
+      state: { image.pulled: true }
+      output: &pull-lines
+        - "13: Pulling from library/postgres"
+        - { text: "1b0a5ba4ed6b: Pull complete", delay: pull }
+        - { text: "8f8ae6a6c4c1: Pull complete", delay: short }
+        - { text: "b6c4c2f2d4b9: Pull complete", delay: short }
+        - { text: "0e2a9d0b0f3e: Pull complete", delay: short }
+        - { text: "4c3a8f5b2e71: Pull complete", delay: short }
+        - { text: "9d5f1e6c7a02: Pull complete", delay: short }
+        - { text: "e2b7c9a4d813: Pull complete", delay: pull }
+        - { text: "a7f0d3c5b926: Pull complete", delay: short }
+        - { text: "5c8e2a1f7d34: Pull complete", delay: short }
+        - { text: "f1d4b6e9c058: Pull complete", delay: short }
+        - { text: "3a9c7e2d5b61: Pull complete", delay: short }
+        - { text: "c6e0a8f4d172: Pull complete", delay: short }
+        - { text: "7b2d5f9a3e84: Pull complete", delay: short }
+        - { text: "d8a1c4e7f295: Pull complete", delay: short }
+        - "Digest: sha256:4689940c683801b4ab839ab3b0a0a3555a5fe425371422310944e89eca7d8068"
+        - "Status: Downloaded newer image for postgres:13"
+        - "docker.io/library/postgres:13"
+
+  - id: pull-postgres13-cached
+    completes: pull-image
+    when:
+      command: docker pull
+      args:
+        0: { oneOf: ["postgres:13", "docker.io/library/postgres:13"] }
+    then:
+      output:
+        - "13: Pulling from library/postgres"
+        - "Digest: sha256:4689940c683801b4ab839ab3b0a0a3555a5fe425371422310944e89eca7d8068"
+        - "Status: Image is up to date for postgres:13"
+        - "docker.io/library/postgres:13"
+
+  - id: pull-other
+    when:
+      command: docker pull
+      args:
+        0: { any: true }
+    then:
+      stderr:
+        - "simspace: '{{ args.0 }}' is not available in this simulated registry."
+        - "This lab only includes postgres:13. Try: docker pull postgres:13"
+      exit: 1
+
+  - id: pull-no-arg
+    when:
+      command: docker pull
+    then:
+      stderr:
+        - "docker: 'docker pull' requires 1 argument"
+        - ""
+        - "Usage:  docker pull [OPTIONS] NAME[:TAG|@DIGEST]"
+      exit: 1
+
+  # -------------------------------------------------------------- images
+  # Once a container uses the image, Docker marks it "U" (in use).
+  - id: images-in-use-pg1
+    completes: list-images
+    when:
+      command: docker images
+      state: { pg1: true }
+    then: &images-in-use
+      output:
+        - "IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA"
+        - "postgres:13   4689940c6838        645MB          160MB   U"
+
+  - id: images-in-use-pg2
+    completes: list-images
+    when:
+      command: docker images
+      state: { pg2: true }
+    then: *images-in-use
+
+  - id: image-ls-in-use-pg1
+    completes: list-images
+    when:
+      command: docker image ls
+      state: { pg1: true }
+    then: *images-in-use
+
+  - id: image-ls-in-use-pg2
+    completes: list-images
+    when:
+      command: docker image ls
+      state: { pg2: true }
+    then: *images-in-use
+
+  - id: images-pulled
+    completes: list-images
+    when:
+      command: docker images
+      state: { image.pulled: true }
+    then: &images-table
+      output:
+        - "IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA"
+        - "postgres:13   4689940c6838        645MB          160MB"
+
+  - id: images-empty
+    when:
+      command: docker images
+    then: &images-empty
+      output:
+        - "IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA"
+
+  - id: image-ls-pulled
+    completes: list-images
+    when:
+      command: docker image ls
+      state: { image.pulled: true }
+    then: *images-table
+
+  - id: image-ls-empty
+    when:
+      command: docker image ls
+    then: *images-empty
+
+  # ------------------------------------------------------------- history
+  - id: history-postgres13
+    completes: image-history
+    when:
+      command: docker image history
+      args:
+        0: { oneOf: ["postgres:13", "docker.io/library/postgres:13", "4689940c6838"] }
+      state: { image.pulled: true }
+    then:
+      output:
+        - "IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT"
+        - "4689940c6838   13 months ago   CMD [\"postgres\"]                                0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   EXPOSE map[5432/tcp:{}]                         0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   STOPSIGNAL SIGINT                               0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   ENTRYPOINT [\"docker-entrypoint.sh\"]             0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c ln -sT docker-ensure-initdb.s…   16.4kB    buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   COPY docker-entrypoint.sh docker-ensure-init…   36.9kB    buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   VOLUME [/var/lib/postgresql/data]               0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c install --verbose --directory…   20.5kB    buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   ENV PGDATA=/var/lib/postgresql/data             0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c install --verbose --directory…   12.3kB    buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c set -eux;  dpkg-divert --add …   98.3kB    buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c set -ex;   export PYTHONDONTW…   323MB     buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   ENV PG_VERSION=13.23-1.pgdg13+1                 0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   ENV PATH=/usr/local/sbin:/usr/local/bin:/usr…   0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   ENV PG_MAJOR=13                                 0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c set -ex;  key='B97B0AFCAA1A47…   24.6kB    buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c mkdir /docker-entrypoint-init…   8.19kB    buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c set -eux;  apt-get update;  a…   3.75MB    buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   ENV LANG=en_US.utf8                             0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c set -eux;  if [ -f /etc/dpkg/…   27.3MB    buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c set -eux;  savedAptMark=\"$(ap…   3.8MB     buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   ENV GOSU_VERSION=1.19                           0B        buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c set -ex;  apt-get update;  ap…   18MB      buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   RUN /bin/sh -c set -eux;  groupadd -r postgr…   53.2kB    buildkit.dockerfile.v0"
+        - "<missing>      13 months ago   # debian.sh --arch 'amd64' out/ 'trixie' '@1…   109MB     debuerreotype 0.16"
+
+  - id: history-missing
+    when:
+      command: docker image history
+      args:
+        0: { any: true }
+    then:
+      stderr: ["Error response from daemon: No such image: {{ args.0 }}"]
+      exit: 1
+
+  - id: history-no-arg
+    when:
+      command: docker image history
+    then:
+      stderr:
+        - "docker: 'docker image history' requires 1 argument"
+        - ""
+        - "Usage:  docker image history [OPTIONS] IMAGE"
+      exit: 1
+
+  # ----------------------------------------------------------------- run
+  # Names must be unique: re-running with a name in use fails (nothing created).
+  - id: run-postgres1-conflict
+    when:
+      command: docker run
+      args:
+        --name: "postgres1"
+      state: { pg1: true }
+    then:
+      stderr:
+        - "docker: Error response from daemon: Conflict. The container name \"/{{ args.name }}\" is already in use by container \"a3c5e7f9b1d2\". You have to remove (or rename) that container to be able to reuse that name."
+        - ""
+        - "Run 'docker run --help' for more information"
+      exit: 125
+
+  - id: run-postgres2-conflict
+    when:
+      command: docker run
+      args:
+        --name: "postgres2"
+      state: { pg2: true }
+    then:
+      stderr:
+        - "docker: Error response from daemon: Conflict. The container name \"/{{ args.name }}\" is already in use by container \"d4f6a8c0e2b3\". You have to remove (or rename) that container to be able to reuse that name."
+        - ""
+        - "Run 'docker run --help' for more information"
+      exit: 125
+
+  - id: run-postgres1-pull
+    completes: run-first
+    when:
+      command: docker run
+      args: &pg1-args
+        -d: true
+        --name: "postgres1"
+        -e: "POSTGRES_PASSWORD=dev"
+        -p: "5432:5432"
+        0: "postgres:13"
+      state: { image.pulled: false }
+    then:
+      state: { image.pulled: true, pg1: true }
+      output:
+        - "Unable to find image 'postgres:13' locally"
+        - { text: "13: Pulling from library/postgres", delay: short }
+        - { text: "1b0a5ba4ed6b: Pull complete", delay: pull }
+        - { text: "8f8ae6a6c4c1: Pull complete", delay: short }
+        - { text: "b6c4c2f2d4b9: Pull complete", delay: short }
+        - { text: "0e2a9d0b0f3e: Pull complete", delay: short }
+        - { text: "4c3a8f5b2e71: Pull complete", delay: short }
+        - { text: "9d5f1e6c7a02: Pull complete", delay: short }
+        - { text: "e2b7c9a4d813: Pull complete", delay: pull }
+        - { text: "a7f0d3c5b926: Pull complete", delay: short }
+        - { text: "5c8e2a1f7d34: Pull complete", delay: short }
+        - { text: "f1d4b6e9c058: Pull complete", delay: short }
+        - { text: "3a9c7e2d5b61: Pull complete", delay: short }
+        - { text: "c6e0a8f4d172: Pull complete", delay: short }
+        - { text: "7b2d5f9a3e84: Pull complete", delay: short }
+        - { text: "d8a1c4e7f295: Pull complete", delay: short }
+        - "Digest: sha256:4689940c683801b4ab839ab3b0a0a3555a5fe425371422310944e89eca7d8068"
+        - "Status: Downloaded newer image for postgres:13"
+        - "a3c5e7f9b1d2c4e6f8a0b2d4c6e8f0a1b3c5d7e9f1a3b5c7d9e1f3a5b7c9d1e3"
+
+  - id: run-postgres1
+    completes: run-first
+    when:
+      command: docker run
+      args: *pg1-args
+    then:
+      state: { pg1: true }
+      output:
+        - "a3c5e7f9b1d2c4e6f8a0b2d4c6e8f0a1b3c5d7e9f1a3b5c7d9e1f3a5b7c9d1e3"
+
+  - id: run-postgres2-pull
+    completes: run-second
+    when:
+      command: docker run
+      args: &pg2-args
+        -d: true
+        --name: "postgres2"
+        -e: "POSTGRES_PASSWORD=dev"
+        -p: "5433:5432"
+        0: "postgres:13"
+      state: { image.pulled: false }
+    then:
+      state: { image.pulled: true, pg2: true }
+      output:
+        - "Unable to find image 'postgres:13' locally"
+        - { text: "13: Pulling from library/postgres", delay: short }
+        - { text: "1b0a5ba4ed6b: Pull complete", delay: pull }
+        - { text: "8f8ae6a6c4c1: Pull complete", delay: short }
+        - { text: "b6c4c2f2d4b9: Pull complete", delay: short }
+        - { text: "0e2a9d0b0f3e: Pull complete", delay: short }
+        - { text: "4c3a8f5b2e71: Pull complete", delay: short }
+        - { text: "9d5f1e6c7a02: Pull complete", delay: short }
+        - { text: "e2b7c9a4d813: Pull complete", delay: pull }
+        - { text: "a7f0d3c5b926: Pull complete", delay: short }
+        - { text: "5c8e2a1f7d34: Pull complete", delay: short }
+        - { text: "f1d4b6e9c058: Pull complete", delay: short }
+        - { text: "3a9c7e2d5b61: Pull complete", delay: short }
+        - { text: "c6e0a8f4d172: Pull complete", delay: short }
+        - { text: "7b2d5f9a3e84: Pull complete", delay: short }
+        - { text: "d8a1c4e7f295: Pull complete", delay: short }
+        - "Digest: sha256:4689940c683801b4ab839ab3b0a0a3555a5fe425371422310944e89eca7d8068"
+        - "Status: Downloaded newer image for postgres:13"
+        - "d4f6a8c0e2b3a5c7e9f1b3d5a7c9e1f3b5d7a9c1e3f5b7d9a1c3e5f7b9d1a3c5"
+
+  - id: run-postgres2
+    completes: run-second
+    when:
+      command: docker run
+      args: *pg2-args
+    then:
+      state: { pg2: true }
+      output:
+        - "d4f6a8c0e2b3a5c7e9f1b3d5a7c9e1f3b5d7a9c1e3f5b7d9a1c3e5f7b9d1a3c5"
+
+  - id: run-unsupported
+    when:
+      command: docker run
+    then:
+      stderr:
+        - "simspace: this 'docker run' command is not simulated in this lab."
+        - "This lab simulates exactly these two commands:"
+        - "  docker run -d --name postgres1 -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:13"
+        - "  docker run -d --name postgres2 -e POSTGRES_PASSWORD=dev -p 5433:5432 postgres:13"
+      exit: 125
+
+  # ------------------------------------------------------------------ ps
+  # Nothing in this lab is ever stopped, so `docker ps -a` shows the same list.
+  - id: ps-both
+    completes: list-containers
+    when:
+      command: docker ps
+      state: { pg1: true, pg2: true }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE         COMMAND                  CREATED              STATUS              PORTS                                         NAMES"
+        - "d4f6a8c0e2b3   postgres:13   \"docker-entrypoint.s…\"   12 seconds ago       Up 11 seconds       0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp   postgres2"
+        - "a3c5e7f9b1d2   postgres:13   \"docker-entrypoint.s…\"   About a minute ago   Up About a minute   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   postgres1"
+
+  - id: ps-pg1
+    when:
+      command: docker ps
+      state: { pg1: true }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS          PORTS                                         NAMES"
+        - "a3c5e7f9b1d2   postgres:13   \"docker-entrypoint.s…\"   12 seconds ago   Up 11 seconds   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp   postgres1"
+
+  - id: ps-pg2
+    when:
+      command: docker ps
+      state: { pg2: true }
+    then:
+      output:
+        - "CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS          PORTS                                         NAMES"
+        - "d4f6a8c0e2b3   postgres:13   \"docker-entrypoint.s…\"   12 seconds ago   Up 11 seconds   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp   postgres2"
+
+  - id: ps-none
+    when:
+      command: docker ps
+    then:
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES"
+
+  # ---------------------------------------------------- docker catch-alls
+  - id: docker-other
+    when:
+      command: docker
+      args:
+        0: { any: true }
+    then:
+      stderr:
+        - "simspace: 'docker {{ args.0 }}' is not simulated in this lab."
+        - "Type 'help' to list the commands this lab supports."
+      exit: 1
+
+  - id: docker-bare
+    when:
+      command: docker
+    then:
+      stderr:
+        - "Usage:  docker [OPTIONS] COMMAND"
+        - ""
+        - "simspace: this simulated lab supports only a few docker commands."
+        - "Type 'help' to list them."
+      exit: 1

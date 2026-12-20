@@ -1,0 +1,307 @@
+version: "2.0"
+
+metadata:
+  id: docker-101-first-commands
+  title: "Docker 101: First Docker Commands"
+  summary: "Check the client/daemon connection, run hello-world, and list containers."
+
+objectives:
+  - "Check the Docker client and daemon with `docker version`"
+  - "Run a container with `docker run hello-world`"
+  - "List running containers with `docker ps` and all containers with `docker ps -a`"
+
+# hello.count = how many hello-world containers have been created (0-3).
+state:
+  hello:
+    count: 0
+
+settings:
+  pace:
+    pull: 900
+
+defaults:
+  unmatched:
+    stderr:
+      - "simspace: command not found in this simulation."
+      - "Type 'help' to list the commands this lab supports."
+    exit: 127
+
+scenarios:
+  # ---------------------------------------------------------------- help
+  - id: help
+    when:
+      command: help
+    then:
+      output:
+        - "This is a SIMULATED terminal — nothing here runs real Docker."
+        - ""
+        - "Supported commands in this lab:"
+        - "  docker version        Show the Docker client and daemon versions"
+        - "  docker --version      Show the client version (one line)"
+        - "  docker run hello-world"
+        - "                        Create and run a container from hello-world"
+        - "  docker ps             List running containers"
+        - "  docker ps -a          List all containers (also: --all)"
+        - "  clear                 Clear the screen"
+        - ""
+        - "Anything else returns an error. Use Reset to start over."
+
+  # ------------------------------------------------------------- version
+  - id: docker-version
+    completes: check-version
+    when:
+      command: docker version
+    then:
+      output:
+        - "Client:"
+        - " Version:           29.1.3"
+        - " API version:       1.52"
+        - " Go version:        go1.25.5"
+        - " Git commit:        f52814d"
+        - " Built:             Fri Dec 12 14:49:32 2025"
+        - " OS/Arch:           linux/amd64"
+        - " Context:           default"
+        - ""
+        - "Server: Docker Engine - Community"
+        - " Engine:"
+        - "  Version:          29.1.3"
+        - "  API version:      1.52 (minimum version 1.44)"
+        - "  Go version:       go1.25.5"
+        - "  Git commit:       fbf3ed2"
+        - "  Built:            Fri Dec 12 14:49:32 2025"
+        - "  OS/Arch:          linux/amd64"
+        - "  Experimental:     false"
+        - " containerd:"
+        - "  Version:          v2.2.1"
+        - " runc:"
+        - "  Version:          1.3.4"
+
+  - id: docker-dash-version
+    when:
+      command: docker
+      args:
+        --version: true
+    then:
+      output:
+        - "Docker version 29.1.3, build f52814d"
+
+  # ----------------------------------------------------- run hello-world
+  - id: run-hello-first
+    completes: run-hello-world
+    when:
+      command: docker run
+      args:
+        0: { oneOf: ["hello-world", "hello-world:latest"] }
+      state: { hello.count: 0 }
+    then:
+      state: { hello.count: 1 }
+      output:
+        - "Unable to find image 'hello-world:latest' locally"
+        - { text: "latest: Pulling from library/hello-world", delay: short }
+        - { text: "e6590344b1a5: Pull complete", delay: pull }
+        - "Digest: sha256:a0dfb02aac212703bfcb339d77d47ec32c8706ff250850ecc0e19c8737b18567"
+        - "Status: Downloaded newer image for hello-world:latest"
+        - ""
+        - "Hello from Docker!"
+        - "This message shows that your installation appears to be working correctly."
+        - ""
+        - "To generate this message, Docker took the following steps:"
+        - " 1. The Docker client contacted the Docker daemon."
+        - " 2. The Docker daemon pulled the \"hello-world\" image from the Docker Hub."
+        - "    (amd64)"
+        - " 3. The Docker daemon created a new container from that image which runs the"
+        - "    executable that produces the output you are currently reading."
+        - " 4. The Docker daemon streamed that output to the Docker client, which sent it"
+        - "    to your terminal."
+        - ""
+        - "To try something more ambitious, you can run an Ubuntu container with:"
+        - " $ docker run -it ubuntu bash"
+        - ""
+        - "Share images, automate workflows, and more with a free Docker ID:"
+        - " https://hub.docker.com/"
+        - ""
+        - "For more examples and ideas, visit:"
+        - " https://docs.docker.com/get-started/"
+
+  # Image is cached now: no pull, just a new container.
+  - id: run-hello-second
+    completes: run-hello-world
+    when:
+      command: docker run
+      args:
+        0: { oneOf: ["hello-world", "hello-world:latest"] }
+      state: { hello.count: 1 }
+    then:
+      state: { hello.count: 2 }
+      output: &hello-cached
+        - ""
+        - "Hello from Docker!"
+        - "This message shows that your installation appears to be working correctly."
+        - ""
+        - "To generate this message, Docker took the following steps:"
+        - " 1. The Docker client contacted the Docker daemon."
+        - " 2. The Docker daemon pulled the \"hello-world\" image from the Docker Hub."
+        - "    (amd64)"
+        - " 3. The Docker daemon created a new container from that image which runs the"
+        - "    executable that produces the output you are currently reading."
+        - " 4. The Docker daemon streamed that output to the Docker client, which sent it"
+        - "    to your terminal."
+        - ""
+        - "To try something more ambitious, you can run an Ubuntu container with:"
+        - " $ docker run -it ubuntu bash"
+        - ""
+        - "Share images, automate workflows, and more with a free Docker ID:"
+        - " https://hub.docker.com/"
+        - ""
+        - "For more examples and ideas, visit:"
+        - " https://docs.docker.com/get-started/"
+
+  - id: run-hello-third
+    completes: run-hello-world
+    when:
+      command: docker run
+      args:
+        0: { oneOf: ["hello-world", "hello-world:latest"] }
+      state: { hello.count: 2 }
+    then:
+      state: { hello.count: 3 }
+      output: *hello-cached
+
+  # The simulation models up to three containers; say so instead of faking it.
+  - id: run-hello-limit
+    when:
+      command: docker run
+      args:
+        0: { oneOf: ["hello-world", "hello-world:latest"] }
+      state: { hello.count: 3 }
+    then:
+      stderr:
+        - "simspace: this simulation tracks up to 3 hello-world containers."
+        - "Press Reset (top of the terminal) to start the lab over."
+      exit: 1
+
+  - id: run-other-image
+    when:
+      command: docker run
+      args:
+        0: { any: true }
+    then:
+      stderr:
+        - "simspace: '{{ args.0 }}' is not available in this simulation."
+        - "This lab only includes the hello-world image. Try: docker run hello-world"
+      exit: 125
+
+  # e.g. `docker run` with no image, or flags that swallow the image name.
+  - id: run-unsupported
+    when:
+      command: docker run
+    then:
+      stderr:
+        - "simspace: this form of 'docker run' is not simulated in this lab."
+        - "Try: docker run hello-world"
+      exit: 125
+
+  # ------------------------------------------------------------------ ps
+  - id: ps-all-0
+    when:
+      command: docker ps
+      args: { -a: true }
+      state: { hello.count: 0 }
+    then: &ps-empty
+      output:
+        - "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES"
+
+  - id: ps-all-1
+    completes: list-all
+    when:
+      command: docker ps
+      args: { -a: true }
+      state: { hello.count: 1 }
+    then: &ps-all-1
+      output:
+        - "CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                     PORTS   NAMES"
+        - "4f3c1a9e2b7d   hello-world   \"/hello\"   10 seconds ago   Exited (0) 9 seconds ago           festive_hopper"
+
+  - id: ps-all-2
+    completes: list-all
+    when:
+      command: docker ps
+      args: { -a: true }
+      state: { hello.count: 2 }
+    then: &ps-all-2
+      output:
+        - "CONTAINER ID   IMAGE         COMMAND    CREATED              STATUS                          PORTS   NAMES"
+        - "9b2e7d4c1f08   hello-world   \"/hello\"   10 seconds ago       Exited (0) 9 seconds ago                eager_turing"
+        - "4f3c1a9e2b7d   hello-world   \"/hello\"   About a minute ago   Exited (0) About a minute ago           festive_hopper"
+
+  - id: ps-all-3
+    completes: list-all
+    when:
+      command: docker ps
+      args: { -a: true }
+      state: { hello.count: 3 }
+    then: &ps-all-3
+      output:
+        - "CONTAINER ID   IMAGE         COMMAND    CREATED              STATUS                          PORTS   NAMES"
+        - "c71a5e3b9d26   hello-world   \"/hello\"   10 seconds ago       Exited (0) 9 seconds ago                quirky_lovelace"
+        - "9b2e7d4c1f08   hello-world   \"/hello\"   About a minute ago   Exited (0) About a minute ago           eager_turing"
+        - "4f3c1a9e2b7d   hello-world   \"/hello\"   About a minute ago   Exited (0) About a minute ago           festive_hopper"
+
+  # --all is the long form of -a.
+  - id: ps-all-long-0
+    when:
+      command: docker ps
+      args: { --all: true }
+      state: { hello.count: 0 }
+    then: *ps-empty
+  - id: ps-all-long-1
+    completes: list-all
+    when:
+      command: docker ps
+      args: { --all: true }
+      state: { hello.count: 1 }
+    then: *ps-all-1
+  - id: ps-all-long-2
+    completes: list-all
+    when:
+      command: docker ps
+      args: { --all: true }
+      state: { hello.count: 2 }
+    then: *ps-all-2
+  - id: ps-all-long-3
+    completes: list-all
+    when:
+      command: docker ps
+      args: { --all: true }
+      state: { hello.count: 3 }
+    then: *ps-all-3
+
+  # hello-world always exits immediately, so nothing is ever running here.
+  - id: ps-running
+    completes: list-running
+    when:
+      command: docker ps
+    then: *ps-empty
+
+  # ---------------------------------------------------- docker catch-alls
+  - id: docker-other
+    when:
+      command: docker
+      args:
+        0: { any: true }
+    then:
+      stderr:
+        - "simspace: 'docker {{ args.0 }}' is not simulated in this lab."
+        - "Type 'help' to list the commands this lab supports."
+      exit: 1
+
+  - id: docker-bare
+    when:
+      command: docker
+    then:
+      stderr:
+        - "Usage:  docker [OPTIONS] COMMAND"
+        - ""
+        - "simspace: this simulated lab supports only a few docker commands."
+        - "Type 'help' to list them."
+      exit: 1
