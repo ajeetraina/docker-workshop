@@ -108,7 +108,7 @@ cloud-sandboxes	cloud-sandbox/environment-files.md	3 commands	0 with documented 
 project-narwhal	narwhal/overview.md	0 commands	0 with documented output
 project-narwhal	narwhal/install.md	3 commands	1 with documented output
 project-narwhal	narwhal/first-session.md	0 commands	0 with documented output
-project-narwhal	narwhal/sbxenv.md	6 commands	5 with documented output
+project-narwhal	narwhal/sbxenv.md	7 commands	6 with documented output
 project-narwhal	narwhal/terminal.md	3 commands	1 with documented output
 project-narwhal	narwhal/going-further.md	1 commands	0 with documented output
 ai-governance	ai-governance/setup.md	11 commands	2 with documented output

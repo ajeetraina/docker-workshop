@@ -165,7 +165,7 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
-  - id: "c19"
+  - id: "c20"
     when:
       command:
         - "narwhal"
@@ -310,6 +310,17 @@ scenarios:
     when:
       command:
         - "sbx"
+        - "stop"
+        - "narwhal-lab-demo"
+    then:
+      output:
+        - "Stopped sandbox narwhal-lab-demo"
+      state:
+        page: 4
+  - id: "c17"
+    when:
+      command:
+        - "sbx"
         - "env"
         - "rm"
     then:
@@ -319,11 +330,14 @@ scenarios:
         - "      agent: shell"
         - ""
         - "  0 to add · 0 to change · 1 to destroy"
+        - ""
+        - "Approve this plan? (y/N) y"
+        - ""
         - "Removed sandbox narwhal-lab-demo"
       state:
         page: 4
     completes: "page-04"
-  - id: "c20"
+  - id: "c21"
     when:
       command:
         - "brew"
@@ -346,7 +360,7 @@ scenarios:
       state:
         page: 2
     completes: "page-02"
-  - id: "c17"
+  - id: "c18"
     when:
       command:
         - "narwhal"
@@ -365,7 +379,7 @@ scenarios:
         - "       narwhal projects"
       state:
         page: 5
-  - id: "c18"
+  - id: "c19"
     when:
       command:
         - "narwhal"

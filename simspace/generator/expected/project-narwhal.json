@@ -114,6 +114,13 @@
  },
  {
   "page": 4,
+  "text": "sbx stop narwhal-lab-demo",
+  "output": [
+   "Stopped sandbox narwhal-lab-demo"
+  ]
+ },
+ {
+  "page": 4,
   "text": "sbx env rm",
   "output": [
    "SANDBOX",
@@ -121,6 +128,9 @@
    "      agent: shell",
    "",
    "  0 to add · 0 to change · 1 to destroy",
+   "",
+   "Approve this plan? (y/N) y",
+   "",
    "Removed sandbox narwhal-lab-demo"
   ]
  },

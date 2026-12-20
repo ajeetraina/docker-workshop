@@ -167,11 +167,23 @@ The sandbox is an ordinary sandbox - it shows up in `sbx ls`, and in Narwhal's s
 
 ## Step 6: Remove it
 
+`sbx env exec` started the sandbox, and `sbx env rm` won't remove a running sandbox, so stop it first:
+
+```bash
+sbx stop narwhal-lab-demo
+```
+
+```
+Stopped sandbox narwhal-lab-demo
+```
+
+Then remove it:
+
 ```bash
 sbx env rm
 ```
 
-After the plan, the output ends with:
+Approve when asked (`--force` skips the prompt and also removes a running sandbox). After the plan, the output ends with:
 
 ```
 SANDBOX
@@ -179,6 +191,9 @@ SANDBOX
       agent: shell
 
   0 to add · 0 to change · 1 to destroy
+
+Approve this plan? (y/N) y
+
 Removed sandbox narwhal-lab-demo
 ```
 

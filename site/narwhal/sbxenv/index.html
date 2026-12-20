@@ -7558,14 +7558,23 @@ hello from the host
 <p>The sandbox is an ordinary sandbox - it shows up in <code>sbx ls</code>, and in Narwhal's sidebar. Run <code>sbx env run</code> to attach to its shell.</p>
 <hr />
 <h2 id="step-6-remove-it">Step 6: Remove it</h2>
+<p><code>sbx env exec</code> started the sandbox, and <code>sbx env rm</code> won't remove a running sandbox, so stop it first:</p>
+<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>stop<span class="w"> </span>narwhal-lab-demo
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>Stopped sandbox narwhal-lab-demo
+</code></pre></div>
+<p>Then remove it:</p>
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>env<span class="w"> </span>rm
 </code></pre></div>
-<p>After the plan, the output ends with:</p>
+<p>Approve when asked (<code>--force</code> skips the prompt and also removes a running sandbox). After the plan, the output ends with:</p>
 <div class="highlight"><pre><span></span><code>SANDBOX
   - narwhal-lab-demo
       agent: shell
 
   0 to add · 0 to change · 1 to destroy
+
+Approve this plan? (y/N) y
+
 Removed sandbox narwhal-lab-demo
 </code></pre></div>
 <p><code>rm</code> also deletes the secrets this environment provisioned. Bindings are kept unless you pass <code>--prune-bindings</code>.</p>

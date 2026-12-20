@@ -1329,10 +1329,24 @@ hello from the host
 Command:
 
 ```
+sbx stop narwhal-lab-demo
+```
+
+Output (1 lines):
+
+```
+Stopped sandbox narwhal-lab-demo
+```
+
+## project-narwhal — docs/narwhal/sbxenv.md
+
+Command:
+
+```
 sbx env rm
 ```
 
-Output (6 lines):
+Output (9 lines):
 
 ```
 SANDBOX
@@ -1340,7 +1354,10 @@ SANDBOX
       agent: shell
 
   0 to add · 0 to change · 1 to destroy
-Removed sandbox narwhal-lab-demo
+
+Approve this plan? (y/N) y
+
+…
 ```
 
 ## project-narwhal — docs/narwhal/terminal.md
