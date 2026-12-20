@@ -1,0 +1,198 @@
+[
+ {
+  "page": 1,
+  "text": "docker model --help",
+  "output": [
+   "Usage:  docker model COMMAND",
+   "",
+   "Docker Model Runner",
+   "",
+   "Commands:",
+   "  inspect     Display detailed information on one model",
+   "  list        List the available models that can be run with the Docker Model Runner",
+   "  pull        Download a model",
+   "  rm          Remove a model downloaded from Docker Hub",
+   "  run         Run a model with the Docker Model Runner",
+   "  status      Check if the Docker Model Runner is running",
+   "  version     Show the Docker Model Runner version",
+   "",
+   "Run 'docker model COMMAND --help' for more information on a command."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker desktop enable model-runner",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model --help",
+  "output": [
+   "Usage:  docker model COMMAND",
+   "",
+   "Docker Model Runner",
+   "",
+   "Commands:",
+   "  inspect     Display detailed information on one model",
+   "  list        List the available models that can be run with the Docker Model Runner",
+   "  pull        Download a model",
+   "  rm          Remove a model downloaded from Docker Hub",
+   "  run         Run a model with the Docker Model Runner",
+   "  status      Check if the Docker Model Runner is running",
+   "  version     Show the Docker Model Runner version",
+   "",
+   "Run 'docker model COMMAND --help' for more information on a command."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model status",
+  "output": [
+   "Docker Model Runner is running"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model ls",
+  "output": [
+   "MODEL  PARAMETERS  QUANTIZATION  ARCHITECTURE  FORMAT  MODEL ID  CREATED  SIZE"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model pull ai/llama3.2:1B-Q8_0",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model ls",
+  "output": [
+   "MODEL                PARAMETERS  QUANTIZATION  ARCHITECTURE  MODEL ID      CREATED       SIZE",
+   "ai/llama3.2:1B-Q8_0  1.24 B      Q8_0          llama         a15c3117eeeb  20 hours ago  1.22 GiB"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model run ai/llama3.2:1B-Q8_0 \"Hi\"",
+  "output": [
+   "Hello! How can I help you today?"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model run ai/llama3.2:1B-Q8_0",
+  "output": [
+   "Interactive chat mode started. Type '/bye' to exit.",
+   "> why is water blue?",
+   "Water appears blue because ..."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model rm ai/llama3.2:1B-Q8_0",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model pull hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF",
+  "output": [
+   "Downloaded: 769.73 MB",
+   "Model pulled successfully"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker run -d -p 5000:5000 --name registry registry:2",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model tag hf.co/bartowski/Llama-3.2-1B-Instruct-GGUF localhost:5000/foobar",
+  "output": [
+   "Model \"hf.co/bartowski/llama-3.2-1b-instruct-gguf\" tagged successfully with \"localhost:5000/foobar:latest\""
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model push localhost:5000/foobar",
+  "output": [
+   "Uploaded: 770.00 MB",
+   "Model pushed successfully"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model push localhost:5000/foobar",
+  "output": [
+   "Uploaded: 770.00 MB",
+   "Model pushed successfully"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker model ls",
+  "output": [
+   "MODEL NAME                                  PARAMETERS  QUANTIZATION  ARCHITECTURE  MODEL ID      CREATED       SIZE",
+   "ai/llama3.2:1B-Q8_0                         1.24 B      Q8_0          llama         a15c3117eeeb  2 months ago  1.22 GiB",
+   "hf.co/bartowski/llama-3.2-1b-instruct-gguf  1.24B                     llama         7ca6390d8288  8 months ago  808M",
+   "localhost:5000/foobar:latest  "
+  ]
+ },
+ {
+  "page": 3,
+  "text": "# Pull the AI model for chatbot and agents\ndocker model pull ai/llama3.2:1B-Q8_0",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "# Clone the repository\ngit clone https://github.com/ajeetraina/catalog-service-node-chatbot.git\ncd catalog-service-node-chatbot\n\n# Start the complete system\ndocker compose up -d --build",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "# Test natural language queries\ncurl -X POST http://localhost:8082/api/chat \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"message\": \"What are your most expensive electronics?\"}'\n\n\n# Test category lookup\ncurl http://localhost:8082/api/categories",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "# Use the provided import script\n./add-products.sh\n\n# Or use the Node.js automation script\nnpm run import-products",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "git clone https://github.com/dockersamples/genai-model-runner-metrics\ncd genai-model-runner-metrics",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "docker model pull ai/llama3.2:1B-Q8_0",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "docker compose up -d --build",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ }
+]

@@ -1,119 +1,124 @@
-# Simspace — simulated Docker labs
+# Simspace: the workshop in a simulated terminal
 
-**Simspace** is the browser-based half of Docker Workshop: short labs with a
-**simulated** terminal, so learners can practise Docker concepts with nothing
-installed. It is served at **https://www.dockerworkshop.com/simspace/**.
+**Simspace** is the browser-based version of the Docker Workshop, served at
+**https://www.dockerworkshop.com/simspace/**. It has one lab for every
+**Labspace** track (the hands-on workshop in `../docs`, run on your own Docker
+installation).
 
-**Labspace** is everything else on the site: the real, hands-on workshop
-chapters you run on your own Docker installation (`docs/`, built by MkDocs).
+**Simspace is generated from the Labspace docs. It contains no content of its own.**
 
-> Simspace is **not** a Docker environment. Every command is matched against
-> scripted scenarios and produces predefined output. Commands a lab doesn't
-> define return an error; they never pretend to succeed.
+- Every page of a track becomes a section of its lab, with the same tested
+  wording, commands and images.
+- Every command block in the docs gets a **Run** button that types it into
+  the simulated terminal.
+- A command prints the output **shown in the docs**, verbatim: the output
+  block that follows it, or the output in the same transcript block. When the
+  docs show no output for a command, the terminal prints one line,
+  `(simulated) ✓ Command accepted. The workshop instructions describe what to expect.`
+  It never invents output.
+- Nothing runs on the learner's machine. Every lab opens with a notice saying
+  so and links to its Labspace track.
 
 It runs on the official [Simspace](https://github.com/dockersamples/simspace)
-runtime, following the
-[simspace-starter](https://github.com/dockersamples/simspace-starter) layout.
-The app is a prebuilt image; this directory only holds content.
+runtime ([simspace-starter](https://github.com/dockersamples/simspace-starter)
+layout).
 
 ```
 simspace/
-  labs/<id>/            one directory per lab (the directory name is its id)
-    labspace.yaml       title, catalog card, terminal, sections + milestone steps
-    simulator.yaml      command behaviour: state + scenarios (when → then)
-    NN-*.md             one markdown page per section
-  tests/
-    playthrough.ts      drives every lab through the real simulator engine
-    <id>.yaml           scripted commands + expected results for each lab
-  compose.yaml          dev preview, validate, test (only Docker needed)
-  build.sh              builds the static app and publishes it to ../site/simspace/
+  tracks.yaml            the 18 tracks: id, mkdocs nav group, card text, icon
+                         (+ 3 reviewed command→output pairings)
+  generator/
+    generate.ts          docs → labs/ (runs in the Simspace authoring image)
+    pairings.md          every command → documented-output pairing, for review
+    report.tsv           per page: commands, and how many have documented output
+    expected/<id>.json   what each Run block must print (used by the tests)
+  labs/<id>/             GENERATED: labspace.yaml, simulator.yaml, pages/…
+  tests/playthrough.ts   plays every lab through the real simulator engine
+  compose.yaml           generate / validate / test / dev preview
+  build.sh               generate → validate → test → publish to ../site/simspace/
 ```
 
-## Current labs
+## When the workshop docs change
 
-| Lab | Real Labspace companion |
-| --- | --- |
-| `docker-101-first-commands`: Docker 101: First Docker Commands | [What is a container](https://www.dockerworkshop.com/lab1/what-is-a-container/) |
-| `images-and-containers`: Understanding Images and Containers | [What is a container](https://www.dockerworkshop.com/lab1/what-is-a-container/), [Running Postgres Containers](https://www.dockerworkshop.com/lab1/postgres/) |
-| `container-lifecycle`: Docker Container Lifecycle | [Running Postgres Containers](https://www.dockerworkshop.com/lab1/postgres/) |
-
-## Authoring loop
-
-From this directory (`cd simspace`):
+Edit the Labspace page in `docs/`, never `simspace/labs/`, then run:
 
 ```bash
-docker compose up dev                # live preview: http://localhost:5173 (refresh to see edits)
-docker compose run --rm validate     # official validator: must be 0 errors, 0 warnings
-docker compose run --rm test         # play every scripted command through the engine
+simspace/build.sh        # regenerate, validate, test, publish to site/simspace/
+mkdocs build -d site     # as usual for Labspace
 ```
 
-## Adding a lab
+Commit `docs/`, `simspace/` and `site/` together. CI fails if `simspace/labs`
+is out of date with `docs/`.
 
-1. **Create `labs/<new-id>/labspace.yaml`.** Copy an existing lab. Keep the
-   `(Simulated)` suffix in `title`, the `Simulated` tag and the
-   `Simulated terminal` tab title, so learners always know it isn't real
-   Docker. `catalog:` sets the landing-page card: `title`, `description`,
-   `icon` (a [Material Symbols](https://fonts.google.com/icons) name), `tags`
-   (put the difficulty here, e.g. `Beginner`) and `order`. Only add
-   `estimatedMinutes` once you've timed real learners. Bump `version` whenever
-   you change steps.
-2. **Write the sections** (`NN-*.md`). Start with a welcome page that has a
-   `> [!IMPORTANT]` simulation notice, the learning objective, and a link to the
-   matching real Labspace chapter. End with a wrap-up that links to it again.
-   Shell blocks written as ` ```bash terminal-id=host ` get a **Run** button.
-   Every such block must be handled by a scenario (the validator checks this).
-   Use `no-run-button` on non-shell blocks such as `mermaid`.
-3. **Give every hands-on section `steps:`** (milestones). The lab is complete
-   when all steps are done; each step id must be completed by a scenario.
-4. **Write `simulator.yaml`.** Scenarios are matched top to bottom, and the
-   first match wins, so put specific cases before general ones. Use `state:` to
-   model what has happened (pulled, created, running...), and add
-   `completes: <step-id>` to the scenario that proves a step was done. Finish
-   with catch-alls that **fail** with a helpful message (non-zero `exit`), plus
-   a `defaults.unmatched` error and a `help` scenario that lists the
-   supported commands.
-5. **Write `tests/<new-id>.yaml`.** Cover the happy path (`completesLab: true`)
-   and the unsupported commands. The test fails if any scenario is never
-   exercised.
-6. **Build and publish**, then commit `simspace/` **and** `site/simspace/`
-   together:
+**Adding a track:** add it to `mkdocs.yml` `nav` as usual, then add an entry to
+`tracks.yaml` (its `nav` path and the card text from its Labspace homepage
+card).
 
-   ```bash
-   simspace/build.sh        # validate + test + assemble + copy into site/simspace/
-   ```
+Individual steps, from `simspace/`:
 
-Format reference: `spec/labspace.md` and `spec/simulator.md` in
-[dockersamples/simspace](https://github.com/dockersamples/simspace/tree/main/spec).
+```bash
+docker compose run --rm generate     # docs → labs/
+docker compose run --rm validate     # official Simspace validator: must be 0 errors, 0 warnings
+docker compose run --rm test         # playthrough tests (below)
+docker compose up dev                # preview at http://localhost:5173
+```
 
-### Simulator gotchas
+In the dev preview, images (which load from the Labspace site at `/<page>/images/`)
+don't appear. They do in the published site, and when you serve `site/` locally.
 
-- **A flag consumes the next non-flag token as its value.** The engine reads
-  `docker run -d nginx` as `-d=nginx` with no image. Write taught commands so
-  every boolean flag is followed by another flag (`docker run -d --name web ... nginx`),
-  and add an explicit error scenario for forms like `docker rm -f db`.
-- `command:` matches a **prefix**, so `docker ps` also matches `docker ps -a`.
-  Put the `-a` scenario first.
-- Arg matchers: `"value"` (equals), `true`/`false` (present/absent),
-  `{ any: true }`, `{ oneOf: [...] }`. Flags are templated without dashes:
-  `--name` becomes `{{ args.name }}`.
-- Base outputs on real captured Docker output wherever possible.
+## What the generator converts
 
-## How it is deployed
+Only MkDocs-specific syntax changes. The text does not.
 
-The site is hosted on **Vercel**, which serves the committed `site/` directory
-for both the MkDocs docs and Simspace. No routing rules are needed: the Simspace
-runtime uses relative asset paths and hash-based routes (`/simspace/#/labs/<id>/`),
-so it works from the `/simspace/` subfolder.
+| Labspace (MkDocs) | Simspace |
+| --- | --- |
+| `!!! note "Title"` / `??? tip` admonitions | GitHub alerts (`> [!NOTE]`) with the same text |
+| `=== "Tab"` content tabs | a bold label followed by the tab's content |
+| links to other pages (`../lab4/overview.md`) | absolute Labspace URLs |
+| images | the same files, served by the Labspace site (`/lab4/images/…`) |
+| `bash`/`sh`/`console`/`powershell`, and unlabeled blocks that start with a command | runnable (Run button) |
+| a transcript block (command + output in one block, or mislabeled e.g. `json`) | split into the command (runnable) and its output (shown below it) |
+| every other block (YAML, JSON, Dockerfile, output, mermaid) | shown, not runnable |
 
-- `simspace/build.sh` does what the official reusable workflow
-  (`dockersamples/simspace/.github/workflows/deploy-lab.yml`) does: validate,
-  copy the runtime image's static files, swap in these labs, generate
-  `labs.json`, write `config.json` (site title, analytics tracking off). The
-  output goes to `simspace/dist/` (gitignored) and `site/simspace/`. Images are
-  pinned by digest. To upgrade, update both digests in `build.sh` and in
-  `.github/workflows/simspace.yml`.
-- `mkdocs build` normally deletes `site/`. The hook in `hooks/simspace.py`
-  copies the Simspace app back into `site/simspace/` on every MkDocs build (and
-  under `mkdocs serve`), so rebuilding the docs never drops Simspace.
-- CI (`.github/workflows/simspace.yml`) validates the labs, runs the playthrough
-  tests, and checks that `site/simspace/labs` matches `simspace/labs`.
+Each page with commands gets one milestone ("Run the commands on …"),
+completed by its last command. A lab is complete when every page's milestone is
+done.
+
+## Tests (`docker compose run --rm test`)
+
+For each of the 18 labs, page by page, using the same markdown parser as the app:
+
+1. **Every Run button:** the block must match a scenario, exit 0, and print
+   exactly its expected output. That output must be either the simulated notice
+   or text that appears verbatim in the source docs page.
+2. **Re-runs:** every block is run again with the learner on that page, and
+   must print the same output.
+3. **Typed commands:** every line, and every `\`-continued command joined
+   into one line, must be handled. Lines that are only part of a multi-line
+   command (heredoc bodies, `--flag \` continuations) return an error pointing
+   to the Run button.
+4. **Completion:** every milestone completes. **Coverage:** every scenario is
+   used. **Unknown commands** fail with exit 127.
+
+## Deployment
+
+Vercel serves the committed `site/` directory, so `site/simspace/` is served at
+`/simspace/`. No routing rules are needed: the runtime uses relative assets and
+hash routes. `build.sh` assembles the app as the official
+`dockersamples/simspace` deploy workflow does, with images pinned by digest
+(update `build.sh` and `.github/workflows/simspace.yml` together), and
+analytics tracking off. `hooks/simspace.py` keeps `site/simspace/` in place
+when `mkdocs build` cleans `site/`.
+
+## Known limitations
+
+- The runtime's lab header reads "Labspace" (hard-coded upstream). Each lab
+  title says "(Simulated)", and the terminal tab is labelled "Simulated terminal".
+- Landing-page cards have no difficulty or duration: the Labspace docs don't
+  state them, and Simspace doesn't invent them.
+- Links that are already broken in the Labspace docs (e.g. `lab6/a2a/compose.yaml`)
+  are mirrored as-is.
+- The official Simspace validator checks each line of a code block on its own.
+  For continuation lines that start with a flag, the generator adds a
+  scenario that only satisfies that check; typing such a line on its own
+  returns the "use the Run buttons" error.

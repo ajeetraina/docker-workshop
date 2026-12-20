@@ -1,0 +1,146 @@
+# One Simspace lab per Labspace track. The generator (generator/generate.ts)
+# builds each lab from the pages listed under `nav` in ../mkdocs.yml, so the
+# simulated labs always mirror the tested Labspace content.
+#
+#   id:          lab id (URL: /simspace/#/labs/<id>/)
+#   nav:         path of titles to the track's group in mkdocs.yml `nav`
+#   exclude:     sub-groups of that group that are their own track
+#   description: card text, verbatim from the Labspace homepage card (or the
+#                track's overview page where the homepage has no card)
+#   icon:        Material Symbols name for the card
+#   tag:         the Labspace section the track belongs to
+tracks:
+  - id: docker-101
+    title: "Docker 101"
+    nav: ["Docker 101", "Inner-Loop Development workflow"]
+    description: "Core container concepts and a real-world sample app - inner vs outer loop, running Postgres, and the Product Catalog develop → test → build → secure flow."
+    icon: deployed_code
+    tag: "Docker Fundamentals"
+
+  - id: product-catalog
+    title: "Product Catalog - A Sample Demo App"
+    nav: ["Docker 101", "Product catalog - A Sample Demo App"]
+    description: "This repo is a demo project that demonstrates all of Docker's services in a single project."
+    icon: storefront
+    tag: "Docker Fundamentals"
+
+  - id: kubernetes-101
+    title: "Kubernetes 101"
+    nav: ["Kubernetes 101"]
+    description: "Deploy a real app to a live cluster and learn the building blocks hands-on - Pods, Deployments, Services, scaling, rolling updates, and Ingress."
+    icon: hub
+    tag: "Docker Fundamentals"
+
+  - id: docker-agent
+    title: "Docker Agent"
+    nav: ["Docker and AI", "Docker Agent"]
+    description: "Build, run, and share AI agents with Docker's declarative multi-agent runtime - concepts, built-in tools, MCP/DMR/RAG integrations, and projects."
+    icon: smart_toy
+    tag: "Docker & AI"
+
+  - id: docker-model-runner
+    title: "Docker Model Runner"
+    nav: ["Docker and AI", "Docker Model Runner"]
+    description: "Run LLMs locally inside Docker - no cloud required, GPU-accelerated inference out of the box."
+    icon: rocket_launch
+    tag: "Docker & AI"
+
+  - id: mcp-catalog-toolkit
+    title: "MCP Catalog & Toolkit"
+    nav: ["Docker and AI", "MCP Catalog and Toolkit"]
+    description: "Connect AI models to real tools and services via the Model Context Protocol, managed securely through Docker."
+    icon: power
+    tag: "Docker & AI"
+
+  - id: agentic-compose
+    title: "Agentic Compose"
+    nav: ["Docker and AI", "Agentic Compose"]
+    description: "Multi-agent workflows orchestrated with Docker Compose - DevDuck, agentic Product Catalog, and an A2A fact checker."
+    icon: extension
+    tag: "Docker & AI"
+
+  - id: docker-sandboxes
+    title: "Docker Sandboxes"
+    nav: ["Docker and AI", "Docker Sandboxes"]
+    description: "Run AI coding agents in isolated microVMs with the `sbx` CLI - credential proxying, network policy, and governance at scale."
+    icon: science
+    tag: "Docker & AI"
+
+  - id: sandboxes-raspberry-pi
+    title: "Sandboxes on Raspberry Pi"
+    nav: ["Docker and AI", "Docker Sandboxes on Raspberry Pi"]
+    description: "Run agents in microVMs on a Raspberry Pi 5 - isolation, network policy, and fitting it all on 8 GB of RAM."
+    icon: memory
+    tag: "Docker & AI"
+
+  - id: cloud-sandboxes
+    title: "Cloud Sandboxes"
+    nav: ["Docker and AI", "Cloud Sandboxes"]
+    description: "Scale `sbx` agents onto Docker-managed infrastructure - the same CLI with a `--cloud` flag."
+    icon: cloud
+    tag: "Docker & AI"
+
+  - id: ai-governance
+    title: "AI Governance"
+    nav: ["Docker and AI", "AI Governance"]
+    description: "Enforce policy on agents - network and filesystem controls, MCP guardrails, observability, and sandbox kits."
+    icon: policy
+    tag: "Docker & AI"
+
+  - id: container-security
+    title: "Container Security"
+    nav: ["Docker and Security", "Container Security"]
+    description: "Harden images with best practices - minimal base images, multi-stage builds, non-root users, read-only filesystems, and secrets handling."
+    icon: lock
+    tag: "Docker & Security"
+
+  - id: docker-scout
+    title: "Docker Scout"
+    nav: ["Docker and Security", "Docker Scout (Reactive Approach)"]
+    description: "A reactive approach - continuous scanning, CI integration, and recommendations to fix vulnerabilities."
+    icon: search
+    tag: "Docker & Security"
+
+  - id: dhi-proactive
+    title: "DHI (Pro-active Approach)"
+    nav: ["Docker and Security", "DHI (Pro-active Approach)"]
+    description: "Start Secure. Docker Hardened Images are purpose-built from the ground up to be extremely minimal - not stripped-down versions of something bloated."
+    icon: verified_user
+    tag: "Docker & Security"
+
+  - id: docker-hardened-images
+    title: "Docker Hardened Images"
+    nav: ["Docker and Security", "Docker Hardened Images (Reference)"]
+    description: "A proactive approach - migrate to DHI, image scanning, compliance, and attestations."
+    icon: shield
+    tag: "Docker & Security"
+
+  - id: dhictl-supply-chain
+    title: "Supply Chain with dhictl"
+    nav: ["Docker and Security", "Securing the Supply Chain with dhictl"]
+    description: "Secure the supply chain end-to-end - browse the DHI catalog and migrate to hardened images with `dhictl`."
+    icon: link
+    tag: "Docker & Security"
+
+  - id: docker-offload
+    title: "Docker Offload"
+    nav: ["Docker Offload"]
+    exclude: ["Cloud Sandboxes Workshop"]
+    description: "Enable Docker Offload, start a session, and run GPU workloads on cloud infrastructure."
+    icon: bolt
+    tag: "Docker Offload"
+
+  - id: offload-cloud-sandboxes
+    title: "Cloud Sandboxes Workshop"
+    nav: ["Docker Offload", "Cloud Sandboxes Workshop"]
+    description: "Master the cloud sandbox lifecycle hands-on - sizing, idle timeout, TTL, stop/resume/delete, multi-machine workflows, and cost control."
+    icon: cloud_sync
+    tag: "Docker Offload"
+
+# Reviewed pairings the generator's heuristic misses: on these pages the block
+# starting with `first_line` is the documented output of the command block
+# right before it (the prose between them introduces it as output).
+outputs:
+  - { doc: lab8/getting-started.md, first_line: "INFO: Starting Docker daemon" }
+  - { doc: lab8/projects/declarative-environments.md, first_line: "── LOAD ENVIRONMENT" }
+  - { doc: lab8/projects/local-models.md, first_line: "agent@dmr-test:dmr-test$" }

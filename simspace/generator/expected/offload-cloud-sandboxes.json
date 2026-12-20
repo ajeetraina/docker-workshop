@@ -1,0 +1,139 @@
+[
+ {
+  "page": 2,
+  "text": "docker offload --help",
+  "output": [
+   "Usage:  docker offload COMMAND",
+   "",
+   "Commands:",
+   "  create     Create (or connect to) a cloud sandbox",
+   "  status     Show the status of the cloud sandbox",
+   "  stop       Pause the cloud sandbox",
+   "  rm         Delete the cloud sandbox",
+   "  ..."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker offload create",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker context ls",
+  "output": [
+   "NAME             DESCRIPTION                               DOCKER ENDPOINT",
+   "default          Current DOCKER_HOST based configuration   unix:///var/run/docker.sock",
+   "desktop-linux    Docker Desktop                            unix:///...docker.sock",
+   "docker-cloud *   docker cloud context                      unix:///...docker-cloud.sock"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker info | grep -E \"(Server Version|Operating System)\"",
+  "output": [
+   " Server Version: 28.0.2",
+   " Operating System: Ubuntu 22.04.5 LTS"
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker offload create --cpus 8 --memory 16g --ttl 4h",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker offload status",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker offload create --cpus 16 --memory 32g --recreate",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "# 1. Save what you need out of the current sandbox\ndocker push myorg/myapp:cloud-wip\n\n# 2. Recreate at the new size\ndocker offload create --cpus 16 --memory 32g --recreate\n\n# 3. Pull back what you saved\ndocker pull myorg/myapp:cloud-wip",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "docker offload create --idle-timeout 30m",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "docker offload create --keep-alive",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "docker offload create --ttl 8h",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "docker offload create --cpus 8 --memory 16g --keep-alive --ttl 6h",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "docker offload stop",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "docker offload rm            # prompts for confirmation\ndocker offload rm --force    # skips the prompt",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "docker offload create",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "docker --context desktop-linux ps -a\ndocker --context desktop-linux compose up",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "docker --cloud build .      # ✅ runs this build in the cloud\ndocker build --cloud .      # ❌ \"unknown flag: --cloud\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "# Create / connect, sized, with both timers bounded\ndocker offload create --cpus 8 --memory 16g --idle-timeout 30m --ttl 6h\n\n# Inspect (never wakes a paused sandbox)\ndocker offload status\n\n# Resize (DESTROYS data — push images first)\ndocker offload create --cpus 16 --memory 32g --recreate\n\n# Pause to stop billing (data preserved, account-wide)\ndocker offload stop\n\n# Resume: just run any operational command\ndocker run hello-world\n\n# Delete everything (account-wide, irreversible)\ndocker offload rm --force\n\n# Offload a single command without switching context\ndocker --cloud build .",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ }
+]

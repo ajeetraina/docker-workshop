@@ -46,7 +46,7 @@ A hands-on workshop covering modern Docker development — from inner-loop workf
 The site offers two ways to learn:
 
 - **Labspace**: the hands-on workshop chapters in `docs/`, run on your own Docker installation.
-- **Simspace**: short browser-based labs with a simulated terminal, served at [`/simspace/`](https://www.dockerworkshop.com/simspace/). See [`simspace/README.md`](simspace/README.md) to author new simulated labs.
+- **Simspace**: the same tracks in the browser with a simulated terminal, served at [`/simspace/`](https://www.dockerworkshop.com/simspace/). It is generated from `docs/`; see [`simspace/README.md`](simspace/README.md).
 
 ## Running the Lab locally
 

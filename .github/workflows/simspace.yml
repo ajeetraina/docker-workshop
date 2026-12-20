@@ -2,15 +2,16 @@ name: Validate Simspace labs
 
 # Validates the simulated labs under simspace/labs (the official Simspace
 # validator) and plays every supported command through the real simulator
-# engine (simspace/tests). Based on dockersamples/simspace-starter's
+# engine (simspace/tests). Labs are generated from docs/, so docs changes
+# trigger this too. Based on dockersamples/simspace-starter's
 # validate.yml. Publishing is NOT done here: simspace/build.sh writes the app
 # into site/simspace/, which Vercel serves with the rest of the committed site.
 on:
   push:
     branches: [main]
-    paths: ["simspace/**", ".github/workflows/simspace.yml"]
+    paths: ["simspace/**", "docs/**", "mkdocs.yml", ".github/workflows/simspace.yml"]
   pull_request:
-    paths: ["simspace/**", ".github/workflows/simspace.yml"]
+    paths: ["simspace/**", "docs/**", "mkdocs.yml", ".github/workflows/simspace.yml"]
   workflow_dispatch:
 
 permissions:
@@ -25,6 +26,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Labs are in sync with the Labspace docs
+        # Labs are generated from docs/ + mkdocs.yml; regenerate and diff.
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE:/repo" "$AUTHORING_IMAGE" \
+            node scripts/run-ts.mjs /repo/simspace/generator/generate.ts /repo
+          git diff --exit-code -- simspace/labs simspace/generator \
+            || (echo "::error::simspace/labs is stale. Run simspace/build.sh and commit." && exit 1)
+
       - name: Validate labs
         run: |
           docker run --rm -v "$GITHUB_WORKSPACE/simspace/labs:/labs:ro" \
@@ -35,7 +44,9 @@ jobs:
           docker run --rm \
             -v "$GITHUB_WORKSPACE/simspace/labs:/labs:ro" \
             -v "$GITHUB_WORKSPACE/simspace/tests:/tests:ro" \
-            "$AUTHORING_IMAGE" node scripts/run-ts.mjs /tests/playthrough.ts /labs
+            -v "$GITHUB_WORKSPACE/docs:/docs:ro" \
+            -v "$GITHUB_WORKSPACE/simspace/generator/expected:/expected:ro" \
+            "$AUTHORING_IMAGE" node scripts/run-ts.mjs /tests/playthrough.ts /labs /docs /expected
 
       - name: Published copy is up to date
         # site/simspace/labs must match simspace/labs, i.e. build.sh was re-run.

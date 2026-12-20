@@ -41,6 +41,14 @@ Pick any track and go - each card links to that track's starting point.
 
     [Start →](lab1/overview/)
 
+-   🛒 __Product Catalog__
+
+    ---
+
+    This repo is a demo project that demonstrates all of Docker's services in a single project.
+
+    [Start →](product-catalog/overview/)
+
 -   ☸️ __Kubernetes 101__
 
     ---
@@ -146,6 +154,14 @@ Run models locally, wire them to tools via MCP, build agents, and safely sandbox
     A reactive approach - continuous scanning, CI integration, and recommendations to fix vulnerabilities.
 
     [Start →](security/scout-reactive/overview/)
+
+-   🧷 __DHI (Pro-active Approach)__
+
+    ---
+
+    Start Secure. Docker Hardened Images are purpose-built from the ground up to be extremely minimal - not stripped-down versions of something bloated.
+
+    [Start →](security/dhi-proactive/overview/)
 
 -   🛡️ __Docker Hardened Images__
 

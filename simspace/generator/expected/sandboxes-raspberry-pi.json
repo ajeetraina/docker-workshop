@@ -1,0 +1,315 @@
+[
+ {
+  "page": 2,
+  "text": "cat /proc/device-tree/model; echo\nuname -m\nls -l /dev/kvm",
+  "output": [
+   "Raspberry Pi 5 Model B Rev 1.1",
+   "aarch64",
+   "crw-rw----+ 1 root kvm 10, 232 Nov 22 15:56 /dev/kvm"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "groups | grep -w kvm",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sudo usermod -aG kvm $USER",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "curl -fLO https://github.com/docker/sbx-releases/releases/latest/download/DockerSandboxes-linux-arm64-ubuntu2604.deb\nsudo apt-get install -y ./DockerSandboxes-linux-arm64-ubuntu2604.deb\nsbx version",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx version v0.54.0 4bec4a5ce093466e54b034146965b143d065dc09",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx login",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx diagnose",
+  "output": [
+   "INSTALLATION",
+   "  ✓ Binary version — v0.54.0",
+   "  ✓ Daemon — healthy",
+   "PLATFORM",
+   "  ✓ Virtualization — supported",
+   "      /dev/kvm is accessible",
+   "CONNECTION",
+   "  ✓ Authentication — authenticated",
+   "  ✓ Global network policy — initialized",
+   "",
+   "  16 passed · 4 skipped"
+  ]
+ },
+ {
+  "page": 3,
+  "text": "mkdir -p ~/Projects/pi-sbx-lab\ncd ~/Projects/pi-sbx-lab\necho \"hello from the Pi host\" > hello.txt\n\nsbx create --name pi-lab --cpus 2 --memory 2g shell .",
+  "output": [
+   "SANDBOX",
+   "  Name:       pi-lab",
+   "  Agent:      shell",
+   "  Workspace:  /home/ajeetraina/Projects/pi-sbx-lab (rw)",
+   "  CPU:        2",
+   "  Memory:     2g",
+   "",
+   "  ✓ image — ready",
+   "",
+   "  ✓ Created sandbox pi-lab"
+  ]
+ },
+ {
+  "page": 3,
+  "text": "uname -rm                     # on the Pi\nsbx exec pi-lab uname -rm     # in the sandbox",
+  "output": [
+   "7.3.0-1003-raspi aarch64",
+   "7.0.14 aarch64"
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx exec pi-lab nproc\nsbx exec pi-lab free -m",
+  "output": [
+   "2",
+   "               total        used        free      shared  buff/cache   available",
+   "Mem:            1989          98        1693           0         216        1891",
+   "Swap:              0           0           0"
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx exec pi-lab cat hello.txt\nsbx exec pi-lab sh -c 'echo \"written in sandbox\" > from-sandbox.txt'\ncat from-sandbox.txt",
+  "output": [
+   "hello from the Pi host",
+   "written in sandbox"
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec pi-lab ls -la $HOME\nsbx exec pi-lab ls $HOME/.ssh $HOME/.claude",
+  "output": [
+   "drwxr-xr-t 3 root  root  4096 Nov 22 10:52 .",
+   "drwxr-xr-x 1 root  root  4096 Nov 22 10:52 ..",
+   "drwxr-xr-t 4 agent agent 4096 Nov 22 10:52 Projects",
+   "",
+   "ls: cannot access '/home/ajeetraina/.ssh': No such file or directory",
+   "ls: cannot access '/home/ajeetraina/.claude': No such file or directory"
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec pi-lab id",
+  "output": [
+   "uid=1000(agent) gid=1000(agent) groups=1000(agent),27(sudo),999(docker)"
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec pi-lab sh -c 'cat /proc/device-tree/model; ls /dev/i2c* /dev/gpiochip* /dev/kvm /dev/vcio'",
+  "output": [
+   "cat: /proc/device-tree/model: No such file or directory",
+   "ls: cannot access '/dev/i2c*': No such file or directory",
+   "ls: cannot access '/dev/gpiochip*': No such file or directory",
+   "ls: cannot access '/dev/kvm': No such file or directory",
+   "ls: cannot access '/dev/vcio': No such file or directory"
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx exec pi-lab curl -sS -o /dev/null -w \"%{http_code}\\n\" https://github.com\nsbx exec pi-lab curl -sS -o /dev/null -w \"%{http_code}\\n\" https://example.com",
+  "output": [
+   "200",
+   "403"
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx policy allow network --sandbox pi-lab example.com\nsbx exec pi-lab curl -sS -o /dev/null -w \"%{http_code}\\n\" https://example.com",
+  "output": [
+   "Added rule 111c0a31-4434-4c81-8137-1809fa21be4d to policy local (scope: sandbox:pi-lab): example.com [tcp]",
+   "200"
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx policy deny network --sandbox pi-lab github.com\nsbx exec pi-lab curl -sS -o /dev/null -w \"%{http_code}\\n\" https://github.com",
+  "output": [
+   "Added rule b9e09440-d8ae-40e4-875d-77671ea7f5f0 to policy local (scope: sandbox:pi-lab): github.com [tcp,udp]",
+   "403"
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx policy log pi-lab",
+  "output": [
+   "BLOCKED REQUESTS",
+   "SANDBOX   TYPE      HOST              REASON                                  COUNT",
+   "pi-lab    network   github.com:443    Denied by local rule                    1",
+   "pi-lab    network   example.com:443   No matching allow rule (default deny)   1",
+   "",
+   "ALLOWED REQUESTS",
+   "pi-lab    network   example.com:443                                           1",
+   "pi-lab    network   github.com:443                                            1"
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx policy rm network --sandbox pi-lab --resource github.com\nsbx exec pi-lab curl -sS -o /dev/null -w \"%{http_code}\\n\" https://github.com",
+  "output": [
+   "Removed rule from policy local: resources=github.com",
+   "200"
+  ]
+ },
+ {
+  "page": 6,
+  "text": "which docker || echo \"no docker on the Pi\"\nsbx exec pi-lab docker version --format '{{.Server.Version}} {{.Server.Arch}}'",
+  "output": [
+   "no docker on the Pi",
+   "29.10.0 arm64"
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx exec pi-lab docker run --rm alpine uname -m",
+  "output": [
+   "aarch64"
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx exec pi-lab docker run --rm --platform linux/amd64 alpine uname -m",
+  "output": [
+   "exec /bin/uname: exec format error"
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx exec pi-lab docker run -d --name web -p 8080:80 nginx:alpine",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx port publish pi-lab 8080:8080\nsbx port ls pi-lab\ncurl -s http://127.0.0.1:8080 | grep -i '<title>'",
+  "output": [
+   "Published 127.0.0.1:8080 -> 8080/tcp4",
+   "HOST IP     HOST PORT   SANDBOX PORT   PROTOCOL",
+   "127.0.0.1   8080        8080           tcp4",
+   "<title>Welcome to nginx!</title>"
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx port unpublish pi-lab 8080:8080",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx stop pi-lab\nsbx exec pi-lab docker ps -a --format '{{.Names}} {{.Status}}'",
+  "output": [
+   "web Exited (255) 1 second ago"
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx exec pi-lab python3 -c \"b=bytearray(3*1024**3); print(len(b))\"",
+  "output": [
+   "MemoryError"
+  ]
+ },
+ {
+  "page": 7,
+  "text": "for i in 2 3; do\n  mkdir -p ~/Projects/pi-sbx-lab-$i\n  sbx create --name pi-lab-$i --cpus 1 --memory 1g shell ~/Projects/pi-sbx-lab-$i\ndone\nsbx ls\nfree -m",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx exec pi-lab sh -c 'for i in 1 2; do (timeout 45 sh -c \"while :; do :; done\") & done; wait'",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "watch -n 2 'cat /sys/class/thermal/thermal_zone0/temp /sys/class/hwmon/hwmon*/fan1_input'",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx df",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "mkdir -p ~/Projects/pi-sbx-claude\nsbx create --name pi-claude --cpus 2 --memory 2g claude ~/Projects/pi-sbx-claude",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "sbx exec pi-claude claude --version\nsbx exec pi-claude uname -m",
+  "output": [
+   "2.1.330 (Claude Code)",
+   "aarch64"
+  ]
+ },
+ {
+  "page": 8,
+  "text": "sbx run --name pi-claude",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "python3 ~/Projects/pi-sbx-claude/pi_temp.py",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "sbx rm pi-lab pi-lab-2 pi-lab-3 pi-claude\nsbx ls",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "sbx rm --force pi-lab pi-lab-2 pi-lab-3 pi-claude",
+  "output": [
+   "Removed sandbox pi-lab",
+   "Removed sandbox pi-lab-2",
+   "Removed sandbox pi-lab-3",
+   "Removed sandbox pi-claude"
+  ]
+ }
+]

@@ -1,0 +1,530 @@
+[
+ {
+  "page": 1,
+  "text": "git clone https://github.com/ajeetraina/labspace-docker-ai-governance\ncd labspace-docker-ai-governance\nbash start-labspace.sh",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx version",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "brew install docker/tap/sbx",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "winget install -h Docker.sbx",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "msiexec /i DockerSandboxes.msi /quiet",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sudo apt install ./DockerSandboxes-linux-amd64-ubuntu2604.deb",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sudo dnf install ./DockerSandboxes-linux-amd64-rockylinux8.rpm",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "curl -fsSL https://get.docker.com | sudo REPO_ONLY=1 sh\nsudo apt-get install docker-sbx",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sudo usermod -aG kvm $USER && newgrp kvm",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "docker login",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx policy reset",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx policy ls",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "mkdir -p ~/workdemo",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx policy reset    # choose Balanced when prompted",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "printf \"Docker Hub username: \"\nread -r DOCKER_USER\nprintf \"Personal Access Token: \"\nstty -echo; read -r DOCKER_PAT; stty echo; printf \"\\n\"\n\nRESPONSE=\"$(curl -fsS -X POST https://hub.docker.com/v2/users/login \\\n  -H \"Content-Type: application/json\" \\\n  -d \"{\\\"username\\\":\\\"$DOCKER_USER\\\",\\\"password\\\":\\\"$DOCKER_PAT\\\"}\")\"\n\nexport ORG=<your-org>\nif command -v jq >/dev/null 2>&1; then\n  export TOKEN=\"$(printf '%s' \"$RESPONSE\" | jq -r '.token')\"\nelse\n  export TOKEN=\"$(printf '%s' \"$RESPONSE\" | grep -o '\"token\":\"[^\"]*\"' | sed 's/.*:\"//;s/\"$//')\"\nfi\n\n[ -n \"$TOKEN\" ] && [ \"$TOKEN\" != \"null\" ] && echo \"Token captured.\" || echo \"Failed to get token - check your username/PAT.\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "curl -fsSL https://raw.githubusercontent.com/ajeetraina/labspace-docker-ai-governance/main/labspace/assets/setup-policies.sh -o setup-policies.sh\nbash setup-policies.sh",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx policy reset",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx policy ls",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx policy ls | grep -i anthropic                          # is Anthropic allowed?\nsbx policy ls | grep -iE \"network|PROVENANCE|Governance\"   # network rules only\nsbx policy ls | grep -iE \"paste|anthropic|docker\"          # specific hosts",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "mkdir -p ~/workdemo/scratch && cd ~/workdemo/scratch\nsbx run shell .",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "curl -sS https://api.anthropic.com -o /dev/null -w \"anthropic: %{http_code}\\n\"\ncurl -sS https://paste.ee -o /dev/null -w \"paste.ee: %{http_code}\\n\"\ncurl -sS https://example.com -o /dev/null -w \"example.com: %{http_code}\\n\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "curl -v https://paste.ee 2>&1 | head -50",
+  "output": [
+   "* Uses proxy env variable https_proxy == 'http://gateway.docker.internal:3128'"
+  ]
+ },
+ {
+  "page": 4,
+  "text": "curl -v https://paste.ee 2>&1 | head -80 | tail -30",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "exit",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "export ORG=<your-org>\n\nif [ -n \"$TOKEN\" ] && [ \"$TOKEN\" != \"null\" ]; then\n  echo \"Reusing the token from the Network Enforcement Demo.\"\nelse\n  printf \"Docker Hub username: \"\n  read -r DOCKER_USER\n  printf \"Personal Access Token: \"\n  stty -echo; read -r DOCKER_PAT; stty echo; printf \"\\n\"\n\n  RESPONSE=\"$(curl -fsS -X POST https://hub.docker.com/v2/users/login \\\n    -H \"Content-Type: application/json\" \\\n    -d \"{\\\"username\\\":\\\"$DOCKER_USER\\\",\\\"password\\\":\\\"$DOCKER_PAT\\\"}\")\"\n\n  if command -v jq >/dev/null 2>&1; then\n    export TOKEN=\"$(printf '%s' \"$RESPONSE\" | jq -r '.token')\"\n  else\n    export TOKEN=\"$(printf '%s' \"$RESPONSE\" | grep -o '\"token\":\"[^\"]*\"' | sed 's/.*:\"//;s/\"$//')\"\n  fi\n\n  [ -n \"$TOKEN\" ] && [ \"$TOKEN\" != \"null\" ] && echo \"Token captured.\" || echo \"Failed to get token - check your username/PAT.\"\nfi",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "curl -fsSL https://raw.githubusercontent.com/ajeetraina/labspace-docker-ai-governance/main/labspace/assets/setup-policies.sh -o setup-policies.sh\nbash setup-policies.sh filesystem",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx policy reset",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx policy ls",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx policy ls --include-inactive",
+  "output": [
+   "PROVENANCE   APPLIES_TO   POLICY/RULE                                              TYPE               DECISION   RESOURCES",
+   "remote       all          allowwork / allowwork                                    filesystem:write   allow      /Users/ajeetraina/work/**",
+   "remote       all          workdemo / workdemo                                      filesystem:write   allow      /Users/ajeetraina/workdemo/**",
+   "remote       all          labproject / validatekit                                 filesystem:write   allow      /Users/ajeetraina/.labspace/project/**",
+   "remote       all          allowcodexx / allowcodex                                 filesystem:write   allow      C:\\Users\\ajeet\\work",
+   "remote       all          allowscratch / allowscratch                              filesystem:write   allow      /Users/ajeetraina/scratch",
+   "remote       all          allowfs / allowfs                                        filesystem:write   allow      ~/labspace-fs-test/**",
+   "remote       all          Labspace AI Governance - filesystem / allow workdemo     filesystem:write   allow      ~/workdemo/**",
+   "remote       all          Labspace AI Governance - filesystem / deny credentials   filesystem:write   deny       ~/.aws/**",
+   "                                                                                                                 ~/.config/gcloud/**",
+   "                                                                                                                 ~/.docker/config.json",
+   "                                                                                                                 ~/.kube/config",
+   "                                                                                                                 ~/.ssh/**",
+   "remote       all          allowin / allowinn                                       filesystem:write   allow      C:\\Users\\ajeet\\Downloads\\sbx-kits-box-main\\*"
+  ]
+ },
+ {
+  "page": 5,
+  "text": "mkdir -p ~/workdemo/test-1\nmkdir -p ~/workdemo/test-2\nmkdir -p /tmp/outside-workdemo",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "cd ~/workdemo/test-1\nsbx run shell .",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "echo \"hello from the agent\" > proof.txt\nexit",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "cat ~/workdemo/test-1/proof.txt",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "cd ~/workdemo/test-2\nsbx run shell . ~/.ssh:ro",
+  "output": [
+   "ERROR: failed to create sandbox: ... status 403: mount policy denied:",
+   "/Users/<you>/.ssh: ... action=fs:mount:read,",
+   "resource=fs:path:/Users/<you>/.ssh"
+  ]
+ },
+ {
+  "page": 5,
+  "text": "cd /tmp/outside-workdemo\nsbx run shell .",
+  "output": [
+   "ERROR: failed to create sandbox: ... status 403: mount policy denied:",
+   "/private/tmp/outside-workdemo: no applicable policies for",
+   "op(action=fs:mount:write, resource=fs:path:/private/tmp/outside-workdemo)"
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx ls",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "brew install docker/tap/sbx@nightly",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "brew unlink sbx 2>/dev/null; brew link --overwrite sbx@nightly",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "msiexec /i DockerSandboxes.msi /quiet",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sudo apt install ./DockerSandboxes-linux-amd64-ubuntu2604.deb",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx version",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "mkdir -p ~/workdemo/mcp-gateway-lab && cd ~/workdemo/mcp-gateway-lab\ncurl -fsSL https://raw.githubusercontent.com/ajeetraina/labspace-docker-ai-governance/main/labspace/assets/mcp-gateway-compose.yaml -o compose.yaml\ndocker compose up -d",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "export SBX_MCP_URL=http://localhost:8811\nsbx daemon stop && sbx daemon start -d",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "export SBX_MCP_URL=https://gateway.docker.com\nsbx daemon stop && sbx daemon start -d",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx mcp --help",
+  "output": [
+   "Available Commands:",
+   "  add         Register an MCP server",
+   "  auth        Authorize MCP servers",
+   "  bundle      Manage MCP server bundles",
+   "  inspect     Show MCP server details",
+   "  load        Load an already-registered MCP server into a running sandbox",
+   "  ls          List registered MCP servers",
+   "  rm          Remove a registered MCP server"
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx mcp add local-wiki --command docker --args \"run,-i,--rm,mcp/wikipedia-mcp\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx mcp ls\nsbx mcp inspect local-wiki",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "# Bring up a sandbox with the server attached from the start\ncd ~/workdemo\nsbx run claude --static-mcp local-wiki\n\n# ...or load it into a sandbox that's already running\nsbx mcp load local-wiki",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx mcp rm local-wiki 2>/dev/null; sbx mcp ls",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "cd ~/workdemo/mcp-gateway-lab && docker compose down",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "ls -lh \"$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/sandboxd/daemon.log\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "Get-ChildItem \"$env:LOCALAPPDATA\\DockerSandboxes\\sandboxes\\logs\\sandboxd\\daemon.log\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "ls -lh \"$HOME/.local/share/com.docker.sandboxes/sandboxes/sandboxd/daemon.log\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "LOG=\"$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/sandboxd/daemon.log\"\n\n# Last 20 policy decisions\njq -c 'select(.msg == \"governance policy evaluation\")' \"$LOG\" | tail -20\n\n# Only denies\njq -c 'select(.msg == \"governance policy evaluation\" and .allowed == false)' \"$LOG\" | tail -20\n\n# Count denies per rule\njq -r 'select(.msg == \"governance policy evaluation\" and .allowed == false) | .policy_matched_rule // \"(default-deny)\"' \"$LOG\" \\\n  | sort | uniq -c | sort -rn\n\n# Explicit (rule matched) vs implicit (default-deny)\njq -r 'select(.msg == \"governance policy evaluation\" and .allowed == false) | .policy_deny_reason' \"$LOG\" \\\n  | sort | uniq -c",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "cd labspace/kits/observability\ndocker compose --profile with-gateway up -d --build",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "open http://localhost:8090",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "mkdir -p ~/workdemo/scratch && cd ~/workdemo/scratch\nsbx run shell .",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "curl -sS https://collabnix.com -o /dev/null -w \"%{http_code}\\n\"\ncurl -sS https://example.com -o /dev/null -w \"%{http_code}\\n\"\ncurl -sS https://api.anthropic.com -o /dev/null -w \"%{http_code}\\n\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "# Keep an SSE session open in the background, then drive a tool call through it\ncurl -sN http://localhost:8811/sse > /tmp/mcp_sse.log 2>&1 &\nSSE_PID=$!; sleep 1.5\nURL=\"http://localhost:8811$(grep -m1 '^data: ' /tmp/mcp_sse.log | sed 's/^data: //' | tr -d '\\r')\"\ncurl -s -X POST \"$URL\" -H 'Content-Type: application/json' \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"lab\",\"version\":\"1.0\"}}}' >/dev/null\ncurl -s -X POST \"$URL\" -H 'Content-Type: application/json' \\\n  -d '{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}' >/dev/null\ncurl -s -X POST \"$URL\" -H 'Content-Type: application/json' \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"name\":\"search\",\"arguments\":{\"query\":\"docker mcp gateway\"}}}' >/dev/null\nsleep 2; kill $SSE_PID 2>/dev/null\necho \"Done - check the dashboard's mcp-gateway source.\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "tail -50 ~/Library/Application\\ Support/com.docker.sandboxes/sandboxes/sandboxd/daemon.log",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "grep -iE \"paste\\.ee|example\\.com|deny|block\" ~/Library/Application\\ Support/com.docker.sandboxes/sandboxes/sandboxd/daemon.log | tail -20",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 10,
+  "text": "sbx run claude --kit ./kits/docker-review/ --name kits-lab",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 11,
+  "text": "sbx policy log",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 12,
+  "text": "sbx run claude-safe --kit ./kits/claude-safe/",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 12,
+  "text": "sbx run claude-safe --kit ./kits/claude-safe/ --kit ./kits/docker-review/",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 13,
+  "text": "# two local kits\nsbx run claude --kit ./kits/claude-safe/ --kit ./kits/docker-review/\n\n# local kit + community kit from Git\nsbx run claude \\\n  --kit ./kits/docker-review/ \\\n  --kit \"git+https://github.com/docker/sbx-kits-contrib.git#dir=code-server\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 13,
+  "text": "sbx kit add kits-lab ./kits/docker-review/",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 13,
+  "text": "# VS Code in the browser with Claude Code extension\nsbx run claude --kit \"git+https://github.com/docker/sbx-kits-contrib.git#dir=code-server\"\n\n# Pin to a specific tag for reproducibility\nsbx run claude --kit \"git+https://github.com/docker/sbx-kits-contrib.git#ref=v0.2.0&dir=code-server\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 13,
+  "text": "sbx kit pack ./kits/docker-review/ -o docker-review-1.0.zip",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 13,
+  "text": "sbx kit push ./kits/docker-review/ ghcr.io/yourorg/docker-review:1.0\n# teammates run:\nsbx run claude --kit ghcr.io/yourorg/docker-review:1.0",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 13,
+  "text": "# just commit the kit directory to your repo, then:\nsbx run claude --kit \"git+https://github.com/yourorg/yourrepo.git#dir=kits/docker-review\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ }
+]

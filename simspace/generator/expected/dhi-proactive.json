@@ -1,0 +1,136 @@
+[
+ {
+  "page": 2,
+  "text": "docker build -t catalog-service:dhi --sbom=true --provenance=mode=max .",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker images catalog-service",
+  "output": [
+   "IMAGE                    ID             DISK USAGE   CONTENT SIZE",
+   "catalog-service:dhi      ac3a0d465de4        191MB         40.3MB",
+   "catalog-service:latest   48806e62b871       1.62GB          413MB",
+   "catalog-service:slim     8d03cef7a79f        368MB         84.1MB"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker scout quickview catalog-service:dhi --org <YOUR_ORG>",
+  "output": [
+   "Target     │  catalog-service:dhi  │    0C     0H     0M     0L",
+   "",
+   "Policy status  SUCCEEDED  (7/7 policies met)",
+   "",
+   "  Status │                              Policy                              │  Results",
+   "─────────┼──────────────────────────────────────────────────────────────────┼──────────",
+   "  ✓      │ Default non-root user                                            │",
+   "  ✓      │ No AGPL v3 licenses                                              │",
+   "  ✓      │ No fixable critical or high vulnerabilities                      │",
+   "  ✓      │ No high-profile vulnerabilities                                  │",
+   "  ✓      │ No unapproved base images                                        │",
+   "  ✓      │ Supply chain attestations                                        │",
+   "  ✓      │ No outdated base images                                          │"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker scout compare \\\n    --ignore-unchanged \\\n    --to catalog-service \\\n    catalog-service:dhi \\\n    --org <YOUR_ORG>",
+  "output": [
+   "  vulnerabilities │  0C  0H  0M  0L   │  2C  26H  25M  122L  4?",
+   "  size            │  40 MB (-358 MB)   │  398 MB",
+   "  packages        │  211 (-595)        │  806"
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker run --rm catalog-service:dhi sh",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "docker run --rm catalog-service:slim sh -c \"echo 'shell available - attack surface'\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker scout attest list <DHI_PREFIX>node:24-debian13",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker scout attest get <DHI_PREFIX>node:24-debian13 \\\n    --predicate-type https://spdx.dev/Document",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker buildx imagetools inspect <DHI_PREFIX>node:24-debian13 \\\n    --format '{{json .Provenance}}' | head -80",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker trust inspect --pretty <DHI_PREFIX>node:24-debian13",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker scout attest get \\\n    --predicate-type https://docker.com/dhi/fips/v0.1 \\\n    --predicate \\\n    <DHI_PREFIX>node:24-debian13-fips",
+  "output": [
+   "\"certification\": \"CMVP #4985\",",
+   "\"certificationUrl\": \"https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4985\",",
+   "\"name\": \"OpenSSL FIPS Provider\",",
+   "\"standard\": \"FIPS 140-3\",",
+   "\"status\": \"active\",",
+   "\"sunsetDate\": \"2030-03-10\""
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker scout attest get \\\n    --predicate-type https://docker.com/dhi/stig/v0.1 \\\n    --predicate \\\n    <DHI_PREFIX>node:24-debian13-fips",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker scout attest list catalog-service:dhi",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker scout vex get catalog-service:dhi --output vex.json",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "grype catalog-service:dhi --vex vex.json",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "trivy image --vex vex.json catalog-service:dhi",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ }
+]

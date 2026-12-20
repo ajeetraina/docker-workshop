@@ -1,0 +1,247 @@
+[
+ {
+  "page": 2,
+  "text": "sbx version",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "brew install docker/tap/sbx        # macOS\n# winget install -h Docker.sbx     # Windows",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx login",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx --cloud secret set anthropic     # paste the key when prompted",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx --cloud secret set github --sandbox cloud-project",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx --cloud diagnose",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx --cloud ls",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx ls                 # local sandboxes\nsbx --cloud ls         # cloud sandboxes\n\nsbx run claude         # run an agent locally\nsbx --cloud run claude # run the same agent in the cloud",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx --cloud run claude --name cloud-project",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "# Always start fresh, even if the name exists\nsbx --cloud run claude --name cloud-project --new\n\n# Create without opening an agent session\nsbx --cloud create --name cloud-project claude\n\n# Run detached (for scripts / CI) - returns immediately\nsbx --cloud run --detach claude --name cloud-task\n\n# Throwaway: auto-remove the sandbox when the agent exits\nsbx --cloud run --rm claude",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx --cloud run --detach-keys ctrl-x,ctrl-d claude --name cloud-project",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx --cloud ls",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx --cloud inspect cloud-project",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx --cloud attach cloud-project",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx --cloud exec cloud-project pwd\nsbx --cloud exec cloud-project cat hello.txt",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx --cloud rm cloud-project          # prompts for confirmation\nsbx --cloud rm cloud-project --force  # skip the prompt",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx --cloud create --name cloud-project --cpus 4 --memory 8g claude",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx --cloud create --name cloud-project --platform linux/amd64 claude",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx --cloud ls                       # fleet overview\nsbx --cloud inspect cloud-project    # full detail",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx --cloud inspect cloud-project --format json | jq -r '.ports[]? | .url // empty'",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx --cloud create --name cloud-project --ttl 2h --on-timeout delete claude",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx --cloud ttl cloud-project        # how long is left\nsbx --cloud ttl +30m cloud-project   # add 30 minutes",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx --cloud stop cloud-project",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx --cloud attach cloud-project\n# or\nsbx --cloud run claude --name cloud-project",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx --cloud volume create dependency-cache\n\nsbx --cloud create --name cloud-project \\\n    --volume dependency-cache:/workspace/cache claude\n\n# fix ownership if the agent user needs write access\nsbx --cloud exec cloud-project sudo chown agent:agent /workspace/cache",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx --cloud rm cloud-project          # confirmation prompt\nsbx --cloud rm cloud-project --force  # skip the prompt",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "# Push your project in\nsbx --cloud cp ./src cloud-project:/home/agent/workspace/src\n\n# Pull a result back out\nsbx --cloud cp cloud-project:/home/agent/workspace/result.json ./result.json\n\n# Follow symlinks instead of copying the link itself\nsbx --cloud cp -L source cloud-project:/destination",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx --cloud cp . cloud-project:/home/agent/workspace/app   # upload project\nsbx --cloud exec cloud-project bash -lc 'cd /home/agent/workspace/app && npm test'\nsbx --cloud cp cloud-project:/home/agent/workspace/app/report ./report  # retrieve",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx --cloud ports cloud-project --publish 8080   # expose sandbox port 8080\nsbx --cloud ports cloud-project                  # list exposed ports + URLs\nsbx --cloud ports cloud-project --unpublish 8080 # remove the exposure",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx --cloud inspect cloud-project --format json | jq -r '.ports[]? | .url // empty'",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx --cloud setup ssh",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "ssh sbx_01abc123@sbx_cloud",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx --cloud secret set anthropic\nsbx --cloud secret set github --sandbox cloud-web-app",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "# 1. Preview what the file will create - no resources spent\nsbx --cloud env plan ./cloud.sbxenv.yaml\n\n# 2. Create the sandbox from the file\nsbx --cloud env create --ttl 2h --on-timeout delete ./cloud.sbxenv.yaml\n\n# 3. Upload your project (no host workspace, remember)\nsbx --cloud cp . cloud-web-app:/home/agent/workspace/web-app\n\n# 4. Attach to the agent (Ctrl+\\ to detach, agent keeps running)\nsbx --cloud env run ./cloud.sbxenv.yaml\n\n# 5. Or run a one-off command without attaching\nsbx --cloud env exec ./cloud.sbxenv.yaml -- \\\n    git -C /home/agent/workspace/web-app diff --stat\n\n# 6. Retrieve results\nsbx --cloud cp cloud-web-app:/home/agent/workspace/web-app ../web-app-result\n\n# 7. Clean up\nsbx --cloud env rm ./cloud.sbxenv.yaml",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx --cloud env run ./cloud.sbxenv.yaml   # create + upload + attach",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ }
+]

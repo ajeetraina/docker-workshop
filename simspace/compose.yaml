@@ -4,6 +4,7 @@
 #   cd simspace
 #   docker compose up dev                 # live preview at http://localhost:5173
 #   docker compose run --rm validate      # validate labs (ALWAYS before committing)
+#   docker compose run --rm generate      # rebuild labs/ from the Labspace docs
 #   docker compose run --rm test          # play every supported command through the engine
 #
 # The starter's optional `pulse` analytics backend is intentionally omitted:
@@ -29,12 +30,23 @@ services:
     volumes:
       - ./labs:/labs
 
+  # Regenerates labs/ from the Labspace docs (../docs + ../mkdocs.yml nav) using
+  # tracks.yaml. Run after any change to the workshop docs.
+  generate:
+    image: ${SIMSPACE_AUTHORING_IMAGE:-dockersamples/simspace-authoring:latest}
+    profiles: ["tools"]
+    command: node scripts/run-ts.mjs /repo/simspace/generator/generate.ts /repo
+    volumes:
+      - ..:/repo
+
   # Scripted playthrough: runs tests/playthrough.ts against the real simulator
   # engine shipped in the authoring image, exercising every supported command.
   test:
     image: ${SIMSPACE_AUTHORING_IMAGE:-dockersamples/simspace-authoring:latest}
     profiles: ["tools"]
-    command: node scripts/run-ts.mjs /tests/playthrough.ts /labs
+    command: node scripts/run-ts.mjs /tests/playthrough.ts /labs /docs /expected
     volumes:
       - ./labs:/labs:ro
       - ./tests:/tests:ro
+      - ../docs:/docs:ro
+      - ./generator/expected:/expected:ro

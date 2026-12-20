@@ -1,0 +1,263 @@
+[
+ {
+  "page": 4,
+  "text": "# Check Docker version\ndocker --version\n\n# Check Docker Compose version\ndocker compose version\n\n# Verify Docker is running\ndocker ps\n\n# Check available system resources\ndocker system info",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "docker model pull ai/llama3.2:1B-Q8_0\ndocker model pull ai/mistral:7B-Q4_0\ndocker model pull hf.co/menlo/lucy-gguf:q8_0\ndocker model pull hf.co/menlo/jan-nano-gguf:q4_k_m",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "# Clone the Docker Cerebras demo repository\ngit clone https://github.com/dockersamples/docker-cerebras-demo.git\n\n# Navigate to the project directory\ncd docker-cerebras-demo\n\n# List the contents to familiarize yourself\nls -la",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "# Cerebras Configuration\nCEREBRAS_API_KEY=your_cerebras_api_key\nCEREBRAS_BASE_URL=https://api.cerebras.ai/v1\nCEREBRAS_CHAT_MODEL=qwen-3-235b-a22b-instruct-2507",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "# View the Docker Compose configuration\ncat compose.yml\n\n# Examine the main agent entry point\ncat agents/main.py\n\n# Check the agent requirements\ncat agents/requirements.txt",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "# View the agent Dockerfile\ncat agents/Dockerfile",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "# Deploy all services\ndocker compose up",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "# Run in detached mode (background)\ndocker compose up -d\n\n# Build and restart when code changes\ndocker compose up --build",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "# Verify all containers are running\ndocker compose ps",
+  "output": [
+   "NAME                                   IMAGE                               COMMAND                  SERVICE         CREATED         STATUS         PORTS",
+   "docker-cerebras-demo-devduck-agent-1   docker-cerebras-demo-devduck-agent  \"sh -c 'uvicorn main…\"   devduck-agent   2 minutes ago   Up 2 minutes   0.0.0.0:8000->8000/tcp",
+   "docker-cerebras-demo-mcp-gateway-1     docker/mcp-gateway:latest           \"/docker-mcp gateway…\"   mcp-gateway     2 minutes ago   Up 2 minutes   "
+  ]
+ },
+ {
+  "page": 5,
+  "text": "# Check container resource usage\ndocker stats --no-stream\n\n# Verify agent endpoints\ncurl -s http://localhost:8000/health | jq .",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "# Block external API access (temporary)\ndocker compose exec devduck-agent sh -c \"echo '127.0.0.1 api.cerebras.ai' >> /etc/hosts\"\n\n# Now test with complex queries\n# They should fallback to Local Agent",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "docker compose exec devduck-agent sh -c \"sed -i '/api.cerebras.ai/d' /etc/hosts\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "python local_agent_benchmark.py",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "# Check current local model configuration\ndocker compose exec devduck-agent env | grep LOCAL_MODEL\n\n# View model cache directory\ndocker compose exec devduck-agent ls -la /app/models/\n\n# Check model size and usage\ndocker compose exec devduck-agent du -sh /app/models/*",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "# Stop the current system\ndocker compose down\n\n# Edit your .env file with different model\ncat > .env.local-model << 'EOF'\n# Lightweight model (faster, less capable)\nLOCAL_MODEL_NAME=microsoft/DialoGPT-small\n\n# Medium model (balanced)\nLOCAL_MODEL_NAME=microsoft/DialoGPT-medium\n\n# Larger model (slower, more capable)\nLOCAL_MODEL_NAME=microsoft/DialoGPT-large\n\n# Alternative: GPT-2 based models\nLOCAL_MODEL_NAME=gpt2\nEOF\n\n# Update your main .env file\ncp .env.local-model .env\n\n# Restart with new model\ndocker compose up --build",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "# Create optimization script\ncat > optimize_local_agent.py << 'EOF'\n#!/usr/bin/env python3\nimport os\nimport torch\n\ndef optimize_local_performance():\n    \"\"\"Apply local agent performance optimizations.\"\"\"\n    \n    # Set optimal thread count for PyTorch\n    torch.set_num_threads(min(4, os.cpu_count()))\n    \n    # Enable optimized attention (if available)\n    if hasattr(torch.backends, 'cuda'):\n        torch.backends.cuda.matmul.allow_tf32 = True\n    \n    # Set memory growth (if using GPU)\n    if torch.cuda.is_available():\n        torch.cuda.empty_cache()\n        print(\"✅ CUDA optimizations applied\")\n    \n    print(\"✅ CPU optimizations applied\")\n    print(f\"📊 Using {torch.get_num_threads()} threads\")\n\nif __name__ == '__main__':\n    optimize_local_performance()\nEOF\n\n# Run optimization\ndocker compose exec devduck-agent python optimize_local_agent.py",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "# Create optimization checklist script\ncat > local_agent_optimization.sh << 'EOF'\n#!/bin/bash\n\necho \"🔧 Local Agent Optimization Checklist\"\necho \"=====================================\"\n\n# Check 1: Memory availability\nMEM_TOTAL=$(free -m | awk 'NR==2{print $2}')\nMEM_AVAILABLE=$(free -m | awk 'NR==2{print $7}')\necho \"Memory: ${MEM_AVAILABLE}MB / ${MEM_TOTAL}MB available\"\n\nif [ $MEM_AVAILABLE -lt 4000 ]; then\n    echo \"⚠️  Consider using smaller model (DialoGPT-small)\"\nelse\n    echo \"✅ Memory sufficient for medium/large models\"\nfi\n\n# Check 2: CPU cores\nCPU_CORES=$(nproc)\necho \"CPU Cores: $CPU_CORES\"\n\nif [ $CPU_CORES -lt 4 ]; then\n    echo \"⚠️  Limited CPU - optimize thread count\"\nelse\n    echo \"✅ CPU suitable for multi-threading\"\nfi\n\n# Check 3: Disk space for models\nDISK_SPACE=$(df -BG /app/models 2>/dev/null | awk 'NR==2{print $4}' | sed 's/G//')\necho \"Disk Space: ${DISK_SPACE}GB available for models\"\n\nif [ \"$DISK_SPACE\" -lt 5 ]; then\n    echo \"⚠️  Limited disk space - clean old models\"\nelse\n    echo \"✅ Sufficient disk space\"\nfi\n\n# Check 4: Model loading time\necho \"Testing model loading time...\"\nSTART_TIME=$(date +%s)\ndocker compose exec devduck-agent python -c \"import torch; print('Model check complete')\" 2>/dev/null\nEND_TIME=$(date +%s)\nLOAD_TIME=$((END_TIME - START_TIME))\n\necho \"Model load test: ${LOAD_TIME}s\"\n\nif [ $LOAD_TIME -gt 30 ]; then\n    echo \"⚠️  Slow model loading - consider smaller model\"\nelse\n    echo \"✅ Model loading performance acceptable\"\nfi\n\nEOF\n\nchmod +x local_agent_optimization.sh\n./local_agent_optimization.sh",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "# Check model download status\ndocker compose logs devduck-agent | grep -i \"model\"\n\n# Check disk space\ndocker compose exec devduck-agent df -h /app/models\n\n# Check memory usage during startup\ndocker stats devduck-agent",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "# Use smaller model\nexport LOCAL_MODEL_NAME=microsoft/DialoGPT-small\n\n# Increase memory limit\n# Edit compose.yml:\n# deploy:\n#   resources:\n#     limits:\n#       memory: 8G\n\n# Pre-download model\ndocker compose exec devduck-agent python -c \"from transformers import AutoTokenizer, AutoModelForCausalLM; AutoTokenizer.from_pretrained('microsoft/DialoGPT-small'); AutoModelForCausalLM.from_pretrained('microsoft/DialoGPT-small')\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "# Profile response times\ncurl -w \"@curl-format.txt\" -s -o /dev/null -X POST \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"message\":\"Hello\",\"conversation_id\":\"test\"}' \\\n  http://localhost:8000/chat\n\n# Create curl-format.txt\ncat > curl-format.txt << 'EOF'\ntime_namelookup:  %{time_namelookup}s\ntime_connect:     %{time_connect}s\ntime_appconnect:  %{time_appconnect}s\ntime_pretransfer: %{time_pretransfer}s\ntime_redirect:    %{time_redirect}s\ntime_starttransfer: %{time_starttransfer}s\ntime_total:       %{time_total}s\nEOF",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "# Watch for Cerebras API calls in logs\ndocker compose logs -f devduck-agent | grep -i \"cerebras\\|api\\|routing\"",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "python cerebras_comparison.py",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "# Create model configuration\ncat > cerebras_config.py << 'EOF'\nclass CerebrasModelConfig:\n    \"\"\"Configuration for different Cerebras models.\"\"\"\n    \n    MODELS = {\n        \"fast\": {\n            \"name\": \"llama3.1-8b\",\n            \"max_tokens\": 1000,\n            \"temperature\": 0.7,\n            \"use_case\": \"Quick analysis, code generation\"\n        },\n        \"balanced\": {\n            \"name\": \"llama3.1-70b\", \n            \"max_tokens\": 2000,\n            \"temperature\": 0.5,\n            \"use_case\": \"Complex reasoning, detailed analysis\"\n        },\n        \"advanced\": {\n            \"name\": \"llama3.1-405b\",\n            \"max_tokens\": 4000,\n            \"temperature\": 0.3,\n            \"use_case\": \"Research, complex problem solving\"\n        }\n    }\n    \n    @classmethod\n    def get_model_for_complexity(cls, complexity_score):\n        \"\"\"Select model based on query complexity.\"\"\"\n        if complexity_score < 0.3:\n            return cls.MODELS[\"fast\"]\n        elif complexity_score < 0.7:\n            return cls.MODELS[\"balanced\"]\n        else:\n            return cls.MODELS[\"advanced\"]\n    \n    @classmethod\n    def estimate_complexity(cls, query):\n        \"\"\"Estimate query complexity (simplified heuristic).\"\"\"\n        complexity_indicators = [\n            'analyze', 'design', 'architecture', 'optimize',\n            'compare', 'evaluate', 'research', 'complex',\n            'algorithm', 'system', 'scalable', 'distributed'\n        ]\n        \n        query_lower = query.lower()\n        matches = sum(1 for indicator in complexity_indicators \n                     if indicator in query_lower)\n        \n        base_complexity = len(query) / 1000  # Length factor\n        keyword_complexity = matches * 0.2   # Keyword factor\n        \n        return min(base_complexity + keyword_complexity, 1.0)\n\n# Example usage\nquery = \"Design a distributed microservices architecture for real-time data processing\"\ncomplexity = CerebrasModelConfig.estimate_complexity(query)\nmodel = CerebrasModelConfig.get_model_for_complexity(complexity)\n\nprint(f\"Query complexity: {complexity:.2f}\")\nprint(f\"Recommended model: {model['name']}\")\nprint(f\"Use case: {model['use_case']}\")\nEOF\n\npython cerebras_config.py",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "python cerebras_monitor.py",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "# Pull the AI model for chatbot and agents\ndocker model pull ai/llama3.2:1B-Q8_0",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "# Clone the repository\ngit clone https://github.com/ajeetraina/catalog-service-node-chatbot.git\ncd catalog-service-node-chatbot\n\n# Start the complete system\ndocker compose up -d --build",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "# Start infrastructure only\ndocker compose up postgres mongodb kafka -d\n\n# Run services locally for development\ncd chatbot-backend && npm run dev  # Port 8082\ncd agent-service && npm run dev    # Port 7777  \ncd backend && npm run dev          # Port 3000",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "# Check all service health\ncurl http://localhost:3000/health   # Backend\ncurl http://localhost:8082/health   # Chatbot\ncurl http://localhost:7777/health   # Agents\ncurl http://localhost:8811/health   # MCP Gateway\n\n# Check Model Runner status\ndocker model ls\ndocker model info ai/llama3.2:1B-Q8_0",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "# Test natural language queries\ncurl -X POST http://localhost:8082/api/chat \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"message\": \"What are your most expensive electronics?\"}'\n\n# Test product search\ncurl \"http://localhost:8082/api/products/search?q=smartphone&maxPrice=800\"\n\n# Test category lookup\ncurl http://localhost:8082/api/categories",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "# Check resource usage\ndocker stats\n\n# Monitor model performance\ndocker model stats ai/llama3.2:1B-Q8_0\n\n# View service logs\ndocker compose logs -f chatbot-backend\ndocker compose logs -f agent-service",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "# Use the provided import script\n./add-products.sh\n\n# Or use the Node.js automation script\nnpm run import-products",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "git clone https://github.com/ajeetraina/ai-agents-hackathon-recommender\ncd ai-agents-hackathon-recommender",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "nano .mcp.env\ngithub.personal_access_token=XXX",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "# Build and start all services\ndocker compose up -d --build\n\n# Monitor the logs\ndocker compose logs -f",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "# Start in development mode\ndocker compose up --build\n\n# Watch logs\ndocker compose logs -f agents-ui\ndocker compose logs -f agents",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "# Example API usage\ncurl -X POST http://localhost:7777/analyze \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"username\": \"microsoft\", \"agent\": \"hackathon_recommender\"}'",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 10,
+  "text": "cd compose-for-agents/a2a\ndocker compose -f compose.yaml -f compose.offload.yaml up --build",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ }
+]
