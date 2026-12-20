@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../css/brand.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7500,13 +7502,13 @@
 </code></pre></div>
 <h2 id="step-3-verify-the-filesystem-is-read-only">Step 3 - Verify the filesystem is read-only</h2>
 <p>Try to write a file inside the container:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>catalog-hardened<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;echo test &gt; /tmp/test.txt&quot;</span>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>catalog-hardened<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"echo test &gt; /tmp/test.txt"</span>
 </code></pre></div>
 <p>Expected output: <code>sh: /tmp/test.txt: Read-only file system</code></p>
 <p>The attacker gained code execution but <strong>cannot write anywhere</strong> - no dropping payloads, no modifying config files, no creating SUID binaries.</p>
 <h2 id="step-4-prove-the-capability-drop">Step 4 - Prove the capability drop</h2>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>inspect<span class="w"> </span>catalog-hardened<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--format<span class="w"> </span><span class="s1">&#39;ReadonlyRootfs={{.HostConfig.ReadonlyRootfs}} CapDrop={{.HostConfig.CapDrop}}&#39;</span>
+<span class="w">    </span>--format<span class="w"> </span><span class="s1">'ReadonlyRootfs={{.HostConfig.ReadonlyRootfs}} CapDrop={{.HostConfig.CapDrop}}'</span>
 </code></pre></div>
 <p>Expected output:</p>
 <div class="highlight"><pre><span></span><code>ReadonlyRootfs=true CapDrop=[ALL]
@@ -7524,7 +7526,7 @@
 <span class="w">    </span>catalog-service:slim
 </code></pre></div>
 <p>Verify <code>/tmp</code> is writable but everything else is still read-only:</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>catalog-hardened-tmpfs<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;echo test &gt; /tmp/test.txt &amp;&amp; cat /tmp/test.txt&quot;</span>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>catalog-hardened-tmpfs<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"echo test &gt; /tmp/test.txt &amp;&amp; cat /tmp/test.txt"</span>
 </code></pre></div>
 <p>Note the extra <code>tmpfs</code> flags:</p>
 <ul>
@@ -7638,7 +7640,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../css/brand.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7488,14 +7490,14 @@
 <hr />
 <h2 id="the-sbxenvyaml-file">The <code>.sbxenv.yaml</code> file</h2>
 <p>Create a file named <code>.sbxenv.yaml</code> in the root of your workspace. Here's a minimal one:</p>
-<div class="highlight"><pre><span></span><code><span class="nt">schemaVersion</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span><span class="w">       </span><span class="c1"># required - selects the parsing/validation rules</span>
+<div class="highlight"><pre><span></span><code><span class="nt">schemaVersion</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span><span class="w">       </span><span class="c1"># required - selects the parsing/validation rules</span>
 <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sbxenv-demo</span><span class="w">        </span><span class="c1"># optional - the sandbox name and secret scope</span>
 <span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shell</span><span class="w">             </span><span class="c1"># required - claude, codex, gemini, shell, ...</span>
 <span class="nt">workspace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">.</span><span class="w">             </span><span class="c1"># the primary read/write mount (defaults to this dir)</span>
 
 <span class="nt">env</span><span class="p">:</span><span class="w">                     </span><span class="c1"># environment variables set inside the sandbox</span>
 <span class="w">  </span><span class="nt">APP_ENV</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">workshop</span>
-<span class="w">  </span><span class="nt">GREETING</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;hello</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">sbxenv&quot;</span>
+<span class="w">  </span><span class="nt">GREETING</span><span class="p">:</span><span class="w"> </span><span class="s">"hello</span><span class="nv"> </span><span class="s">from</span><span class="nv"> </span><span class="s">sbxenv"</span>
 
 <span class="nt">sandboxOptions</span><span class="p">:</span><span class="w">          </span><span class="c1"># create-time knobs, mapping to `sbx create` flags</span>
 <span class="w">  </span><span class="nt">memory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2g</span>
@@ -7566,16 +7568,16 @@ sbxenv-demo   shell    running           /Users/you/work/sbxenv-demo
 <h2 id="verify-the-file-drives-everything">Verify the file drives everything</h2>
 <p>Nothing here is magic - every value in the file lands where it should. Prove it with <code>sbx env exec</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Environment variables come straight from the `env:` block</span>
-sbx<span class="w"> </span>env<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;echo &quot;APP_ENV=$APP_ENV&quot;; echo &quot;GREETING=$GREETING&quot;&#39;</span>
+sbx<span class="w"> </span>env<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'echo "APP_ENV=$APP_ENV"; echo "GREETING=$GREETING"'</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>APP_ENV=workshop
 GREETING=hello from sbxenv
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="c1"># The workspace mount is your directory, at the same absolute path</span>
-sbx<span class="w"> </span>env<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;pwd; ls -la&#39;</span>
+sbx<span class="w"> </span>env<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'pwd; ls -la'</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><span class="c1"># Resource limits match sandboxOptions (cpus: 2, memory: 2g)</span>
-sbx<span class="w"> </span>env<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;nproc; free -h | head -2&#39;</span>
+sbx<span class="w"> </span>env<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>--<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'nproc; free -h | head -2'</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>2
                total        used        free      shared  buff/cache   available
@@ -7587,7 +7589,7 @@ Mem:           2.0Gi       128Mi       1.5Gi       256Ki       340Mi       1.8Gi
 <p>Here's where the Compose analogy pays off. Pass <strong>more than one</strong> path and <code>sbx env</code> deep-merges them in order - later files win. This is the standard base + personal-override pattern.</p>
 <p>Keep the base <code>.sbxenv.yaml</code> in Git, then add a personal <code>.sbxenv.local.yaml</code> (gitignored) with your overrides:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># .sbxenv.local.yaml</span>
-<span class="nt">schemaVersion</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1&quot;</span>
+<span class="nt">schemaVersion</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
 <span class="nt">agent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">shell</span>
 <span class="nt">env</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">APP_ENV</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">production-override</span>
@@ -7596,7 +7598,7 @@ Mem:           2.0Gi       128Mi       1.5Gi       256Ki       340Mi       1.8Gi
 <p>Create the sandbox from both files:</p>
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>.sbxenv.yaml<span class="w"> </span>.sbxenv.local.yaml
 sbx<span class="w"> </span>env<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>.sbxenv.yaml<span class="w"> </span>.sbxenv.local.yaml<span class="w"> </span>--<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;echo &quot;APP_ENV=$APP_ENV&quot;; echo &quot;EXTRA=$EXTRA&quot;; echo &quot;GREETING=$GREETING&quot;&#39;</span>
+<span class="w">  </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'echo "APP_ENV=$APP_ENV"; echo "EXTRA=$EXTRA"; echo "GREETING=$GREETING"'</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>APP_ENV=production-override    # overridden by the local file
 EXTRA=added-by-override        # added by the local file
@@ -7656,8 +7658,8 @@ GREETING=hello from sbxenv     # preserved from the base file
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>env<span class="w"> </span>rm<span class="w">            </span><span class="c1"># add -f to skip the confirmation prompt</span>
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>Deleting sandbox sbxenv-demo...
-Sandbox &#39;sbxenv-demo&#39; removed
-Removed secrets scoped to &quot;sbxenv-demo&quot;
+Sandbox 'sbxenv-demo' removed
+Removed secrets scoped to "sbxenv-demo"
 </code></pre></div>
 <p>Global credential <strong>bindings</strong> are left in place by default (they're user-wide and may be shared). Pass <code>--prune-bindings</code> to also remove the bindings this environment declared.</p>
 <hr />
@@ -7848,7 +7850,7 @@ Removed secrets scoped to &quot;sbxenv-demo&quot;
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

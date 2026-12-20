@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../css/brand.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7542,7 +7544,7 @@
 <p>The SPDX SBOM lists every package, version, license, and supplier. This is the document a compliance team will ask for during an audit.</p>
 <h2 id="inspect-the-slsa-provenance">Inspect the SLSA provenance</h2>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>buildx<span class="w"> </span>imagetools<span class="w"> </span>inspect<span class="w"> </span>&lt;DHI_PREFIX&gt;node:24-debian13<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--format<span class="w"> </span><span class="s1">&#39;{{json .Provenance}}&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-80
+<span class="w">    </span>--format<span class="w"> </span><span class="s1">'{{json .Provenance}}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-80
 </code></pre></div>
 <p>SLSA provenance answers "where did this image come from?" - source repository, commit, build parameters, builder identity. Combined with a signature, it becomes verifiable proof of origin.</p>
 <h2 id="verify-the-image-signature">Verify the image signature</h2>
@@ -7557,12 +7559,12 @@
 <span class="w">    </span>&lt;DHI_PREFIX&gt;node:24-debian13-fips
 </code></pre></div>
 <p>Sample output:</p>
-<div class="highlight"><pre><span></span><code>&quot;certification&quot;: &quot;CMVP #4985&quot;,
-&quot;certificationUrl&quot;: &quot;https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4985&quot;,
-&quot;name&quot;: &quot;OpenSSL FIPS Provider&quot;,
-&quot;standard&quot;: &quot;FIPS 140-3&quot;,
-&quot;status&quot;: &quot;active&quot;,
-&quot;sunsetDate&quot;: &quot;2030-03-10&quot;
+<div class="highlight"><pre><span></span><code>"certification": "CMVP #4985",
+"certificationUrl": "https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/4985",
+"name": "OpenSSL FIPS Provider",
+"standard": "FIPS 140-3",
+"status": "active",
+"sunsetDate": "2030-03-10"
 </code></pre></div>
 <p>That's a real CMVP certificate number, queryable on NIST's site, attached as a signed predicate to the image. For regulated workloads, that's the difference between "we think we're compliant" and "here's the certificate".</p>
 <h2 id="stig-attestation">STIG attestation</h2>
@@ -7744,7 +7746,7 @@ Securing your <strong>supply chain</strong> is the rest.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

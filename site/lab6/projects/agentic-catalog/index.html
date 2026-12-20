@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../css/brand.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -8617,8 +8619,8 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <p><strong>Note</strong>: After running <code>sh add-products.sh</code>, your chatbot will have access to 50+ sample products for testing these capabilities.</p>
 </blockquote>
 <h3 id="natural-language-product-search">Natural Language Product Search</h3>
-<div class="highlight"><pre><span></span><code>User: &quot;Show me all electronics under $500&quot;
-Chatbot: &quot;I found 8 electronics products under $500:
+<div class="highlight"><pre><span></span><code>User: "Show me all electronics under $500"
+Chatbot: "I found 8 electronics products under $500:
 
 📱 iPhone SE - $399.00
    Compact smartphone with A15 Bionic chip
@@ -8631,11 +8633,11 @@ Chatbot: &quot;I found 8 electronics products under $500:
 
 [Additional products...]
 
-Would you like details about any specific product?&quot;
+Would you like details about any specific product?"
 </code></pre></div>
 <h3 id="intelligent-category-browsing">Intelligent Category Browsing</h3>
-<div class="highlight"><pre><span></span><code>User: &quot;What&#39;s popular in home electronics?&quot;
-Chatbot: &quot;Based on our catalog data:
+<div class="highlight"><pre><span></span><code>User: "What's popular in home electronics?"
+Chatbot: "Based on our catalog data:
 
 🏠 Smart Home Category (12 products):
 • Smart speakers: 4 products ($49-199)
@@ -8644,11 +8646,11 @@ Chatbot: &quot;Based on our catalog data:
 • Home automation hubs: 3 products ($99-349)
 
 The Amazon Echo Dot and Ring Doorbell are our top sellers.
-Which type of smart home device interests you?&quot;
+Which type of smart home device interests you?"
 </code></pre></div>
 <h3 id="catalog-analytics">Catalog Analytics</h3>
-<div class="highlight"><pre><span></span><code>User: &quot;Give me a summary of the catalog&quot;
-Chatbot: &quot;Here&#39;s your catalog overview:
+<div class="highlight"><pre><span></span><code>User: "Give me a summary of the catalog"
+Chatbot: "Here's your catalog overview:
 
 📊 **Catalog Statistics:**
 • Total Products: 127
@@ -8662,7 +8664,7 @@ Chatbot: &quot;Here&#39;s your catalog overview:
 2. Clothing (28 products)  
 3. Home &amp; Garden (21 products)
 
-Is there a specific category you&#39;d like to explore?&quot;
+Is there a specific category you'd like to explore?"
 </code></pre></div>
 <h2 id="ai-agent-system">🤖 AI Agent System</h2>
 <p>The system includes intelligent agents powered by Model Runner:</p>
@@ -8789,7 +8791,7 @@ Is there a specific category you&#39;d like to explore?&quot;
 <div class="highlight"><pre><span></span><code><span class="c1"># Kafka configuration for real-time processing</span>
 <span class="nt">kafka</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">apache/kafka:latest</span>
-<span class="w">  </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;9092:9092&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;9093:9093&quot;</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">ports</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"9092:9092"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"9093:9093"</span><span class="p p-Indicator">]</span>
 
 <span class="c1"># Event flow examples:</span>
 <span class="c1"># 1. New product → Agent evaluation → Catalog update</span>
@@ -8814,7 +8816,7 @@ Is there a specific category you&#39;d like to explore?&quot;
 <span class="w">    </span><span class="n">price</span><span class="w"> </span><span class="nb">DECIMAL</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span>
 <span class="w">    </span><span class="n">vendor_id</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span>
 <span class="w">    </span><span class="n">ai_score</span><span class="w"> </span><span class="nb">INTEGER</span><span class="p">,</span><span class="w"> </span><span class="c1">-- AI evaluation score</span>
-<span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;active&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">'active'</span><span class="p">,</span>
 <span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span><span class="p">,</span>
 <span class="w">    </span><span class="n">updated_at</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">CURRENT_TIMESTAMP</span>
 <span class="p">);</span>
@@ -8830,24 +8832,24 @@ Is there a specific category you&#39;d like to explore?&quot;
 <h3 id="mongodb-agent-history"><strong>MongoDB</strong> (Agent History)</h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// Agent interaction history</span>
 <span class="p">{</span>
-<span class="w">  </span><span class="nx">agentType</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;vendor_evaluation&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nx">productId</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;12345&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">agentType</span><span class="o">:</span><span class="w"> </span><span class="s2">"vendor_evaluation"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">productId</span><span class="o">:</span><span class="w"> </span><span class="s2">"12345"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">evaluation</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">score</span><span class="o">:</span><span class="w"> </span><span class="mf">85</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">reasoning</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;High quality, competitive pricing&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">criteria</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;quality&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;price&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;market_fit&quot;</span><span class="p">]</span>
+<span class="w">    </span><span class="nx">reasoning</span><span class="o">:</span><span class="w"> </span><span class="s2">"High quality, competitive pricing"</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">criteria</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"quality"</span><span class="p">,</span><span class="w"> </span><span class="s2">"price"</span><span class="p">,</span><span class="w"> </span><span class="s2">"market_fit"</span><span class="p">]</span>
 <span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">timestamp</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;2025-01-15T10:30:00Z&quot;</span>
+<span class="w">  </span><span class="nx">timestamp</span><span class="o">:</span><span class="w"> </span><span class="s2">"2025-01-15T10:30:00Z"</span>
 <span class="p">}</span>
 
 <span class="c1">// Customer interaction patterns</span>
 <span class="p">{</span>
-<span class="w">  </span><span class="nx">sessionId</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;abc123&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">sessionId</span><span class="o">:</span><span class="w"> </span><span class="s2">"abc123"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">interactions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">query</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;electronics under $200&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">results</span><span class="o">:</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;view_product&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">productId</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;67890&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">query</span><span class="o">:</span><span class="w"> </span><span class="s2">"electronics under $200"</span><span class="p">,</span><span class="w"> </span><span class="nx">results</span><span class="o">:</span><span class="w"> </span><span class="mf">5</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="s2">"view_product"</span><span class="p">,</span><span class="w"> </span><span class="nx">productId</span><span class="o">:</span><span class="w"> </span><span class="s2">"67890"</span><span class="w"> </span><span class="p">}</span>
 <span class="w">  </span><span class="p">],</span>
-<span class="w">  </span><span class="nx">preferences</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;electronics&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;budget_conscious&quot;</span><span class="p">]</span>
+<span class="w">  </span><span class="nx">preferences</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"electronics"</span><span class="p">,</span><span class="w"> </span><span class="s2">"budget_conscious"</span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="api-endpoints">🛠️ API Endpoints</h2>
@@ -8855,7 +8857,7 @@ Is there a specific category you&#39;d like to explore?&quot;
 <div class="highlight"><pre><span></span><code><span class="err"># Natural language chat</span>
 <span class="err">POST /api/chat</span>
 <span class="err">{</span>
-<span class="err">  &quot;message&quot;: &quot;Show me laptops for programming&quot;</span>
+<span class="err">  "message": "Show me laptops for programming"</span>
 <span class="err">}</span>
 
 <span class="err"># Product search with filters</span>
@@ -8868,8 +8870,8 @@ Is there a specific category you&#39;d like to explore?&quot;
 <div class="highlight"><pre><span></span><code><span class="err"># Trigger vendor evaluation</span>
 <span class="err">POST /api/agents/evaluate-vendor</span>
 <span class="err">{</span>
-<span class="err">  &quot;vendorId&quot;: &quot;tech_corp_001&quot;,</span>
-<span class="err">  &quot;products&quot;: [&quot;product_123&quot;, &quot;product_456&quot;]</span>
+<span class="err">  "vendorId": "tech_corp_001",</span>
+<span class="err">  "products": ["product_123", "product_456"]</span>
 <span class="err">}</span>
 
 <span class="err"># Get market research report</span>
@@ -8878,8 +8880,8 @@ Is there a specific category you&#39;d like to explore?&quot;
 <span class="err"># Customer preference analysis</span>
 <span class="err">POST /api/agents/analyze-customer</span>
 <span class="err">{</span>
-<span class="err">  &quot;customerId&quot;: &quot;user_789&quot;,</span>
-<span class="err">  &quot;interactionHistory&quot;: [...]</span>
+<span class="err">  "customerId": "user_789",</span>
+<span class="err">  "interactionHistory": [...]</span>
 <span class="err">}</span>
 </code></pre></div>
 <h3 id="main-backend-api-localhost3000">Main Backend API (<code>localhost:3000</code>)</h3>
@@ -8922,11 +8924,11 @@ docker<span class="w"> </span>model<span class="w"> </span>info<span class="w"> 
 <h3 id="testing-the-chatbot">Testing the Chatbot</h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Test natural language queries</span>
 curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>http://localhost:8082/api/chat<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;message&quot;: &quot;What are your most expensive electronics?&quot;}&#39;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"message": "What are your most expensive electronics?"}'</span>
 
 <span class="c1"># Test product search</span>
-curl<span class="w"> </span><span class="s2">&quot;http://localhost:8082/api/products/search?q=smartphone&amp;maxPrice=800&quot;</span>
+curl<span class="w"> </span><span class="s2">"http://localhost:8082/api/products/search?q=smartphone&amp;maxPrice=800"</span>
 
 <span class="c1"># Test category lookup</span>
 curl<span class="w"> </span>http://localhost:8082/api/categories
@@ -9099,7 +9101,7 @@ npm<span class="w"> </span>run<span class="w"> </span>import-products
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

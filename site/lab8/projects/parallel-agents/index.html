@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../css/brand.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7451,11 +7453,11 @@
 <p>Open <strong>two host terminal windows</strong>. Run each command in its own window at the same time.</p>
 <p><strong>Terminal 1 - Search feature:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/sbx-lab
-sbx<span class="w"> </span>run<span class="w"> </span>sbxlab<span class="w"> </span>--branch<span class="o">=</span>add-search<span class="w"> </span>--<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>cat<span class="w"> </span>prompts/implement-search.txt<span class="k">)</span><span class="s2">&quot;</span>
+sbx<span class="w"> </span>run<span class="w"> </span>sbxlab<span class="w"> </span>--branch<span class="o">=</span>add-search<span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>prompts/implement-search.txt<span class="k">)</span><span class="s2">"</span>
 </code></pre></div>
 <p><strong>Terminal 2 - Notifications feature:</strong></p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/sbx-lab
-sbx<span class="w"> </span>run<span class="w"> </span>sbxlab<span class="w"> </span>--branch<span class="o">=</span>add-notif<span class="w"> </span>--<span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>cat<span class="w"> </span>prompts/implement-notifications.txt<span class="k">)</span><span class="s2">&quot;</span>
+sbx<span class="w"> </span>run<span class="w"> </span>sbxlab<span class="w"> </span>--branch<span class="o">=</span>add-notif<span class="w"> </span>--<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>prompts/implement-notifications.txt<span class="k">)</span><span class="s2">"</span>
 </code></pre></div>
 <blockquote>
 <p><strong>Note:</strong> The <code>"$(cat ...)"</code> must be quoted or the prompt won't pass correctly.</p>
@@ -7467,7 +7469,7 @@ sbx<span class="w"> </span>run<span class="w"> </span>sbxlab<span class="w"> </s
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/sbx-lab
 
 <span class="c1"># Watch commits appear on each branch</span>
-watch<span class="w"> </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="s1">&#39;git log --oneline add-search | head -5; echo &quot;---&quot;; git log --oneline add-notif | head -5&#39;</span>
+watch<span class="w"> </span>-n<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="s1">'git log --oneline add-search | head -5; echo "---"; git log --oneline add-notif | head -5'</span>
 </code></pre></div>
 <p>Two agents. Two branches. Completely independent progress.</p>
 <hr />
@@ -7490,13 +7492,13 @@ git<span class="w"> </span>diff<span class="w"> </span>main..add-notif<span clas
 <p>Push and create PRs:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>add-search
 gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--head<span class="w"> </span>add-search<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--title<span class="w"> </span><span class="s2">&quot;Implement issue search&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--body<span class="w"> </span><span class="s2">&quot;Implements GET /issues/search endpoint&quot;</span>
+<span class="w">  </span>--title<span class="w"> </span><span class="s2">"Implement issue search"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--body<span class="w"> </span><span class="s2">"Implements GET /issues/search endpoint"</span>
 
 git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>add-notif
 gh<span class="w"> </span>pr<span class="w"> </span>create<span class="w"> </span>--head<span class="w"> </span>add-notif<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--title<span class="w"> </span><span class="s2">&quot;Implement status change notifications&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--body<span class="w"> </span><span class="s2">&quot;Implements email notifications on status changes&quot;</span>
+<span class="w">  </span>--title<span class="w"> </span><span class="s2">"Implement status change notifications"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--body<span class="w"> </span><span class="s2">"Implements email notifications on status changes"</span>
 </code></pre></div>
 <hr />
 <h2 id="what-this-means-at-scale">What this means at scale</h2>
@@ -7626,7 +7628,7 @@ git<span class="w"> </span>branch<span class="w"> </span>-d<span class="w"> </sp
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

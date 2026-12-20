@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../css/brand.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7650,22 +7652,22 @@
 <div class="highlight"><pre><span></span><code><span class="c1">// From containerSupport.js</span>
 <span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">setup</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="c1">// Start PostgreSQL container</span>
-<span class="w">  </span><span class="nx">postgres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">GenericContainer</span><span class="p">(</span><span class="s2">&quot;postgres:15&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="nx">postgres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">GenericContainer</span><span class="p">(</span><span class="s2">"postgres:15"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="nx">withExposedPorts</span><span class="p">(</span><span class="mf">5432</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="nx">withEnvironment</span><span class="p">({</span><span class="w"> </span><span class="nx">POSTGRES_PASSWORD</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;postgres&quot;</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">.</span><span class="nx">withEnvironment</span><span class="p">({</span><span class="w"> </span><span class="nx">POSTGRES_PASSWORD</span><span class="o">:</span><span class="w"> </span><span class="s2">"postgres"</span><span class="w"> </span><span class="p">})</span>
 <span class="w">    </span><span class="p">.</span><span class="nx">start</span><span class="p">();</span>
 
 <span class="w">  </span><span class="c1">// Start Kafka container</span>
-<span class="w">  </span><span class="nx">kafka</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">GenericContainer</span><span class="p">(</span><span class="s2">&quot;confluentinc/cp-kafka:7.4.0&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="nx">kafka</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">GenericContainer</span><span class="p">(</span><span class="s2">"confluentinc/cp-kafka:7.4.0"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="nx">withExposedPorts</span><span class="p">(</span><span class="mf">9092</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="nx">withEnvironment</span><span class="p">({</span>
-<span class="w">      </span><span class="nx">KAFKA_ADVERTISED_LISTENERS</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;PLAINTEXT://localhost:9092&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">KAFKA_ADVERTISED_LISTENERS</span><span class="o">:</span><span class="w"> </span><span class="s2">"PLAINTEXT://localhost:9092"</span><span class="p">,</span>
 <span class="w">      </span><span class="nx">KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span>
 <span class="w">    </span><span class="p">})</span>
 <span class="w">    </span><span class="p">.</span><span class="nx">start</span><span class="p">();</span>
 
 <span class="w">  </span><span class="c1">// Start LocalStack (for S3)</span>
-<span class="w">  </span><span class="nx">localstack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">GenericContainer</span><span class="p">(</span><span class="s2">&quot;localstack/localstack:2.2&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="nx">localstack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">GenericContainer</span><span class="p">(</span><span class="s2">"localstack/localstack:2.2"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="nx">withExposedPorts</span><span class="p">(</span><span class="mf">4566</span><span class="p">)</span>
 <span class="w">    </span><span class="p">.</span><span class="nx">start</span><span class="p">();</span>
 
@@ -7678,11 +7680,11 @@
 <p>This code sets up isolated containers for each service our application depends on.</p>
 <h3 id="test-cases">Test Cases</h3>
 <div class="highlight"><pre><span></span><code><span class="c1">// From productCreation.integration.test.js</span>
-<span class="nx">describe</span><span class="p">(</span><span class="s2">&quot;Product creation&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s2">&quot;should publish and return a product when creating a product&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="nx">describe</span><span class="p">(</span><span class="s2">"Product creation"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s2">"should publish and return a product when creating a product"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">product</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Test Product&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nx">upc</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;123456789012&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Test Product"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">upc</span><span class="o">:</span><span class="w"> </span><span class="s2">"123456789012"</span><span class="p">,</span>
 <span class="w">      </span><span class="nx">price</span><span class="o">:</span><span class="w"> </span><span class="mf">9.99</span>
 <span class="w">    </span><span class="p">};</span>
 
@@ -7697,18 +7699,18 @@
 <span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">retrievedProduct</span><span class="p">).</span><span class="nx">toEqual</span><span class="p">(</span><span class="nx">createdProduct</span><span class="p">);</span>
 <span class="w">  </span><span class="p">});</span>
 
-<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s2">&quot;should publish a Kafka message when creating a product&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s2">"should publish a Kafka message when creating a product"</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">product</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;Kafka Test Product&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nx">upc</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;123456789013&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">"Kafka Test Product"</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">upc</span><span class="o">:</span><span class="w"> </span><span class="s2">"123456789013"</span><span class="p">,</span>
 <span class="w">      </span><span class="nx">price</span><span class="o">:</span><span class="w"> </span><span class="mf">19.99</span>
 <span class="w">    </span><span class="p">};</span>
 
 <span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">productService</span><span class="p">.</span><span class="nx">createProduct</span><span class="p">(</span><span class="nx">product</span><span class="p">);</span>
 
-<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">kafkaConsumer</span><span class="p">.</span><span class="nx">waitForMessage</span><span class="p">(</span><span class="s2">&quot;products&quot;</span><span class="p">,</span><span class="w"> </span><span class="mf">5000</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">message</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">kafkaConsumer</span><span class="p">.</span><span class="nx">waitForMessage</span><span class="p">(</span><span class="s2">"products"</span><span class="p">,</span><span class="w"> </span><span class="mf">5000</span><span class="p">);</span>
 <span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">message</span><span class="p">).</span><span class="nx">toBeDefined</span><span class="p">();</span>
-<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="nx">action</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="s2">&quot;product_created&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="nx">action</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="s2">"product_created"</span><span class="p">);</span>
 <span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="nx">name</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="nx">product</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span>
 <span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="nx">upc</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="nx">product</span><span class="p">.</span><span class="nx">upc</span><span class="p">);</span>
 <span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">message</span><span class="p">.</span><span class="nx">price</span><span class="p">).</span><span class="nx">toBe</span><span class="p">(</span><span class="nx">product</span><span class="p">.</span><span class="nx">price</span><span class="p">);</span>
@@ -7854,7 +7856,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

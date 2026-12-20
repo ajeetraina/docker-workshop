@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../../css/brand.css">
     
     <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7439,7 +7441,7 @@ cd bug-investigator/
 export OPENAI_API_KEY=your_key_here
 </code></pre></div>
 <h1 id="run-the-agent-if-using-openai">Run the agent (if using OpenAI)</h1>
-<div class="highlight"><pre><span></span><code>cagent run ./cagent-openai.yaml &quot;Read app.py and find all bugs&quot;
+<div class="highlight"><pre><span></span><code>cagent run ./cagent-openai.yaml "Read app.py and find all bugs"
 </code></pre></div>
 <h2 id="deploy-to-production">📦 Deploy to Production</h2>
 <h3 id="push-to-docker-hub">Push to Docker Hub</h3>
@@ -7449,7 +7451,7 @@ docker<span class="w"> </span>login
 <span class="c1"># Push your agent</span>
 cagent<span class="w"> </span>push<span class="w"> </span>./cagent.yaml<span class="w"> </span>docker.io/YOUR_USERNAME/bug-investigator:latest
 
-<span class="c1"># Verify it&#39;s there</span>
+<span class="c1"># Verify it's there</span>
 cagent<span class="w"> </span>pull<span class="w"> </span>docker.io/YOUR_USERNAME/bug-investigator:latest
 </code></pre></div>
 <h3 id="deploy-to-digitalocean">Deploy to DigitalOcean</h3>
@@ -7465,15 +7467,15 @@ cagent<span class="w"> </span>pull<span class="w"> </span>docker.io/YOUR_USERNAM
 <span class="nb">export</span><span class="w"> </span><span class="nv">DO_TOKEN</span><span class="o">=</span>your_digitalocean_token
 
 <span class="c1"># Create droplet with cagent pre-installed</span>
-curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$DO_TOKEN</span><span class="s2">&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{</span>
-<span class="s1">    &quot;name&quot;: &quot;bug-investigator-prod&quot;,</span>
-<span class="s1">    &quot;region&quot;: &quot;sfo2&quot;,</span>
-<span class="s1">    &quot;size&quot;: &quot;s-2vcpu-4gb&quot;,</span>
-<span class="s1">    &quot;image&quot;: &quot;cagent&quot;</span>
-<span class="s1">  }&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">&quot;https://api.digitalocean.com/v2/droplets&quot;</span>
+curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>-H<span class="w"> </span><span class="s1">'Content-Type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$DO_TOKEN</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "name": "bug-investigator-prod",</span>
+<span class="s1">    "region": "sfo2",</span>
+<span class="s1">    "size": "s-2vcpu-4gb",</span>
+<span class="s1">    "image": "cagent"</span>
+<span class="s1">  }'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://api.digitalocean.com/v2/droplets"</span>
 </code></pre></div>
 <h3 id="run-in-production">Run in Production</h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># SSH into your droplet</span>
@@ -7487,10 +7489,10 @@ cagent<span class="w"> </span>run<span class="w"> </span>docker.io/YOUR_USERNAME
 </code></pre></div>
 <h2 id="example-bugs-to-try">🧪 Example Bugs to Try</h2>
 <h3 id="python-nonetype-error">Python: NoneType Error</h3>
-<div class="highlight"><pre><span></span><code>TypeError: &#39;NoneType&#39; object is not subscriptable
+<div class="highlight"><pre><span></span><code>TypeError: 'NoneType' object is not subscriptable
 </code></pre></div>
 <h3 id="javascript-asyncawait-issue">JavaScript: Async/Await Issue</h3>
-<div class="highlight"><pre><span></span><code>UnhandledPromiseRejectionWarning: TypeError: Cannot read property &#39;map&#39; of undefined
+<div class="highlight"><pre><span></span><code>UnhandledPromiseRejectionWarning: TypeError: Cannot read property 'map' of undefined
 </code></pre></div>
 <h3 id="go-nil-pointer">Go: Nil Pointer</h3>
 <div class="highlight"><pre><span></span><code>panic: runtime error: invalid memory address or nil pointer dereference
@@ -7500,7 +7502,7 @@ cagent<span class="w"> </span>run<span class="w"> </span>docker.io/YOUR_USERNAME
 </code></pre></div>
 <h3 id="kubernetes-crashloopbackoff">Kubernetes: CrashLoopBackOff</h3>
 <div class="highlight"><pre><span></span><code>kubectl logs my-pod
-Error: EACCES: permission denied, open &#39;/app/data/config.json&#39;
+Error: EACCES: permission denied, open '/app/data/config.json'
 </code></pre></div>
 <h2 id="customization">🔧 Customization</h2>
 <h3 id="add-github-integration">Add GitHub Integration</h3>
@@ -7681,7 +7683,7 @@ Error: EACCES: permission denied, open &#39;/app/data/config.json&#39;
       <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

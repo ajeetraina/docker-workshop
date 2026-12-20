@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../css/brand.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7642,12 +7644,12 @@ proxy forwarded the request to DMR.</p>
 <hr />
 <h2 id="step-6-run-inference-across-the-boundary">Step 6 - Run inference across the boundary</h2>
 <div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>http://host.docker.internal:12434/engines/llama.cpp/v1/chat/completions<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{</span>
-<span class="s1">    &quot;model&quot;: &quot;ai/smollm2:360M-Q4_K_M&quot;,</span>
-<span class="s1">    &quot;messages&quot;: [{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Reply with exactly: sbx to DMR works&quot;}],</span>
-<span class="s1">    &quot;max_tokens&quot;: 20</span>
-<span class="s1">  }&#39;</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{</span>
+<span class="s1">    "model": "ai/smollm2:360M-Q4_K_M",</span>
+<span class="s1">    "messages": [{"role":"user","content":"Reply with exactly: sbx to DMR works"}],</span>
+<span class="s1">    "max_tokens": 20</span>
+<span class="s1">  }'</span>
 </code></pre></div>
 <p>You'll get back JSON with the model's response in <code>choices[0].message.content</code>.
 That's a completed inference round-trip - agent in microVM, model on host,
@@ -7661,19 +7663,19 @@ real coding. For production-quality demos use <code>ai/qwen3:8B-Q4_K_M</code> or
 <h2 id="step-7-python-client-using-the-openai-sdk">Step 7 - Python client using the OpenAI SDK</h2>
 <p>This is the pattern any real agent will use. Create <code>test_local.py</code> inside
 the sbx:</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span>test_local.py<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span>test_local.py<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">from openai import OpenAI</span>
 
 <span class="s">client = OpenAI(</span>
-<span class="s">    base_url=&quot;http://host.docker.internal:12434/engines/llama.cpp/v1&quot;,</span>
-<span class="s">    api_key=&quot;not-needed&quot;</span>
+<span class="s">    base_url="http://host.docker.internal:12434/engines/llama.cpp/v1",</span>
+<span class="s">    api_key="not-needed"</span>
 <span class="s">)</span>
 
 <span class="s">resp = client.chat.completions.create(</span>
-<span class="s">    model=&quot;ai/qwen3:8B-Q4_K_M&quot;,</span>
+<span class="s">    model="ai/qwen3:8B-Q4_K_M",</span>
 <span class="s">    messages=[{</span>
-<span class="s">        &quot;role&quot;: &quot;user&quot;,</span>
-<span class="s">        &quot;content&quot;: &quot;Write a Python function that reads a CSV and counts rows.&quot;</span>
+<span class="s">        "role": "user",</span>
+<span class="s">        "content": "Write a Python function that reads a CSV and counts rows."</span>
 <span class="s">    }]</span>
 <span class="s">)</span>
 <span class="s">print(resp.choices[0].message.content)</span>
@@ -7701,7 +7703,7 @@ sbx<span class="w"> </span>create<span class="w"> </span>--name<span class="w"> 
 run. Inside the sbx once you attach:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_BASE_URL</span><span class="o">=</span>http://host.docker.internal:12434/engines/llama.cpp/v1
 <span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span>not-needed
-codex<span class="w"> </span><span class="s2">&quot;write a Python script that prints the first 10 Fibonacci numbers&quot;</span>
+codex<span class="w"> </span><span class="s2">"write a Python script that prints the first 10 Fibonacci numbers"</span>
 </code></pre></div>
 <p>The agent is running inside the microVM. The model is running on your Mac.
 The only thing crossing the boundary is OpenAI-compatible JSON over HTTP. No
@@ -7860,7 +7862,7 @@ request body.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

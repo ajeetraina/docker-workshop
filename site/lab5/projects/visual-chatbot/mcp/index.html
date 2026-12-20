@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../../css/brand.css">
     
     <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7494,24 +7496,24 @@
 </code></pre></div>
 <h2 id="execution-steps">Execution Steps</h2>
 <p>Save the code to a file (e.g., time-server.js)</p>
-<p><div class="highlight"><pre><span></span><code>import { McpServer } from &quot;@modelcontextprotocol/sdk/server/mcp.js&quot;;
-import { StdioServerTransport } from &quot;@modelcontextprotocol/sdk/server/stdio.js&quot;;
-import { z } from &quot;zod&quot;;
+<p><div class="highlight"><pre><span></span><code>import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
 
-const server = new McpServer({ name: &quot;Time&quot;, version: &quot;1.0.0&quot; });
+const server = new McpServer({ name: "Time", version: "1.0.0" });
 
 server.tool(
-  &quot;get-current-time&quot;,
-  &quot;Get the current time for a requested timezone&quot;,
+  "get-current-time",
+  "Get the current time for a requested timezone",
   { 
-    timezone: z.string().describe(&quot;The requested timezone in IANA format&quot;),
+    timezone: z.string().describe("The requested timezone in IANA format"),
   },
   async ({ timezone }) =&gt; {
-    const time = new Date().toLocaleString(&quot;en-US&quot;, { timeZone: timezone });
+    const time = new Date().toLocaleString("en-US", { timeZone: timezone });
 
     return {
       content: [{
-        type: &quot;text&quot;,
+        type: "text",
         text: time,
       }]
     };
@@ -7547,17 +7549,17 @@ Save the code above to a file named <code>time-server.js</code> in the <code>mcp
 Since there's no output shown, that means it's working correctly and waiting for MCP protocol messages on stdin.</p>
 <h2 id="method-1-test-with-a-simple-message">Method 1: Test with a simple message</h2>
 <p>You can type this JSON-RPC message (press Enter after pasting):</p>
-<div class="highlight"><pre><span></span><code>{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/list&quot;}
+<div class="highlight"><pre><span></span><code>{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
 </code></pre></div>
 <h2 id="result">Result</h2>
-<div class="highlight"><pre><span></span><code>{&quot;result&quot;:{&quot;tools&quot;:[{&quot;name&quot;:&quot;get-current-time&quot;,&quot;description&quot;:&quot;Get the current time for a requested timezone&quot;,&quot;inputSchema&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;timezone&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;description&quot;:&quot;The requested timezone in IANA format&quot;}},&quot;required&quot;:[&quot;timezone&quot;],&quot;additionalProperties&quot;:false,&quot;$schema&quot;:&quot;http://json-schema.org/draft-07/schema#&quot;}}]},&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1}
+<div class="highlight"><pre><span></span><code>{"result":{"tools":[{"name":"get-current-time","description":"Get the current time for a requested timezone","inputSchema":{"type":"object","properties":{"timezone":{"type":"string","description":"The requested timezone in IANA format"}},"required":["timezone"],"additionalProperties":false,"$schema":"http://json-schema.org/draft-07/schema#"}}]},"jsonrpc":"2.0","id":1}
 </code></pre></div>
 <h2 id="method-2-test-the-time-tool">Method 2: Test the time tool</h2>
 <p>You can test the "get-current-time" tool by sending a JSON-RPC message like this:</p>
-<div class="highlight"><pre><span></span><code>{&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 2, &quot;method&quot;: &quot;tools/call&quot;, &quot;params&quot;: {&quot;name&quot;: &quot;get-current-time&quot;, &quot;arguments&quot;: {&quot;timezone&quot;: &quot;America/New_York&quot;}}}
+<div class="highlight"><pre><span></span><code>{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "get-current-time", "arguments": {"timezone": "America/New_York"}}}
 </code></pre></div>
 <p>You will receive a response with the current time in the specified timezone.</p>
-<div class="highlight"><pre><span></span><code>{&quot;result&quot;:{&quot;content&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;text&quot;:&quot;5/31/2025, 10:29:05 PM&quot;}]},&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2}
+<div class="highlight"><pre><span></span><code>{"result":{"content":[{"type":"text","text":"5/31/2025, 10:29:05 PM"}]},"jsonrpc":"2.0","id":2}
 </code></pre></div>
 
 
@@ -7661,7 +7663,7 @@ Since there's no output shown, that means it's working correctly and waiting for
       <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

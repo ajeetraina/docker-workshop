@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../../css/brand.css">
     
     <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7377,7 +7379,7 @@
 <div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>~/reasoning-test<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/reasoning-test
 
 <span class="c1"># Create multiple files with interconnected issues</span>
-cat<span class="w"> </span>&gt;<span class="w"> </span>user.py<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>user.py<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <span class="s">class User:</span>
 <span class="s">    def __init__(self, name, email, age):</span>
 <span class="s">        self.name = name</span>
@@ -7391,10 +7393,10 @@ cat<span class="w"> </span>&gt;<span class="w"> </span>user.py<span class="w"> <
 <span class="s">        return self.name.upper()  # BUG 1: Should not force uppercase</span>
 
 <span class="s">    def validate_email(self):</span>
-<span class="s">        return &quot;@&quot; in self.email  # BUG 2: Too simple, no domain check</span>
+<span class="s">        return "@" in self.email  # BUG 2: Too simple, no domain check</span>
 <span class="s">EOF</span>
 
-cat<span class="w"> </span>&gt;<span class="w"> </span>order.py<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>order.py<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <span class="s">from user import User</span>
 
 <span class="s">class Order:</span>
@@ -7405,53 +7407,53 @@ cat<span class="w"> </span>&gt;<span class="w"> </span>order.py<span class="w"> 
 <span class="s">    def total(self):</span>
 <span class="s">        total = 0</span>
 <span class="s">        for item in self.items:</span>
-<span class="s">            total += item[&quot;price&quot;]  # BUG 3: Doesn&#39;t handle quantity</span>
+<span class="s">            total += item["price"]  # BUG 3: Doesn't handle quantity</span>
 <span class="s">        return total</span>
 
 <span class="s">    def apply_discount(self, percent):</span>
 <span class="s">        return self.total() * percent  # BUG 4: Should be total * (1 - percent/100)</span>
 
 <span class="s">    def summary(self):</span>
-<span class="s">        return f&quot;Order for {self.user.get_display_name()}: ${self.total()}&quot;</span>
+<span class="s">        return f"Order for {self.user.get_display_name()}: ${self.total()}"</span>
 <span class="s">EOF</span>
 
-cat<span class="w"> </span>&gt;<span class="w"> </span>test_app.py<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>test_app.py<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <span class="s">from user import User</span>
 <span class="s">from order import Order</span>
 
 <span class="s">def test_display_name():</span>
-<span class="s">    u = User(&quot;Alice&quot;, &quot;alice@example.com&quot;, 25)</span>
-<span class="s">    assert u.get_display_name() == &quot;Alice&quot;, f&quot;Got {u.get_display_name()}&quot;</span>
+<span class="s">    u = User("Alice", "alice@example.com", 25)</span>
+<span class="s">    assert u.get_display_name() == "Alice", f"Got {u.get_display_name()}"</span>
 
 <span class="s">def test_email_validation():</span>
-<span class="s">    u = User(&quot;Bob&quot;, &quot;bob@&quot;, 30)</span>
-<span class="s">    assert u.validate_email() == False, &quot;bob@ should be invalid&quot;</span>
+<span class="s">    u = User("Bob", "bob@", 30)</span>
+<span class="s">    assert u.validate_email() == False, "bob@ should be invalid"</span>
 
 <span class="s">def test_order_total():</span>
-<span class="s">    u = User(&quot;Alice&quot;, &quot;alice@example.com&quot;, 25)</span>
-<span class="s">    items = [{&quot;name&quot;: &quot;Book&quot;, &quot;price&quot;: 10, &quot;qty&quot;: 2}, {&quot;name&quot;: &quot;Pen&quot;, &quot;price&quot;: 5, &quot;qty&quot;: 3}]</span>
+<span class="s">    u = User("Alice", "alice@example.com", 25)</span>
+<span class="s">    items = [{"name": "Book", "price": 10, "qty": 2}, {"name": "Pen", "price": 5, "qty": 3}]</span>
 <span class="s">    o = Order(u, items)</span>
-<span class="s">    assert o.total() == 35, f&quot;Expected 35, got {o.total()}&quot;</span>
+<span class="s">    assert o.total() == 35, f"Expected 35, got {o.total()}"</span>
 
 <span class="s">def test_discount():</span>
-<span class="s">    u = User(&quot;Alice&quot;, &quot;alice@example.com&quot;, 25)</span>
-<span class="s">    items = [{&quot;name&quot;: &quot;Book&quot;, &quot;price&quot;: 100, &quot;qty&quot;: 1}]</span>
+<span class="s">    u = User("Alice", "alice@example.com", 25)</span>
+<span class="s">    items = [{"name": "Book", "price": 100, "qty": 1}]</span>
 <span class="s">    o = Order(u, items)</span>
-<span class="s">    assert o.apply_discount(20) == 80, f&quot;Expected 80, got {o.apply_discount(20)}&quot;</span>
+<span class="s">    assert o.apply_discount(20) == 80, f"Expected 80, got {o.apply_discount(20)}"</span>
 
-<span class="s">if __name__ == &quot;__main__&quot;:</span>
+<span class="s">if __name__ == "__main__":</span>
 <span class="s">    tests = [test_display_name, test_email_validation, test_order_total, test_discount]</span>
 <span class="s">    for t in tests:</span>
 <span class="s">        try:</span>
 <span class="s">            t()</span>
-<span class="s">            print(f&quot;✓ {t.__name__}&quot;)</span>
+<span class="s">            print(f"✓ {t.__name__}")</span>
 <span class="s">        except AssertionError as e:</span>
-<span class="s">            print(f&quot;✗ {t.__name__}: {e}&quot;)</span>
+<span class="s">            print(f"✗ {t.__name__}: {e}")</span>
 <span class="s">EOF</span>
 </code></pre></div>
 <h2 id="step-2-create-the-reasoning-agent">Step 2: Create the reasoning agent</h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># reasoning.yaml</span>
-<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2&quot;</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"2"</span>
 
 <span class="nt">agents</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">root</span><span class="p">:</span>
@@ -7462,7 +7464,7 @@ cat<span class="w"> </span>&gt;<span class="w"> </span>test_app.py<span class="w
 
 <span class="w">      </span><span class="no">1. First, use your TODO tool to create a plan of all steps needed</span>
 <span class="w">      </span><span class="no">2. Use your THINK tool before each fix to reason about the root cause</span>
-<span class="w">      </span><span class="no">3. Use your MEMORY tool to track what you&#39;ve fixed so far</span>
+<span class="w">      </span><span class="no">3. Use your MEMORY tool to track what you've fixed so far</span>
 <span class="w">      </span><span class="no">4. Fix bugs ONE at a time, running tests after each fix</span>
 <span class="w">      </span><span class="no">5. Update your TODO after each step</span>
 
@@ -7487,21 +7489,21 @@ cagent<span class="w"> </span>run<span class="w"> </span>./reasoning.yaml
              [ ] Fix order total
              [ ] Fix apply_discount
 ✓ Read     user.py                    ← Perceives the code
-✓ Think    &quot;get_display_name forces   ← REASONING: Analyzes root cause
+✓ Think    "get_display_name forces   ← REASONING: Analyzes root cause
             uppercase but test expects
-            original case. Remove .upper()&quot;
+            original case. Remove .upper()"
 ✓ Edit     user.py                    ← Acts: fixes bug 1
 ✓ Shell    python test_app.py         ← Verifies: 1 pass, 3 fail
-✓ Memory   &quot;Fixed bug 1: removed      ← REASONING: Stores context
-            .upper() from display name&quot;
+✓ Memory   "Fixed bug 1: removed      ← REASONING: Stores context
+            .upper() from display name"
 ✓ Todo     Update:                    ← REASONING: Tracks progress
              [✓] Fix get_display_name
              [ ] Fix validate_email
              [ ] Fix order total
              [ ] Fix apply_discount
-✓ Think    &quot;validate_email only checks ← REASONING: Next root cause
+✓ Think    "validate_email only checks ← REASONING: Next root cause
             for @ but bob@ has no domain.
-            Need to check for text after @&quot;
+            Need to check for text after @"
 ✓ Edit     user.py                    ← Acts: fixes bug 2
 ...continues until all 4 fixed...
 </code></pre></div>
@@ -7635,7 +7637,7 @@ cagent<span class="w"> </span>run<span class="w"> </span>./reasoning.yaml
       <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

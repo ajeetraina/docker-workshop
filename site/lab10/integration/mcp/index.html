@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../css/brand.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7374,7 +7376,7 @@
 <h2 id="mcp-toolkit">MCP Toolkit</h2>
 <p>Naturally, cagent makes it easy to use an MCP server from the MCP Toolkit.</p>
 <p>Here is an example agent that uses the fetch MCP server from the toolkit.</p>
-<div class="highlight"><pre><span></span><code>version: &quot;2&quot;
+<div class="highlight"><pre><span></span><code>version: "2"
 
 agents:
   root:
@@ -7389,7 +7391,7 @@ agents:
 <h2 id="custom-local-mcp-server">Custom local MCP server</h2>
 <p>To run the above example you will need the uvx command line, which is often needed when running local mcp server outside of docker containers.</p>
 <p>yfmcp is the yahoo finance mcp server.</p>
-<div class="highlight"><pre><span></span><code>version: &quot;2&quot;
+<div class="highlight"><pre><span></span><code>version: "2"
 agents:
   root:
     model: opeani/gpt-4o
@@ -7400,16 +7402,16 @@ agents:
     toolsets:
       - type: mcp
       command: uvx
-      args: [&quot;yfmcp&quot;]
+      args: ["yfmcp"]
 </code></pre></div>
 <h2 id="remote-mcp-server">Remote MCP server</h2>
-<div class="highlight"><pre><span></span><code>version: &quot;2&quot;
+<div class="highlight"><pre><span></span><code>version: "2"
 
 agents:
   root:
     model: anthropic/claude-3-5-sonnet-latest
     description: Moby Project Expert
-    instruction: You are an AI assistant with expertise in the moby/moby project&#39;s documentation.
+    instruction: You are an AI assistant with expertise in the moby/moby project's documentation.
     toolsets:
       - type: mcp
         remote:
@@ -7435,21 +7437,21 @@ $ docker build -t mcp-strawberry .
 </code></pre></div>
 <p>Hint 2:</p>
 <p>Make sure to add the -i and --rm flags when running your server</p>
-<div class="highlight"><pre><span></span><code>version: &quot;2&quot;
+<div class="highlight"><pre><span></span><code>version: "2"
 
 agents:
   root:
     model: openai/gpt-4o
-    instruction: Count the number of &#39;r&#39; in a word
+    instruction: Count the number of 'r' in a word
     toolsets:
       - type: mcp
         command: docker
-        args: [run, &quot;-i&quot;, &quot;--rm&quot;, &quot;mcp-strawberry&quot;] # or djordjelukic1639080/mcp-strawberry
+        args: [run, "-i", "--rm", "mcp-strawberry"] # or djordjelukic1639080/mcp-strawberry
 </code></pre></div>
 <h2 id="our-developer-agent">Our developer agent</h2>
 <p>Let's use the power of MCP servers to make our agent even more powerful.</p>
 <p>A good developer always reads the documentation (right?, right?). So let's give our developer the capability to fetch up-to-date documentation for pretty much any library out there. For this we will use the context7 MCP server. Luckily for us, this server is already present in Dockers' MCP Toolkit.</p>
-<div class="highlight"><pre><span></span><code>version: &quot;2&quot;
+<div class="highlight"><pre><span></span><code>version: "2"
 
 agents:
   root:
@@ -7465,7 +7467,7 @@ agents:
 +        ref: docker:context7
 </code></pre></div>
 <p>Run this agent and ask this:</p>
-<div class="highlight"><pre><span></span><code>Create a directory &quot;server&quot; and in there write a server in node and typescirpt, the server should be a key-value store, use context7 to get the documentation you need for the server library you will use
+<div class="highlight"><pre><span></span><code>Create a directory "server" and in there write a server in node and typescirpt, the server should be a key-value store, use context7 to get the documentation you need for the server library you will use
 </code></pre></div>
 <p>Running this, the agent should use the context7 tools to find the appropriate documentation for the library it chose to use to write this server.</p>
 <p>Look around the MCP Toolkit, play with some more MCP servers, what other servers do you think could be useful for a developer agent?</p>
@@ -7571,7 +7573,7 @@ agents:
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

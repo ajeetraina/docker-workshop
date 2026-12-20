@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -56,6 +56,8 @@
       <link rel="stylesheet" href="../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../css/brand.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -98,7 +100,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -230,7 +232,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7412,15 +7414,15 @@ git<span class="w"> </span>clone<span class="w"> </span>https://github.com/docke
 <h2 id="step-3-give-the-agent-its-credentials">Step 3 - Give the agent its credentials</h2>
 <p>The sandbox proxy injects credentials so the key never enters the sandbox directly.</p>
 <p><strong>API key:</strong></p>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;sk-ant-api03-...&#39;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sbx<span class="w"> </span>secret<span class="w"> </span><span class="nb">set</span><span class="w"> </span>-g<span class="w"> </span>anthropic<span class="w"> </span>-f
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">'sk-ant-api03-...'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sbx<span class="w"> </span>secret<span class="w"> </span><span class="nb">set</span><span class="w"> </span>-g<span class="w"> </span>anthropic<span class="w"> </span>-f
 </code></pre></div>
 <p><strong>Or Claude Pro/Max subscription</strong> - mint a long-lived token on the host, then inject it as a custom secret the proxy swaps in for calls to <code>api.anthropic.com</code>:</p>
 <div class="highlight"><pre><span></span><code>claude<span class="w"> </span>setup-token<span class="w">   </span><span class="c1"># prints sk-ant-oat01-...</span>
 sbx<span class="w"> </span>secret<span class="w"> </span>set-custom<span class="w"> </span>-g<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--host<span class="w"> </span>api.anthropic.com<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--env<span class="w"> </span>CLAUDE_CODE_OAUTH_TOKEN<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--placeholder<span class="w"> </span><span class="s1">&#39;sk-ant-oat01-{rand}&#39;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--value<span class="w"> </span><span class="s1">&#39;sk-ant-oat01-...&#39;</span>
+<span class="w">  </span>--placeholder<span class="w"> </span><span class="s1">'sk-ant-oat01-{rand}'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--value<span class="w"> </span><span class="s1">'sk-ant-oat01-...'</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -7430,12 +7432,12 @@ sbx<span class="w"> </span>secret<span class="w"> </span>set-custom<span class="
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>run<span class="w"> </span>--name<span class="w"> </span>catalog<span class="w"> </span>claude
 </code></pre></div>
 <p>This creates the sandbox (the filesystem allow rule lets the catalog directory mount) and drops you into Claude <strong>inside the microVM</strong>. Confirm the sandbox has its own Docker daemon - this is where all builds and tests will run:</p>
-<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>catalog<span class="w"> </span>--<span class="w"> </span>docker<span class="w"> </span>version<span class="w"> </span>--format<span class="w"> </span><span class="s1">&#39;{{.Server.Version}}&#39;</span>
+<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>catalog<span class="w"> </span>--<span class="w"> </span>docker<span class="w"> </span>version<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Server.Version}}'</span>
 </code></pre></div>
 <p>A version prints from a daemon that is <strong>not</strong> your host's. Container builds and Testcontainers happen here, fully isolated.</p>
 <h2 id="step-5-hand-it-the-goal">Step 5 - Hand it the goal</h2>
 <p>In the agent session, give it the task in plain language:</p>
-<div class="highlight"><pre><span></span><code>There&#39;s a bug where the Kafka message published on product creation drops
+<div class="highlight"><pre><span></span><code>There's a bug where the Kafka message published on product creation drops
 the upc field. Find it, fix it, and prove the fix by running the integration
 test suite. Iterate until the tests pass.
 </code></pre></div>
@@ -7568,7 +7570,7 @@ git<span class="w"> </span>diff
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

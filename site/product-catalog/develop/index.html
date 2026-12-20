@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../css/brand.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7572,8 +7574,8 @@ npm run dev
 <h3 id="create-a-few-products">Create a few products</h3>
 <p>Keep <code>npm run dev</code> running. In a second terminal, create a few products through the API:</p>
 <div class="highlight"><pre><span></span><code>for i in 1 2 3; do
-  curl -s -X POST localhost:3000/api/products -H &#39;Content-Type: application/json&#39; \
-    -d &quot;{\&quot;name\&quot;:\&quot;New Product\&quot;,\&quot;description\&quot;:\&quot;A fancy description for an awesome product\&quot;,\&quot;upc\&quot;:\&quot;10000000000$i\&quot;,\&quot;price\&quot;:100}&quot;
+  curl -s -X POST localhost:3000/api/products -H 'Content-Type: application/json' \
+    -d "{\"name\":\"New Product\",\"description\":\"A fancy description for an awesome product\",\"upc\":\"10000000000$i\",\"price\":100}"
   echo
 done
 </code></pre></div>
@@ -7592,9 +7594,9 @@ done
 </ul>
 <div class="highlight"><pre><span></span><code># psql -U postgres
 psql (17.1 (Debian 17.1-1.pgdg120+1))
-Type &quot;help&quot; for help
+Type "help" for help
 postgres=# \c catalog
-You are now connected to database &quot;catalog&quot; as user &quot;postgres&quot;.
+You are now connected to database "catalog" as user "postgres".
 catalog=# SELECT * FROM products;
   1 | New Product | 100000000001 | 100.00 | f
   2 | New Product | 100000000002 | 100.00 | f
@@ -7611,8 +7613,8 @@ catalog=# SELECT * FROM products;
 <div class="highlight"><pre><span></span><code>upc: product.upc,
 </code></pre></div>
 <p>Save the file and create a new product through the API:</p>
-<div class="highlight"><pre><span></span><code>curl -s -X POST localhost:3000/api/products -H &#39;Content-Type: application/json&#39; \
-  -d &#39;{&quot;name&quot;:&quot;New Product&quot;,&quot;description&quot;:&quot;A fancy description for an awesome product&quot;,&quot;upc&quot;:&quot;100000000004&quot;,&quot;price&quot;:100}&#39;
+<div class="highlight"><pre><span></span><code>curl -s -X POST localhost:3000/api/products -H 'Content-Type: application/json' \
+  -d '{"name":"New Product","description":"A fancy description for an awesome product","upc":"100000000004","price":100}'
 </code></pre></div>
 <p><img width="1191" alt="image" src="https://github.com/user-attachments/assets/32c5ba6c-60c1-403b-9962-50c501a5e996" /></p>
 <p>Validate the message has the expected contents.</p>
@@ -7718,7 +7720,7 @@ catalog=# SELECT * FROM products;
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

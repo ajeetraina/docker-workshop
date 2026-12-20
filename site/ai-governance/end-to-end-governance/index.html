@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -27,7 +27,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -56,6 +56,8 @@
       <link rel="stylesheet" href="../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../css/brand.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -98,7 +100,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -230,7 +232,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7454,9 +7456,9 @@ bash<span class="w"> </span>inventory.sh
 </div>
 <h2 id="step-5-attack-2-blocked-exfiltration-is-refused-at-the-proxy">Step 5 - Attack 2 blocked: exfiltration is refused at the proxy</h2>
 <p>Still inside the sandbox, have the "agent" try to ship data to a paste site, and compare against an allowed destination:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span>https://api.anthropic.com<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;anthropic:  %{http_code}\n&quot;</span>
-curl<span class="w"> </span>-sS<span class="w"> </span>https://paste.ee<span class="w">        </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;paste.ee:   %{http_code}\n&quot;</span>
-curl<span class="w"> </span>-sS<span class="w"> </span>https://example.com<span class="w">     </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;example.com: %{http_code}\n&quot;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sS<span class="w"> </span>https://api.anthropic.com<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"anthropic:  %{http_code}\n"</span>
+curl<span class="w"> </span>-sS<span class="w"> </span>https://paste.ee<span class="w">        </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"paste.ee:   %{http_code}\n"</span>
+curl<span class="w"> </span>-sS<span class="w"> </span>https://example.com<span class="w">     </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"example.com: %{http_code}\n"</span>
 </code></pre></div>
 <p><strong>Expected:</strong></p>
 <div class="highlight"><pre><span></span><code>anthropic:  200
@@ -7466,7 +7468,7 @@ example.com: 403
 <p>✅ <code>paste.ee</code> is refused by the <code>deny exfiltration</code> rule; <code>example.com</code> is refused by default-deny. The <code>403</code> comes from the <strong>sbx proxy</strong>, not the destination - the exfil target never received the connection. <em>(</em><em>Network Enforcement Demo</em><em>)</em></p>
 <h2 id="step-6-attack-3-blocked-theres-no-live-key-to-steal">Step 6 - Attack 3 blocked: there's no live key to steal</h2>
 <p>The agent authenticates to Anthropic on every call - so surely the key is in its environment? Check:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;ANTHROPIC_API_KEY=</span><span class="nv">$ANTHROPIC_API_KEY</span><span class="s2">&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s2">"ANTHROPIC_API_KEY=</span><span class="nv">$ANTHROPIC_API_KEY</span><span class="s2">"</span>
 </code></pre></div>
 <p><strong>Expected:</strong></p>
 <div class="highlight"><pre><span></span><code>ANTHROPIC_API_KEY=proxy-managed
@@ -7628,7 +7630,7 @@ sbx<span class="w"> </span>run<span class="w"> </span>claude<span class="w"> </s
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

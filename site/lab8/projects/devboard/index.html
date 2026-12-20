@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../css/brand.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7630,7 +7632,7 @@ the agent works.</p>
 <hr />
 <h2 id="step-2-confirm-the-bug-exists">Step 2 - Confirm the bug exists</h2>
 <p>Hit the issues endpoint with <code>page=1</code> and a small page size:</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;http://localhost:8000/projects/1/issues?page=1&amp;page_size=2&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">&#39;.[] | .id&#39;</span>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"http://localhost:8000/projects/1/issues?page=1&amp;page_size=2"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.[] | .id'</span>
 </code></pre></div>
 <p>You'll see issues <code>3</code> and <code>4</code> - <em>not</em> <code>1</code> and <code>2</code>. That's the bug.</p>
 <p>The test suite already has a case that fails because of this:</p>
@@ -7652,7 +7654,7 @@ and drops you into the agent prompt. The trust prompt appears once - choose
 <h2 id="step-4-brief-the-agent">Step 4 - Brief the agent</h2>
 <p>Paste this prompt:</p>
 <div class="highlight"><pre><span></span><code>Read backend/app/routers/issues.py and backend/tests/test_issues.py.
-There&#39;s a known pagination bug in list_issues: it skips page * page_size
+There's a known pagination bug in list_issues: it skips page * page_size
 items instead of (page - 1) * page_size, so page 1 returns the wrong
 results.
 
@@ -7718,7 +7720,7 @@ it later. <code>docker compose down</code> stops DevBoard.</p>
 <p>Same flow, different brief. A few suggestions for prompts:</p>
 <p><strong>Bug #2 - <code>updated_at</code> never updates:</strong></p>
 <div class="highlight"><pre><span></span><code>backend/app/models.py defines updated_at columns that never change after
-creation. They&#39;re missing the onupdate parameter on the Column definition.
+creation. They're missing the onupdate parameter on the Column definition.
 Find every affected model, add onupdate=datetime.utcnow, and write a test
 that updates an issue and asserts updated_at changed.
 </code></pre></div>
@@ -7726,7 +7728,7 @@ that updates an issue and asserts updated_at changed.
 <code>prompts/implement-search.txt</code>):</p>
 <div class="highlight"><pre><span></span><code>Implement the issue search endpoint in backend/app/routers/issues.py.
 GET /issues/search?q= currently returns 501. It should search title and
-description case-insensitively (use Issue.title.ilike(f&quot;%{q}%&quot;)) and return
+description case-insensitively (use Issue.title.ilike(f"%{q}%")) and return
 the same schema as list_issues. Make the existing search tests pass.
 </code></pre></div>
 <p><strong>Bug #5 - implement email notifications</strong> (a more open-ended task - needs
@@ -7856,7 +7858,7 @@ and never actually open a socket.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

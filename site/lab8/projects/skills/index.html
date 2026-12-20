@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../css/brand.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7468,7 +7470,7 @@
 <p>A skill is just a directory with a <code>SKILL.md</code>. The YAML frontmatter's <code>description</code> is what the agent uses to decide <em>when</em> to load the skill, so make it specific.</p>
 <p>Create one for the DevBoard app you've been working with:</p>
 <div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>~/.claude/skills/devboard-triage
-cat<span class="w"> </span>&gt;<span class="w"> </span>~/.claude/skills/devboard-triage/SKILL.md<span class="w"> </span><span class="s">&lt;&lt;&#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>~/.claude/skills/devboard-triage/SKILL.md<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
 <span class="s">---</span>
 <span class="s">name: devboard-triage</span>
 <span class="s">description: Triage DevBoard issues. Use when asked to label, prioritize, or summarize bugs in the DevBoard FastAPI + Next.js issue tracker.</span>
@@ -7497,7 +7499,7 @@ cat<span class="w"> </span>&gt;<span class="w"> </span>~/.claude/skills/devboard
 <p>Before copying anything, do a dry run. It tells you exactly what <em>would</em> land in the store and flags any name collisions:</p>
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>skills<span class="w"> </span>import<span class="w"> </span>--dry-run
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>Would import skill &quot;devboard-triage&quot;
+<div class="highlight"><pre><span></span><code>Would import skill "devboard-triage"
 Dry run: 1 skill(s) would be imported into
   .../com.docker.sandboxes/sandboxes/agent-skills
 </code></pre></div>
@@ -7528,8 +7530,8 @@ sbx<span class="w"> </span>run<span class="w"> </span>sbxlab
 <div class="highlight"><pre><span></span><code>devboard-triage
 </code></pre></div>
 <p>There it is - mounted from the central store, not copied from your host home. Now give the agent a task that matches the skill's description:</p>
-<div class="highlight"><pre><span></span><code>Triage this DevBoard issue: &quot;Login returns 500 when the email field is empty.
-Stack trace points at auth/session.py.&quot;
+<div class="highlight"><pre><span></span><code>Triage this DevBoard issue: "Login returns 500 when the email field is empty.
+Stack trace points at auth/session.py."
 </code></pre></div>
 <p>The agent loads <code>devboard-triage</code> and responds in the format the skill defined - a severity, a component, and a one-line summary like <code>[critical][api] 500 on empty-email login</code>. You taught it a house style once; every sandbox now speaks it.</p>
 <hr />
@@ -7539,7 +7541,7 @@ Stack trace points at auth/session.py.&quot;
 </code></pre></div>
 <p>Inside that sandbox the store simply isn't mounted:</p>
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>cleanroom<span class="w"> </span>ls<span class="w"> </span>~/.agents/skills
-<span class="c1"># ls: cannot access &#39;/home/agent/.agents/skills&#39;: No such file or directory</span>
+<span class="c1"># ls: cannot access '/home/agent/.agents/skills': No such file or directory</span>
 </code></pre></div>
 <p>The choice is made at creation and is per-sandbox, so you can run a skills-enabled sandbox and a clean-room sandbox on the same host at the same time.</p>
 <hr />
@@ -7695,7 +7697,7 @@ Stack trace points at auth/session.py.&quot;
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

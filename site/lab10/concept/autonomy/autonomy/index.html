@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../../css/brand.css">
     
     <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7421,34 +7423,34 @@
 <div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>~/autonomy-test<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/autonomy-test
 
 <span class="c1"># Create a buggy Python file</span>
-cat<span class="w"> </span>&gt;<span class="w"> </span>app.py<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>app.py<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <span class="s">def add(a, b):</span>
 <span class="s">    return a - b  # BUG: should be a + b</span>
 
 <span class="s">def multiply(a, b):</span>
 <span class="s">    return a * b</span>
 
-<span class="s">if __name__ == &quot;__main__&quot;:</span>
-<span class="s">    print(f&quot;2 + 3 = {add(2, 3)}&quot;)</span>
-<span class="s">    print(f&quot;4 * 5 = {multiply(4, 5)}&quot;)</span>
+<span class="s">if __name__ == "__main__":</span>
+<span class="s">    print(f"2 + 3 = {add(2, 3)}")</span>
+<span class="s">    print(f"4 * 5 = {multiply(4, 5)}")</span>
 <span class="s">EOF</span>
 
 <span class="c1"># Create a test file</span>
-cat<span class="w"> </span>&gt;<span class="w"> </span>test_app.py<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>test_app.py<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <span class="s">from app import add, multiply</span>
 
 <span class="s">def test_add():</span>
-<span class="s">    assert add(2, 3) == 5, f&quot;Expected 5, got {add(2, 3)}&quot;</span>
+<span class="s">    assert add(2, 3) == 5, f"Expected 5, got {add(2, 3)}"</span>
 
 <span class="s">def test_multiply():</span>
-<span class="s">    assert multiply(4, 5) == 20, f&quot;Expected 20, got {multiply(4, 5)}&quot;</span>
+<span class="s">    assert multiply(4, 5) == 20, f"Expected 20, got {multiply(4, 5)}"</span>
 
-<span class="s">if __name__ == &quot;__main__&quot;:</span>
+<span class="s">if __name__ == "__main__":</span>
 <span class="s">    test_add()</span>
-<span class="s">    print(&quot;test_add passed&quot;)</span>
+<span class="s">    print("test_add passed")</span>
 <span class="s">    test_multiply()</span>
-<span class="s">    print(&quot;test_multiply passed&quot;)</span>
-<span class="s">    print(&quot;All tests passed!&quot;)</span>
+<span class="s">    print("test_multiply passed")</span>
+<span class="s">    print("All tests passed!")</span>
 <span class="s">EOF</span>
 </code></pre></div>
 <h2 id="step-2-setup-openai-api-key">Step 2: Setup OpenAI API Key</h2>
@@ -7456,7 +7458,7 @@ cat<span class="w"> </span>&gt;<span class="w"> </span>test_app.py<span class="w
 </code></pre></div>
 <h2 id="step-3-create-a-docker-agent-file">Step 3: Create a Docker Agent file</h2>
 <div class="highlight"><pre><span></span><code><span class="c1"># autonomy.yaml</span>
-<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2&quot;</span>
+<span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"2"</span>
 
 <span class="nt">agents</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">root</span><span class="p">:</span>
@@ -7494,17 +7496,17 @@ We've defined the built-in tools:</p>
 <h2 id="what-you-should-see">What you should see</h2>
 <p>The agent will autonomously:</p>
 <div class="highlight"><pre><span></span><code>Iteration 1 → shell: python test_app.py
-             → sees &quot;AssertionError: Expected 5, got -1&quot;
+             → sees "AssertionError: Expected 5, got -1"
 
 Iteration 2 → filesystem: reads app.py
-             → spots &quot;return a - b&quot;
+             → spots "return a - b"
 
-Iteration 3 → think: &quot;The add function subtracts instead of adding&quot;
+Iteration 3 → think: "The add function subtracts instead of adding"
 
 Iteration 4 → filesystem: writes fixed app.py (a + b)
 
 Iteration 5 → shell: python test_app.py
-             → &quot;All tests passed!&quot;
+             → "All tests passed!"
 
 Agent stops ✅
 </code></pre></div>
@@ -7630,7 +7632,7 @@ docker<span class="w"> </span>agent<span class="w"> </span>new<span class="w"> <
       <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

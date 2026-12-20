@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../css/brand.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7678,10 +7680,10 @@
 <div class="highlight"><pre><span></span><code>==&gt; Fetching downloads for: docker/tap/sbx
 ✔︎ Cask sbx (0.57.0)
 ==&gt; Installing Cask sbx
-==&gt; Linking Binary &#39;sbx&#39; to &#39;/opt/homebrew/bin/sbx&#39;
-==&gt; Linking Bash Completion &#39;sbx&#39; to &#39;/opt/homebrew/etc/bash_completion.d/sbx&#39;
-==&gt; Linking Zsh Completion &#39;_sbx&#39; to &#39;/opt/homebrew/share/zsh/site-functions/_sbx&#39;
-==&gt; Linking Fish Completion &#39;sbx.fish&#39; to &#39;/opt/homebrew/share/fish/vendor_completions.d/sbx.fish&#39;
+==&gt; Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
+==&gt; Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
+==&gt; Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
+==&gt; Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
 🍺  sbx was successfully installed!
 </code></pre></div>
 <p>Then check your version (it must be <code>0.45.0</code> or later):</p>
@@ -7699,7 +7701,7 @@
 <h3 id="store-the-agent-credential">Store the agent credential</h3>
 <p>Keep the API key in <code>sbx</code>'s secret store so it's injected through the proxy and never written inside the VM:</p>
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>secret<span class="w"> </span><span class="nb">set</span><span class="w"> </span>-g<span class="w"> </span>anthropic<span class="w">     </span><span class="c1"># paste the key when prompted</span>
-sbx<span class="w"> </span>secret<span class="w"> </span>ls<span class="w">                   </span><span class="c1"># confirm it&#39;s stored</span>
+sbx<span class="w"> </span>secret<span class="w"> </span>ls<span class="w">                   </span><span class="c1"># confirm it's stored</span>
 </code></pre></div>
 <h3 id="create-a-local-sandbox">Create a local sandbox</h3>
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>create<span class="w"> </span>claude<span class="w"> </span>~/laptop-to-cloud-demo<span class="w"> </span>--name<span class="w"> </span>laptop-to-cloud-demo
@@ -7708,7 +7710,7 @@ sbx<span class="w"> </span>ls
 <p><code>sbx ls</code> should show <code>laptop-to-cloud-demo</code> running locally.</p>
 <h3 id="run-a-quick-job-inside-the-microvm">Run a quick job inside the microVM</h3>
 <p>Iterate interactively the way you normally would - edit, run, repeat:</p>
-<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>laptop-to-cloud-demo<span class="w"> </span>bash<span class="w"> </span>-lc<span class="w"> </span><span class="s1">&#39;python3 worker.py&#39;</span>
+<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>laptop-to-cloud-demo<span class="w"> </span>bash<span class="w"> </span>-lc<span class="w"> </span><span class="s1">'python3 worker.py'</span>
 </code></pre></div>
 <hr />
 <h2 id="part-2-stage-the-work-so-it-travels">Part 2 - Stage the work so it travels</h2>
@@ -7719,7 +7721,7 @@ sbx<span class="w"> </span>ls
 <p>Anything the cloud run needs must live on the <strong>image filesystem</strong>, not the bind mount.</p>
 </div>
 <p>Copy the files the cloud job depends on into the image filesystem (under <code>/home/agent</code>):</p>
-<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>laptop-to-cloud-demo<span class="w"> </span>bash<span class="w"> </span>-lc<span class="w"> </span><span class="s1">&#39;cp worker.py /home/agent/worker.py&#39;</span>
+<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>laptop-to-cloud-demo<span class="w"> </span>bash<span class="w"> </span>-lc<span class="w"> </span><span class="s1">'cp worker.py /home/agent/worker.py'</span>
 </code></pre></div>
 <p>Now the work is self-contained and ready to move.</p>
 <hr />
@@ -7767,7 +7769,7 @@ sbx<span class="w"> </span>ls
 </ul>
 <h3 id="run-the-long-job-in-the-cloud">Run the long job in the cloud</h3>
 <p>Now kick off the real work - the full run that you didn't want to tie up your laptop:</p>
-<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>--cloud<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>laptop-to-cloud-demo<span class="w"> </span>bash<span class="w"> </span>-lc<span class="w"> </span><span class="s1">&#39;python3 /home/agent/worker.py --full&#39;</span>
+<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>--cloud<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>laptop-to-cloud-demo<span class="w"> </span>bash<span class="w"> </span>-lc<span class="w"> </span><span class="s1">'python3 /home/agent/worker.py --full'</span>
 </code></pre></div>
 <p>The <code>--cloud</code> flag targets the cloud fleet. Everything else behaves exactly like the local sandbox.</p>
 <h3 id="watch-the-cloud-fleet">Watch the cloud fleet</h3>
@@ -7948,7 +7950,7 @@ sbx<span class="w"> </span>--cloud<span class="w"> </span>template<span class="w
       <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

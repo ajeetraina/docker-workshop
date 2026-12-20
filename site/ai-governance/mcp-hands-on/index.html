@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../css/brand.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7976,7 +7978,7 @@ sbx<span class="w"> </span>daemon<span class="w"> </span>stop<span class="w"> </
 <p>Note <code>load</code> (attaches into a <strong>running</strong> sandbox) and that the attach flag on <code>sbx run</code> is <code>--static-mcp</code>, <strong>not</strong> <code>--mcp</code> (Step 4).</p>
 <h2 id="step-3-register-a-server">Step 3 - Register a server</h2>
 <p>We'll register the Wikipedia MCP server as a <strong>local stdio</strong> container - the most reliable path, needs nothing beyond your machine:</p>
-<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>local-wiki<span class="w"> </span>--command<span class="w"> </span>docker<span class="w"> </span>--args<span class="w"> </span><span class="s2">&quot;run,-i,--rm,mcp/wikipedia-mcp&quot;</span>
+<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </span>local-wiki<span class="w"> </span>--command<span class="w"> </span>docker<span class="w"> </span>--args<span class="w"> </span><span class="s2">"run,-i,--rm,mcp/wikipedia-mcp"</span>
 </code></pre></div>
 <p><code>--command</code> is an executable path (not a shell string) and <code>--args</code> is a <strong>comma-separated</strong> list - these map to <code>docker run -i --rm mcp/wikipedia-mcp</code>. Confirm it landed:</p>
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>mcp<span class="w"> </span>ls
@@ -8001,7 +8003,7 @@ sbx<span class="w"> </span>mcp<span class="w"> </span>inspect<span class="w"> </
 <span class="nb">cd</span><span class="w"> </span>~/workdemo
 sbx<span class="w"> </span>run<span class="w"> </span>claude<span class="w"> </span>--static-mcp<span class="w"> </span>local-wiki
 
-<span class="c1"># ...or load it into a sandbox that&#39;s already running</span>
+<span class="c1"># ...or load it into a sandbox that's already running</span>
 sbx<span class="w"> </span>mcp<span class="w"> </span>load<span class="w"> </span>local-wiki
 </code></pre></div>
 <h2 id="step-5-verify-inside-the-agent">Step 5 - Verify inside the agent</h2>
@@ -8019,15 +8021,15 @@ sbx<span class="w"> </span>mcp<span class="w"> </span>load<span class="w"> </spa
 <p>If <code>/mcp</code> instead lists <code>claude.ai …</code> connectors, you're in your <strong>host</strong> Claude Code, not the sandbox — switch to the window <code>sbx run</code> launched.</p>
 </div>
 <p>Now make the agent actually call a tool. Esc out of <code>/mcp</code> and prompt it:</p>
-<div class="highlight"><pre><span></span><code>Use the wiki tools to search Wikipedia for &quot;Eiffel Tower&quot;, then give me the
+<div class="highlight"><pre><span></span><code>Use the wiki tools to search Wikipedia for "Eiffel Tower", then give me the
 summary and 3 key facts. Tell me which tool(s) you called.
 </code></pre></div>
 <p>A tool-call line such as <code>mcp-gateway · search_wikipedia</code> (approve it if prompted) and an answer drawn from the live article confirm the <strong>complete chain</strong>: <code>sbx → mcp-gateway → local-wiki → Wikipedia</code>, every call through the governed gateway.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p><strong>If every tool call is denied, that's expected when MCP governance is on.</strong> MCP invocation is fail-closed default-deny (like network/filesystem); with no MCP policy yet, calls are blocked with <code>policy denied local-wiki/search_wikipedia: implicit</code>. There's no local unblock (<code>sbx policy allow</code> is network-only) — add a Cedar MCP policy in Hub (<strong>AI governance → MCP policy → Create policy</strong>, scope Organization):</p>
-<div class="highlight"><pre><span></span><code>permit(principal, action == MCP::Action::&quot;invoke&quot;, resource is MCP::Tool)
-when { resource.server == &quot;local-wiki&quot; };
+<div class="highlight"><pre><span></span><code>permit(principal, action == MCP::Action::"invoke", resource is MCP::Tool)
+when { resource.server == "local-wiki" };
 </code></pre></div>
 <p>Then <code>sbx policy reset</code> and re-run. See <strong>Govern it</strong> below for how the rules work.</p>
 </div>
@@ -8053,12 +8055,12 @@ when { resource.server == &quot;local-wiki&quot; };
 <p>The model is an <strong>allow-list over <code>(server, tool)</code> pairs</strong>, evaluated on every tool <code>invoke</code>. This policy permits exactly one tool - <code>get_me</code> on the <code>github-official</code> server:</p>
 <div class="highlight"><pre><span></span><code>permit(
   principal,
-  action == MCP::Action::&quot;invoke&quot;,
+  action == MCP::Action::"invoke",
   resource is MCP::Tool
 )
 when {
-  resource.server == &quot;github-official&quot; &amp;&amp;
-  resource.name == &quot;get_me&quot;
+  resource.server == "github-official" &amp;&amp;
+  resource.name == "get_me"
 };
 </code></pre></div>
 <p>Reading it:</p>
@@ -8071,15 +8073,15 @@ when {
 <p>To make the Wikipedia prompt from Step 5 work, the org policy must <code>permit</code> the tools your agent actually calls. Scope it to the exact three tools the prompt exercises rather than the whole server - the tighter rule proves you can constrain <em>which</em> tools run, not just which server:</p>
 <div class="highlight"><pre><span></span><code>permit(
   principal,
-  action == MCP::Action::&quot;invoke&quot;,
+  action == MCP::Action::"invoke",
   resource is MCP::Tool
 )
 when {
-  resource.server == &quot;local-wiki&quot; &amp;&amp;
+  resource.server == "local-wiki" &amp;&amp;
   [
-    &quot;search_wikipedia&quot;,
-    &quot;get_summary&quot;,
-    &quot;extract_key_facts&quot;
+    "search_wikipedia",
+    "get_summary",
+    "extract_key_facts"
   ].contains(resource.name)
 };
 </code></pre></div>
@@ -8203,7 +8205,7 @@ when {
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../../css/brand.css">
     
     <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -8292,7 +8294,7 @@ def complex_sort(arr, key_func=None, reverse=False):
 </code></pre></div></p>
 <p><strong>Monitor the Processing:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Watch for Cerebras API calls in logs</span>
-docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>devduck-agent<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;cerebras\|api\|routing&quot;</span>
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>devduck-agent<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">"cerebras\|api\|routing"</span>
 </code></pre></div></p>
 <h3 id="exercise-2-multi-step-reasoning">🚀 Exercise 2: Multi-Step Reasoning</h3>
 <h4 id="complex-problem-solving">Complex Problem Solving</h4>
@@ -8318,39 +8320,39 @@ Analyze the business model viability, calculate key metrics like LTV:CAC ratio, 
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">compare_agents</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compare Local vs Cerebras Agent responses.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Compare Local vs Cerebras Agent responses."""</span>
 
     <span class="n">test_scenarios</span> <span class="o">=</span> <span class="p">[</span>
         <span class="p">{</span>
-            <span class="s2">&quot;query&quot;</span><span class="p">:</span> <span class="s2">&quot;Explain recursion in programming&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;complexity&quot;</span><span class="p">:</span> <span class="s2">&quot;medium&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;expected_cerebras&quot;</span><span class="p">:</span> <span class="s2">&quot;detailed_explanation&quot;</span>
+            <span class="s2">"query"</span><span class="p">:</span> <span class="s2">"Explain recursion in programming"</span><span class="p">,</span>
+            <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"medium"</span><span class="p">,</span>
+            <span class="s2">"expected_cerebras"</span><span class="p">:</span> <span class="s2">"detailed_explanation"</span>
         <span class="p">},</span>
         <span class="p">{</span>
-            <span class="s2">&quot;query&quot;</span><span class="p">:</span> <span class="s2">&quot;Design a distributed caching system for a global application&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;complexity&quot;</span><span class="p">:</span> <span class="s2">&quot;high&quot;</span><span class="p">,</span> 
-            <span class="s2">&quot;expected_cerebras&quot;</span><span class="p">:</span> <span class="s2">&quot;architectural_analysis&quot;</span>
+            <span class="s2">"query"</span><span class="p">:</span> <span class="s2">"Design a distributed caching system for a global application"</span><span class="p">,</span>
+            <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"high"</span><span class="p">,</span> 
+            <span class="s2">"expected_cerebras"</span><span class="p">:</span> <span class="s2">"architectural_analysis"</span>
         <span class="p">},</span>
         <span class="p">{</span>
-            <span class="s2">&quot;query&quot;</span><span class="p">:</span> <span class="s2">&quot;Analyze the time complexity of this nested loop algorithm&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;complexity&quot;</span><span class="p">:</span> <span class="s2">&quot;high&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;expected_cerebras&quot;</span><span class="p">:</span> <span class="s2">&quot;mathematical_analysis&quot;</span>
+            <span class="s2">"query"</span><span class="p">:</span> <span class="s2">"Analyze the time complexity of this nested loop algorithm"</span><span class="p">,</span>
+            <span class="s2">"complexity"</span><span class="p">:</span> <span class="s2">"high"</span><span class="p">,</span>
+            <span class="s2">"expected_cerebras"</span><span class="p">:</span> <span class="s2">"mathematical_analysis"</span>
         <span class="p">}</span>
     <span class="p">]</span>
 
     <span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="k">for</span> <span class="n">scenario</span> <span class="ow">in</span> <span class="n">test_scenarios</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">🧪 Testing: </span><span class="si">{</span><span class="n">scenario</span><span class="p">[</span><span class="s1">&#39;query&#39;</span><span class="p">][:</span><span class="mi">50</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">🧪 Testing: </span><span class="si">{</span><span class="n">scenario</span><span class="p">[</span><span class="s1">'query'</span><span class="p">][:</span><span class="mi">50</span><span class="p">]</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
 
         <span class="c1"># Test with system (should route to appropriate agent)</span>
         <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
 
         <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-            <span class="s1">&#39;http://localhost:8000/chat&#39;</span><span class="p">,</span>
+            <span class="s1">'http://localhost:8000/chat'</span><span class="p">,</span>
             <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="n">scenario</span><span class="p">[</span><span class="s1">&#39;query&#39;</span><span class="p">],</span>
-                <span class="s2">&quot;conversation_id&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;compare-</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="s2">"message"</span><span class="p">:</span> <span class="n">scenario</span><span class="p">[</span><span class="s1">'query'</span><span class="p">],</span>
+                <span class="s2">"conversation_id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"compare-</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">},</span>
             <span class="n">timeout</span><span class="o">=</span><span class="mi">60</span>
         <span class="p">)</span>
@@ -8359,36 +8361,36 @@ Analyze the business model viability, calculate key metrics like LTV:CAC ratio, 
 
         <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
             <span class="n">response_data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-            <span class="n">response_length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">response_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;response&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">))</span>
+            <span class="n">response_length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">response_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'response'</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span>
 
             <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
-                <span class="s2">&quot;query&quot;</span><span class="p">:</span> <span class="n">scenario</span><span class="p">[</span><span class="s1">&#39;query&#39;</span><span class="p">][:</span><span class="mi">50</span><span class="p">],</span>
-                <span class="s2">&quot;complexity&quot;</span><span class="p">:</span> <span class="n">scenario</span><span class="p">[</span><span class="s1">&#39;complexity&#39;</span><span class="p">],</span>
-                <span class="s2">&quot;duration&quot;</span><span class="p">:</span> <span class="n">duration</span><span class="p">,</span>
-                <span class="s2">&quot;response_length&quot;</span><span class="p">:</span> <span class="n">response_length</span><span class="p">,</span>
-                <span class="s2">&quot;success&quot;</span><span class="p">:</span> <span class="kc">True</span>
+                <span class="s2">"query"</span><span class="p">:</span> <span class="n">scenario</span><span class="p">[</span><span class="s1">'query'</span><span class="p">][:</span><span class="mi">50</span><span class="p">],</span>
+                <span class="s2">"complexity"</span><span class="p">:</span> <span class="n">scenario</span><span class="p">[</span><span class="s1">'complexity'</span><span class="p">],</span>
+                <span class="s2">"duration"</span><span class="p">:</span> <span class="n">duration</span><span class="p">,</span>
+                <span class="s2">"response_length"</span><span class="p">:</span> <span class="n">response_length</span><span class="p">,</span>
+                <span class="s2">"success"</span><span class="p">:</span> <span class="kc">True</span>
             <span class="p">})</span>
 
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  ✅ Duration: </span><span class="si">{</span><span class="n">duration</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  📝 Response length: </span><span class="si">{</span><span class="n">response_length</span><span class="si">}</span><span class="s2"> chars&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ✅ Duration: </span><span class="si">{</span><span class="n">duration</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  📝 Response length: </span><span class="si">{</span><span class="n">response_length</span><span class="si">}</span><span class="s2"> chars"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  ❌ Failed: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  ❌ Failed: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">status_code</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
             <span class="n">results</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
-                <span class="s2">&quot;query&quot;</span><span class="p">:</span> <span class="n">scenario</span><span class="p">[</span><span class="s1">&#39;query&#39;</span><span class="p">][:</span><span class="mi">50</span><span class="p">],</span>
-                <span class="s2">&quot;complexity&quot;</span><span class="p">:</span> <span class="n">scenario</span><span class="p">[</span><span class="s1">&#39;complexity&#39;</span><span class="p">],</span>
-                <span class="s2">&quot;duration&quot;</span><span class="p">:</span> <span class="n">duration</span><span class="p">,</span>
-                <span class="s2">&quot;success&quot;</span><span class="p">:</span> <span class="kc">False</span>
+                <span class="s2">"query"</span><span class="p">:</span> <span class="n">scenario</span><span class="p">[</span><span class="s1">'query'</span><span class="p">][:</span><span class="mi">50</span><span class="p">],</span>
+                <span class="s2">"complexity"</span><span class="p">:</span> <span class="n">scenario</span><span class="p">[</span><span class="s1">'complexity'</span><span class="p">],</span>
+                <span class="s2">"duration"</span><span class="p">:</span> <span class="n">duration</span><span class="p">,</span>
+                <span class="s2">"success"</span><span class="p">:</span> <span class="kc">False</span>
             <span class="p">})</span>
 
     <span class="c1"># Analysis</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📊 Comparison Results:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">📊 Comparison Results:"</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">result</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;success&#39;</span><span class="p">]:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;complexity&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;duration&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2">s | </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;response_length&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> chars | </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">&#39;query&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span><span class="p">[</span><span class="s1">'success'</span><span class="p">]:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'complexity'</span><span class="p">]</span><span class="si">:</span><span class="s2">6</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'duration'</span><span class="p">]</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2">s | </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'response_length'</span><span class="p">]</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> chars | </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'query'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">results</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
     <span class="n">compare_agents</span><span class="p">()</span>
 </code></pre></div>
 <p><strong>Run the comparison:</strong>
@@ -8399,48 +8401,48 @@ Analyze the business model viability, calculate key metrics like LTV:CAC ratio, 
 <h4 id="dynamic-model-selection">Dynamic Model Selection</h4>
 <p>Configure different models for different scenarios:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Create model configuration</span>
-cat<span class="w"> </span>&gt;<span class="w"> </span>cerebras_config.py<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>cerebras_config.py<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <span class="s">class CerebrasModelConfig:</span>
-<span class="s">    &quot;&quot;&quot;Configuration for different Cerebras models.&quot;&quot;&quot;</span>
+<span class="s">    """Configuration for different Cerebras models."""</span>
 
 <span class="s">    MODELS = {</span>
-<span class="s">        &quot;fast&quot;: {</span>
-<span class="s">            &quot;name&quot;: &quot;llama3.1-8b&quot;,</span>
-<span class="s">            &quot;max_tokens&quot;: 1000,</span>
-<span class="s">            &quot;temperature&quot;: 0.7,</span>
-<span class="s">            &quot;use_case&quot;: &quot;Quick analysis, code generation&quot;</span>
+<span class="s">        "fast": {</span>
+<span class="s">            "name": "llama3.1-8b",</span>
+<span class="s">            "max_tokens": 1000,</span>
+<span class="s">            "temperature": 0.7,</span>
+<span class="s">            "use_case": "Quick analysis, code generation"</span>
 <span class="s">        },</span>
-<span class="s">        &quot;balanced&quot;: {</span>
-<span class="s">            &quot;name&quot;: &quot;llama3.1-70b&quot;, </span>
-<span class="s">            &quot;max_tokens&quot;: 2000,</span>
-<span class="s">            &quot;temperature&quot;: 0.5,</span>
-<span class="s">            &quot;use_case&quot;: &quot;Complex reasoning, detailed analysis&quot;</span>
+<span class="s">        "balanced": {</span>
+<span class="s">            "name": "llama3.1-70b", </span>
+<span class="s">            "max_tokens": 2000,</span>
+<span class="s">            "temperature": 0.5,</span>
+<span class="s">            "use_case": "Complex reasoning, detailed analysis"</span>
 <span class="s">        },</span>
-<span class="s">        &quot;advanced&quot;: {</span>
-<span class="s">            &quot;name&quot;: &quot;llama3.1-405b&quot;,</span>
-<span class="s">            &quot;max_tokens&quot;: 4000,</span>
-<span class="s">            &quot;temperature&quot;: 0.3,</span>
-<span class="s">            &quot;use_case&quot;: &quot;Research, complex problem solving&quot;</span>
+<span class="s">        "advanced": {</span>
+<span class="s">            "name": "llama3.1-405b",</span>
+<span class="s">            "max_tokens": 4000,</span>
+<span class="s">            "temperature": 0.3,</span>
+<span class="s">            "use_case": "Research, complex problem solving"</span>
 <span class="s">        }</span>
 <span class="s">    }</span>
 
 <span class="s">    @classmethod</span>
 <span class="s">    def get_model_for_complexity(cls, complexity_score):</span>
-<span class="s">        &quot;&quot;&quot;Select model based on query complexity.&quot;&quot;&quot;</span>
+<span class="s">        """Select model based on query complexity."""</span>
 <span class="s">        if complexity_score &lt; 0.3:</span>
-<span class="s">            return cls.MODELS[&quot;fast&quot;]</span>
+<span class="s">            return cls.MODELS["fast"]</span>
 <span class="s">        elif complexity_score &lt; 0.7:</span>
-<span class="s">            return cls.MODELS[&quot;balanced&quot;]</span>
+<span class="s">            return cls.MODELS["balanced"]</span>
 <span class="s">        else:</span>
-<span class="s">            return cls.MODELS[&quot;advanced&quot;]</span>
+<span class="s">            return cls.MODELS["advanced"]</span>
 
 <span class="s">    @classmethod</span>
 <span class="s">    def estimate_complexity(cls, query):</span>
-<span class="s">        &quot;&quot;&quot;Estimate query complexity (simplified heuristic).&quot;&quot;&quot;</span>
+<span class="s">        """Estimate query complexity (simplified heuristic)."""</span>
 <span class="s">        complexity_indicators = [</span>
-<span class="s">            &#39;analyze&#39;, &#39;design&#39;, &#39;architecture&#39;, &#39;optimize&#39;,</span>
-<span class="s">            &#39;compare&#39;, &#39;evaluate&#39;, &#39;research&#39;, &#39;complex&#39;,</span>
-<span class="s">            &#39;algorithm&#39;, &#39;system&#39;, &#39;scalable&#39;, &#39;distributed&#39;</span>
+<span class="s">            'analyze', 'design', 'architecture', 'optimize',</span>
+<span class="s">            'compare', 'evaluate', 'research', 'complex',</span>
+<span class="s">            'algorithm', 'system', 'scalable', 'distributed'</span>
 <span class="s">        ]</span>
 
 <span class="s">        query_lower = query.lower()</span>
@@ -8453,13 +8455,13 @@ cat<span class="w"> </span>&gt;<span class="w"> </span>cerebras_config.py<span c
 <span class="s">        return min(base_complexity + keyword_complexity, 1.0)</span>
 
 <span class="s"># Example usage</span>
-<span class="s">query = &quot;Design a distributed microservices architecture for real-time data processing&quot;</span>
+<span class="s">query = "Design a distributed microservices architecture for real-time data processing"</span>
 <span class="s">complexity = CerebrasModelConfig.estimate_complexity(query)</span>
 <span class="s">model = CerebrasModelConfig.get_model_for_complexity(complexity)</span>
 
-<span class="s">print(f&quot;Query complexity: {complexity:.2f}&quot;)</span>
-<span class="s">print(f&quot;Recommended model: {model[&#39;name&#39;]}&quot;)</span>
-<span class="s">print(f&quot;Use case: {model[&#39;use_case&#39;]}&quot;)</span>
+<span class="s">print(f"Query complexity: {complexity:.2f}")</span>
+<span class="s">print(f"Recommended model: {model['name']}")</span>
+<span class="s">print(f"Use case: {model['use_case']}")</span>
 <span class="s">EOF</span>
 
 python<span class="w"> </span>cerebras_config.py
@@ -8471,60 +8473,60 @@ python<span class="w"> </span>cerebras_config.py
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_temperature_effects</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test how temperature affects Cerebras responses.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Test how temperature affects Cerebras responses."""</span>
 
-    <span class="n">query</span> <span class="o">=</span> <span class="s2">&quot;Explain the concept of machine learning in one paragraph.&quot;</span>
+    <span class="n">query</span> <span class="o">=</span> <span class="s2">"Explain the concept of machine learning in one paragraph."</span>
     <span class="n">temperatures</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">]</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;🌡️ Testing Temperature Effects on Cerebras:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"🌡️ Testing Temperature Effects on Cerebras:"</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">temp</span> <span class="ow">in</span> <span class="n">temperatures</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Testing temperature: </span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Testing temperature: </span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="c1"># Note: This is a conceptual example</span>
         <span class="c1"># Actual temperature control would be implemented in the agent</span>
         <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-            <span class="s1">&#39;http://localhost:8000/chat&#39;</span><span class="p">,</span>
+            <span class="s1">'http://localhost:8000/chat'</span><span class="p">,</span>
             <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;[TEMPERATURE=</span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;conversation_id&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;temp-test-</span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="s2">"message"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"[TEMPERATURE=</span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"conversation_id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"temp-test-</span><span class="si">{</span><span class="n">temp</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">}</span>
         <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
             <span class="n">resp_data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-            <span class="n">resp_text</span> <span class="o">=</span> <span class="n">resp_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;response&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)[:</span><span class="mi">200</span><span class="p">]</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Response preview: </span><span class="si">{</span><span class="n">resp_text</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+            <span class="n">resp_text</span> <span class="o">=</span> <span class="n">resp_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'response'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)[:</span><span class="mi">200</span><span class="p">]</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Response preview: </span><span class="si">{</span><span class="n">resp_text</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
 
         <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># Rate limiting</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">test_max_tokens_impact</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Test how max_tokens affects response completeness.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Test how max_tokens affects response completeness."""</span>
 
-    <span class="n">query</span> <span class="o">=</span> <span class="s2">&quot;Provide a comprehensive guide to setting up a CI/CD pipeline with Docker, including best practices and security considerations.&quot;</span>
+    <span class="n">query</span> <span class="o">=</span> <span class="s2">"Provide a comprehensive guide to setting up a CI/CD pipeline with Docker, including best practices and security considerations."</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📏 Testing Max Tokens Impact:&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">📏 Testing Max Tokens Impact:"</span><span class="p">)</span>
 
     <span class="c1"># This would be configured in the agent settings</span>
     <span class="n">max_tokens_settings</span> <span class="o">=</span> <span class="p">[</span><span class="mi">500</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="mi">3000</span><span class="p">]</span>
 
     <span class="k">for</span> <span class="n">max_tokens</span> <span class="ow">in</span> <span class="n">max_tokens_settings</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Testing max_tokens: </span><span class="si">{</span><span class="n">max_tokens</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Testing max_tokens: </span><span class="si">{</span><span class="n">max_tokens</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-            <span class="s1">&#39;http://localhost:8000/chat&#39;</span><span class="p">,</span> 
+            <span class="s1">'http://localhost:8000/chat'</span><span class="p">,</span> 
             <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;[MAX_TOKENS=</span><span class="si">{</span><span class="n">max_tokens</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;conversation_id&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;tokens-test-</span><span class="si">{</span><span class="n">max_tokens</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="s2">"message"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"[MAX_TOKENS=</span><span class="si">{</span><span class="n">max_tokens</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"conversation_id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"tokens-test-</span><span class="si">{</span><span class="n">max_tokens</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">}</span>
         <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">:</span>
             <span class="n">resp_data</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
-            <span class="n">response_length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">resp_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;response&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">))</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Response length: </span><span class="si">{</span><span class="n">response_length</span><span class="si">}</span><span class="s2"> characters&quot;</span><span class="p">)</span>
+            <span class="n">response_length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">resp_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'response'</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Response length: </span><span class="si">{</span><span class="n">response_length</span><span class="si">}</span><span class="s2"> characters"</span><span class="p">)</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
     <span class="n">test_temperature_effects</span><span class="p">()</span>
     <span class="n">test_max_tokens_impact</span><span class="p">()</span>
 </code></pre></div>
@@ -8601,12 +8603,12 @@ Provide recommendations for a logistics company considering quantum optimization
         <span class="bp">self</span><span class="o">.</span><span class="n">token_usage</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">log_api_call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">duration</span><span class="p">,</span> <span class="n">tokens_used</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Log an API call for monitoring.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Log an API call for monitoring."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
-            <span class="s1">&#39;timestamp&#39;</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(),</span>
-            <span class="s1">&#39;duration&#39;</span><span class="p">:</span> <span class="n">duration</span><span class="p">,</span>
-            <span class="s1">&#39;tokens_used&#39;</span><span class="p">:</span> <span class="n">tokens_used</span><span class="p">,</span>
-            <span class="s1">&#39;success&#39;</span><span class="p">:</span> <span class="n">success</span>
+            <span class="s1">'timestamp'</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(),</span>
+            <span class="s1">'duration'</span><span class="p">:</span> <span class="n">duration</span><span class="p">,</span>
+            <span class="s1">'tokens_used'</span><span class="p">:</span> <span class="n">tokens_used</span><span class="p">,</span>
+            <span class="s1">'success'</span><span class="p">:</span> <span class="n">success</span>
         <span class="p">})</span>
 
         <span class="k">if</span> <span class="n">success</span><span class="p">:</span>
@@ -8614,30 +8616,30 @@ Provide recommendations for a logistics company considering quantum optimization
             <span class="bp">self</span><span class="o">.</span><span class="n">token_usage</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tokens_used</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get_stats</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get comprehensive statistics.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get comprehensive statistics."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">:</span>
-            <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;No API calls recorded&quot;</span><span class="p">}</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"No API calls recorded"</span><span class="p">}</span>
 
-        <span class="n">successful_calls</span> <span class="o">=</span> <span class="p">[</span><span class="n">call</span> <span class="k">for</span> <span class="n">call</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span> <span class="k">if</span> <span class="n">call</span><span class="p">[</span><span class="s1">&#39;success&#39;</span><span class="p">]]</span>
+        <span class="n">successful_calls</span> <span class="o">=</span> <span class="p">[</span><span class="n">call</span> <span class="k">for</span> <span class="n">call</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span> <span class="k">if</span> <span class="n">call</span><span class="p">[</span><span class="s1">'success'</span><span class="p">]]</span>
 
         <span class="k">return</span> <span class="p">{</span>
-            <span class="s1">&#39;total_calls&#39;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">),</span>
-            <span class="s1">&#39;successful_calls&#39;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">successful_calls</span><span class="p">),</span>
-            <span class="s1">&#39;success_rate&#39;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">successful_calls</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">),</span>
-            <span class="s1">&#39;avg_response_time&#39;</span><span class="p">:</span> <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">response_times</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">response_times</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s1">&#39;median_response_time&#39;</span><span class="p">:</span> <span class="n">statistics</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">response_times</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">response_times</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s1">&#39;avg_tokens_used&#39;</span><span class="p">:</span> <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">token_usage</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">token_usage</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s1">&#39;total_tokens_used&#39;</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">token_usage</span><span class="p">),</span>
-            <span class="s1">&#39;calls_per_minute&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_rate</span><span class="p">(),</span>
-            <span class="s1">&#39;uptime_minutes&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_uptime</span><span class="p">()</span>
+            <span class="s1">'total_calls'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">),</span>
+            <span class="s1">'successful_calls'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">successful_calls</span><span class="p">),</span>
+            <span class="s1">'success_rate'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">successful_calls</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">),</span>
+            <span class="s1">'avg_response_time'</span><span class="p">:</span> <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">response_times</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">response_times</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s1">'median_response_time'</span><span class="p">:</span> <span class="n">statistics</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">response_times</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">response_times</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s1">'avg_tokens_used'</span><span class="p">:</span> <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">token_usage</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">token_usage</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s1">'total_tokens_used'</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">token_usage</span><span class="p">),</span>
+            <span class="s1">'calls_per_minute'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_rate</span><span class="p">(),</span>
+            <span class="s1">'uptime_minutes'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_calculate_uptime</span><span class="p">()</span>
         <span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_calculate_rate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
             <span class="k">return</span> <span class="mi">0</span>
 
-        <span class="n">first_call</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">&#39;timestamp&#39;</span><span class="p">]</span>
-        <span class="n">last_call</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s1">&#39;timestamp&#39;</span><span class="p">]</span>
+        <span class="n">first_call</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'timestamp'</span><span class="p">]</span>
+        <span class="n">last_call</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="s1">'timestamp'</span><span class="p">]</span>
         <span class="n">duration_minutes</span> <span class="o">=</span> <span class="p">(</span><span class="n">last_call</span> <span class="o">-</span> <span class="n">first_call</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mi">60</span>
 
         <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">duration_minutes</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
@@ -8646,36 +8648,36 @@ Provide recommendations for a logistics company considering quantum optimization
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">:</span>
             <span class="k">return</span> <span class="mi">0</span>
 
-        <span class="n">first_call</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">&#39;timestamp&#39;</span><span class="p">]</span>
+        <span class="n">first_call</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">api_calls</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'timestamp'</span><span class="p">]</span>
         <span class="k">return</span> <span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span> <span class="o">-</span> <span class="n">first_call</span><span class="p">)</span><span class="o">.</span><span class="n">total_seconds</span><span class="p">()</span> <span class="o">/</span> <span class="mi">60</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">print_dashboard</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Print a monitoring dashboard.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Print a monitoring dashboard."""</span>
         <span class="n">stats</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_stats</span><span class="p">()</span>
 
-        <span class="k">if</span> <span class="s1">&#39;message&#39;</span> <span class="ow">in</span> <span class="n">stats</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;message&#39;</span><span class="p">])</span>
+        <span class="k">if</span> <span class="s1">'message'</span> <span class="ow">in</span> <span class="n">stats</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">stats</span><span class="p">[</span><span class="s1">'message'</span><span class="p">])</span>
             <span class="k">return</span>
 
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;🧠 Cerebras Agent Dashboard&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;============================&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total Calls: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;total_calls&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Success Rate: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;success_rate&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Avg Response Time: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;avg_response_time&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Median Response Time: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;median_response_time&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Avg Tokens/Call: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;avg_tokens_used&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Total Tokens Used: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;total_tokens_used&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Rate: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;calls_per_minute&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> calls/min&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Uptime: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;uptime_minutes&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> minutes&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"🧠 Cerebras Agent Dashboard"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"============================"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total Calls: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'total_calls'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Success Rate: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'success_rate'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Avg Response Time: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'avg_response_time'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Median Response Time: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'median_response_time'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Avg Tokens/Call: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'avg_tokens_used'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Total Tokens Used: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'total_tokens_used'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Rate: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'calls_per_minute'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> calls/min"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Uptime: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'uptime_minutes'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> minutes"</span><span class="p">)</span>
 
 <span class="c1"># Usage example</span>
 <span class="n">monitor</span> <span class="o">=</span> <span class="n">CerebrasMonitor</span><span class="p">()</span>
 
 <span class="c1"># Simulate monitoring</span>
 <span class="n">test_queries</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;Simple explanation of Docker&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Complex microservices architecture design&quot;</span><span class="p">,</span> 
-    <span class="s2">&quot;Algorithm analysis and optimization&quot;</span>
+    <span class="s2">"Simple explanation of Docker"</span><span class="p">,</span>
+    <span class="s2">"Complex microservices architecture design"</span><span class="p">,</span> 
+    <span class="s2">"Algorithm analysis and optimization"</span>
 <span class="p">]</span>
 
 <span class="k">for</span> <span class="n">query</span> <span class="ow">in</span> <span class="n">test_queries</span><span class="p">:</span>
@@ -8684,10 +8686,10 @@ Provide recommendations for a logistics company considering quantum optimization
     <span class="c1"># Simulate API call</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-            <span class="s1">&#39;http://localhost:8000/chat&#39;</span><span class="p">,</span>
+            <span class="s1">'http://localhost:8000/chat'</span><span class="p">,</span>
             <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="n">query</span><span class="p">,</span>
-                <span class="s2">&quot;conversation_id&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;monitor-</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span>
+                <span class="s2">"message"</span><span class="p">:</span> <span class="n">query</span><span class="p">,</span>
+                <span class="s2">"conversation_id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"monitor-</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">},</span>
             <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span>
         <span class="p">)</span>
@@ -8700,12 +8702,12 @@ Provide recommendations for a logistics company considering quantum optimization
         <span class="n">success</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span>
         <span class="n">monitor</span><span class="o">.</span><span class="n">log_api_call</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span> <span class="n">tokens_used</span><span class="p">,</span> <span class="n">success</span><span class="p">)</span>
 
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Processed: </span><span class="si">{</span><span class="n">query</span><span class="p">[:</span><span class="mi">40</span><span class="p">]</span><span class="si">}</span><span class="s2">... (</span><span class="si">{</span><span class="n">duration</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"✅ Processed: </span><span class="si">{</span><span class="n">query</span><span class="p">[:</span><span class="mi">40</span><span class="p">]</span><span class="si">}</span><span class="s2">... (</span><span class="si">{</span><span class="n">duration</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s)"</span><span class="p">)</span>
 
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="n">duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
         <span class="n">monitor</span><span class="o">.</span><span class="n">log_api_call</span><span class="p">(</span><span class="n">duration</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;❌ Failed: </span><span class="si">{</span><span class="n">query</span><span class="p">[:</span><span class="mi">40</span><span class="p">]</span><span class="si">}</span><span class="s2">... (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"❌ Failed: </span><span class="si">{</span><span class="n">query</span><span class="p">[:</span><span class="mi">40</span><span class="p">]</span><span class="si">}</span><span class="s2">... (</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
 
     <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 
@@ -8720,40 +8722,40 @@ Provide recommendations for a logistics company considering quantum optimization
 <span class="k">class</span><span class="w"> </span><span class="nc">CebrasCostOptimizer</span><span class="p">:</span>
     <span class="c1"># Approximate pricing (check current Cerebras pricing)</span>
     <span class="n">TOKEN_COSTS</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="s2">&quot;llama3.1-8b&quot;</span><span class="p">:</span> <span class="mf">0.00002</span><span class="p">,</span>    <span class="c1"># $0.02 per 1K tokens</span>
-        <span class="s2">&quot;llama3.1-70b&quot;</span><span class="p">:</span> <span class="mf">0.00008</span><span class="p">,</span>   <span class="c1"># $0.08 per 1K tokens  </span>
-        <span class="s2">&quot;llama3.1-405b&quot;</span><span class="p">:</span> <span class="mf">0.0002</span><span class="p">,</span>   <span class="c1"># $0.20 per 1K tokens</span>
+        <span class="s2">"llama3.1-8b"</span><span class="p">:</span> <span class="mf">0.00002</span><span class="p">,</span>    <span class="c1"># $0.02 per 1K tokens</span>
+        <span class="s2">"llama3.1-70b"</span><span class="p">:</span> <span class="mf">0.00008</span><span class="p">,</span>   <span class="c1"># $0.08 per 1K tokens  </span>
+        <span class="s2">"llama3.1-405b"</span><span class="p">:</span> <span class="mf">0.0002</span><span class="p">,</span>   <span class="c1"># $0.20 per 1K tokens</span>
     <span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">usage_history</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">estimate_cost</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">input_tokens</span><span class="p">,</span> <span class="n">output_tokens</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Estimate cost for a request.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Estimate cost for a request."""</span>
         <span class="n">total_tokens</span> <span class="o">=</span> <span class="n">input_tokens</span> <span class="o">+</span> <span class="n">output_tokens</span>
         <span class="n">cost_per_token</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">TOKEN_COSTS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="mf">0.0001</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">total_tokens</span> <span class="o">*</span> <span class="n">cost_per_token</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">suggest_optimization</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Suggest cost optimization strategies.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Suggest cost optimization strategies."""</span>
         <span class="n">suggestions</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="c1"># Check query length</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">query</span><span class="o">.</span><span class="n">split</span><span class="p">())</span> <span class="o">&gt;</span> <span class="mi">500</span><span class="p">:</span>
-            <span class="n">suggestions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Consider breaking long queries into smaller parts&quot;</span><span class="p">)</span>
+            <span class="n">suggestions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Consider breaking long queries into smaller parts"</span><span class="p">)</span>
 
         <span class="c1"># Check complexity</span>
-        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">word</span> <span class="ow">in</span> <span class="n">query</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;comprehensive&#39;</span><span class="p">,</span> <span class="s1">&#39;detailed&#39;</span><span class="p">,</span> <span class="s1">&#39;complete&#39;</span><span class="p">,</span> <span class="s1">&#39;thorough&#39;</span><span class="p">]):</span>
-            <span class="n">suggestions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Consider using a smaller model for initial analysis&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">word</span> <span class="ow">in</span> <span class="n">query</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'comprehensive'</span><span class="p">,</span> <span class="s1">'detailed'</span><span class="p">,</span> <span class="s1">'complete'</span><span class="p">,</span> <span class="s1">'thorough'</span><span class="p">]):</span>
+            <span class="n">suggestions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Consider using a smaller model for initial analysis"</span><span class="p">)</span>
 
         <span class="c1"># Check for code analysis</span>
-        <span class="k">if</span> <span class="s1">&#39;analyze&#39;</span> <span class="ow">in</span> <span class="n">query</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">query</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1000</span><span class="p">:</span>
-            <span class="n">suggestions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;Pre-process code analysis with Local Agent first&quot;</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">'analyze'</span> <span class="ow">in</span> <span class="n">query</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">query</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1000</span><span class="p">:</span>
+            <span class="n">suggestions</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Pre-process code analysis with Local Agent first"</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">suggestions</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">daily_cost_estimate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">daily_queries</span><span class="p">,</span> <span class="n">avg_tokens_per_query</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">&quot;llama3.1-70b&quot;</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Estimate daily costs.&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">daily_cost_estimate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">daily_queries</span><span class="p">,</span> <span class="n">avg_tokens_per_query</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"llama3.1-70b"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Estimate daily costs."""</span>
         <span class="n">daily_tokens</span> <span class="o">=</span> <span class="n">daily_queries</span> <span class="o">*</span> <span class="n">avg_tokens_per_query</span>
         <span class="n">cost_per_token</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">TOKEN_COSTS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="mf">0.0001</span><span class="p">)</span>
 
@@ -8762,10 +8764,10 @@ Provide recommendations for a logistics company considering quantum optimization
         <span class="n">annual_cost</span> <span class="o">=</span> <span class="n">daily_cost</span> <span class="o">*</span> <span class="mi">365</span>
 
         <span class="k">return</span> <span class="p">{</span>
-            <span class="s1">&#39;daily_cost&#39;</span><span class="p">:</span> <span class="n">daily_cost</span><span class="p">,</span>
-            <span class="s1">&#39;monthly_cost&#39;</span><span class="p">:</span> <span class="n">monthly_cost</span><span class="p">,</span>
-            <span class="s1">&#39;annual_cost&#39;</span><span class="p">:</span> <span class="n">annual_cost</span><span class="p">,</span>
-            <span class="s1">&#39;tokens_per_day&#39;</span><span class="p">:</span> <span class="n">daily_tokens</span>
+            <span class="s1">'daily_cost'</span><span class="p">:</span> <span class="n">daily_cost</span><span class="p">,</span>
+            <span class="s1">'monthly_cost'</span><span class="p">:</span> <span class="n">monthly_cost</span><span class="p">,</span>
+            <span class="s1">'annual_cost'</span><span class="p">:</span> <span class="n">annual_cost</span><span class="p">,</span>
+            <span class="s1">'tokens_per_day'</span><span class="p">:</span> <span class="n">daily_tokens</span>
         <span class="p">}</span>
 
 <span class="c1"># Usage</span>
@@ -8773,24 +8775,24 @@ Provide recommendations for a logistics company considering quantum optimization
 
 <span class="c1"># Estimate costs for different usage patterns</span>
 <span class="n">scenarios</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Light Usage&quot;</span><span class="p">,</span> <span class="s2">&quot;queries&quot;</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;tokens&quot;</span><span class="p">:</span> <span class="mi">500</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Medium Usage&quot;</span><span class="p">,</span> <span class="s2">&quot;queries&quot;</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">&quot;tokens&quot;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">},</span>
-    <span class="p">{</span><span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;Heavy Usage&quot;</span><span class="p">,</span> <span class="s2">&quot;queries&quot;</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span> <span class="s2">&quot;tokens&quot;</span><span class="p">:</span> <span class="mi">2000</span><span class="p">}</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Light Usage"</span><span class="p">,</span> <span class="s2">"queries"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"tokens"</span><span class="p">:</span> <span class="mi">500</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Medium Usage"</span><span class="p">,</span> <span class="s2">"queries"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">"tokens"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Heavy Usage"</span><span class="p">,</span> <span class="s2">"queries"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span> <span class="s2">"tokens"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">}</span>
 <span class="p">]</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;💰 Cerebras Cost Analysis&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;==========================&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"💰 Cerebras Cost Analysis"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"=========================="</span><span class="p">)</span>
 
 <span class="k">for</span> <span class="n">scenario</span> <span class="ow">in</span> <span class="n">scenarios</span><span class="p">:</span>
     <span class="n">costs</span> <span class="o">=</span> <span class="n">optimizer</span><span class="o">.</span><span class="n">daily_cost_estimate</span><span class="p">(</span>
-        <span class="n">scenario</span><span class="p">[</span><span class="s1">&#39;queries&#39;</span><span class="p">],</span> 
-        <span class="n">scenario</span><span class="p">[</span><span class="s1">&#39;tokens&#39;</span><span class="p">]</span>
+        <span class="n">scenario</span><span class="p">[</span><span class="s1">'queries'</span><span class="p">],</span> 
+        <span class="n">scenario</span><span class="p">[</span><span class="s1">'tokens'</span><span class="p">]</span>
     <span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="si">{</span><span class="n">scenario</span><span class="p">[</span><span class="s1">&#39;name&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Daily: $</span><span class="si">{</span><span class="n">costs</span><span class="p">[</span><span class="s1">&#39;daily_cost&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Monthly: $</span><span class="si">{</span><span class="n">costs</span><span class="p">[</span><span class="s1">&#39;monthly_cost&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Annual: $</span><span class="si">{</span><span class="n">costs</span><span class="p">[</span><span class="s1">&#39;annual_cost&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="si">{</span><span class="n">scenario</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span><span class="si">}</span><span class="s2">:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Daily: $</span><span class="si">{</span><span class="n">costs</span><span class="p">[</span><span class="s1">'daily_cost'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Monthly: $</span><span class="si">{</span><span class="n">costs</span><span class="p">[</span><span class="s1">'monthly_cost'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Annual: $</span><span class="si">{</span><span class="n">costs</span><span class="p">[</span><span class="s1">'annual_cost'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="best-practices-and-tips">Best Practices and Tips</h2>
 <h3 id="optimization-strategies">🎯 Optimization Strategies</h3>
@@ -8945,7 +8947,7 @@ Provide recommendations for a logistics company considering quantum optimization
       <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../../css/brand.css">
     
     <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7837,7 +7839,7 @@
 <span class="nb">cd</span><span class="w"> </span>docker-workshop/docs/lab10/projects/auto-curator-agent/
 
 <span class="c1"># Run the lite version (recommended for GitHub Models free tier)</span>
-cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">&quot;Find new cagent blog posts&quot;</span>
+cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">"Find new cagent blog posts"</span>
 </code></pre></div>
 <h2 id="two-configs-full-vs-lite">⚡ Two Configs: Full vs Lite</h2>
 <table>
@@ -7885,26 +7887,26 @@ Use the <strong>lite</strong> version unless you have paid GitHub Models or anot
 <h2 id="usage-examples">📋 Usage Examples</h2>
 <h3 id="discover-new-resources">Discover New Resources</h3>
 <div class="highlight"><pre><span></span><code><span class="c1"># Basic discovery</span>
-cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">&quot;Find new Docker cagent blog posts published this week&quot;</span>
+cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">"Find new Docker cagent blog posts published this week"</span>
 
 <span class="c1"># Specific and targeted (recommended)</span>
-cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">&quot;Search for blog posts that specifically mention \</span>
-<span class="s2">  &#39;cagent&#39; the Docker multi-agent runtime tool. Only include posts that discuss \</span>
+cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">"Search for blog posts that specifically mention \</span>
+<span class="s2">  'cagent' the Docker multi-agent runtime tool. Only include posts that discuss \</span>
 <span class="s2">  cagent YAML configs, cagent run commands, or multi-agent orchestration. \</span>
-<span class="s2">  Exclude generic Docker or Docker Model Runner posts.&quot;</span>
+<span class="s2">  Exclude generic Docker or Docker Model Runner posts."</span>
 
 <span class="c1"># With deduplication against existing list</span>
-cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">&quot;Read the current README from \</span>
+cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">"Read the current README from \</span>
 <span class="s2">  collabnix/awesome-docker-cagent, then search for new blog posts about \</span>
-<span class="s2">  Docker cagent that are NOT already in the list.&quot;</span>
+<span class="s2">  Docker cagent that are NOT already in the list."</span>
 </code></pre></div>
 <h3 id="validate-existing-links">Validate Existing Links</h3>
-<div class="highlight"><pre><span></span><code>cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">&quot;Read the awesome-docker-cagent README \</span>
-<span class="s2">  and check all URLs for broken links&quot;</span>
+<div class="highlight"><pre><span></span><code>cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">"Read the awesome-docker-cagent README \</span>
+<span class="s2">  and check all URLs for broken links"</span>
 </code></pre></div>
 <h3 id="submit-updates-via-pr">Submit Updates via PR</h3>
-<div class="highlight"><pre><span></span><code>cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">&quot;Find new cagent resources, validate them, \</span>
-<span class="s2">  and create a PR adding them to the awesome list&quot;</span>
+<div class="highlight"><pre><span></span><code>cagent<span class="w"> </span>run<span class="w"> </span>./cagent-curator-lite.yaml<span class="w"> </span><span class="s2">"Find new cagent resources, validate them, \</span>
+<span class="s2">  and create a PR adding them to the awesome list"</span>
 </code></pre></div>
 <h2 id="configuration-deep-dive">🔧 Configuration Deep Dive</h2>
 <h3 id="github-models-as-a-custom-provider">GitHub Models as a Custom Provider</h3>
@@ -8056,7 +8058,7 @@ Always use <code>openai/gpt-4o</code>, <code>openai/gpt-4o-mini</code>, etc.</p>
 <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Weekly Curation</span>
 <span class="nt">on</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">schedule</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">cron</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;0</span><span class="nv"> </span><span class="s">9</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">1&#39;</span><span class="w">  </span><span class="c1"># Every Monday at 9am</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">cron</span><span class="p">:</span><span class="w"> </span><span class="s">'0</span><span class="nv"> </span><span class="s">9</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">*</span><span class="nv"> </span><span class="s">1'</span><span class="w">  </span><span class="c1"># Every Monday at 9am</span>
 <span class="w">  </span><span class="nt">workflow_dispatch</span><span class="p">:</span>
 
 <span class="nt">jobs</span><span class="p">:</span>
@@ -8066,7 +8068,7 @@ Always use <code>openai/gpt-4o</code>, <code>openai/gpt-4o-mini</code>, etc.</p>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker/cagent-action@v1</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
 <span class="w">          </span><span class="nt">config</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cagent-curator-lite.yaml</span>
-<span class="w">          </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Search</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">blog</span><span class="nv"> </span><span class="s">posts</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">specifically</span><span class="nv"> </span><span class="s">mention</span><span class="nv"> </span><span class="s">cagent</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Docker</span><span class="nv"> </span><span class="s">multi-agent</span><span class="nv"> </span><span class="s">runtime.</span><span class="nv"> </span><span class="s">Read</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">current</span><span class="nv"> </span><span class="s">README</span><span class="nv"> </span><span class="s">first</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">avoid</span><span class="nv"> </span><span class="s">duplicates.</span><span class="nv"> </span><span class="s">Create</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">PR</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">findings.&quot;</span>
+<span class="w">          </span><span class="nt">prompt</span><span class="p">:</span><span class="w"> </span><span class="s">"Search</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">blog</span><span class="nv"> </span><span class="s">posts</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">specifically</span><span class="nv"> </span><span class="s">mention</span><span class="nv"> </span><span class="s">cagent</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">Docker</span><span class="nv"> </span><span class="s">multi-agent</span><span class="nv"> </span><span class="s">runtime.</span><span class="nv"> </span><span class="s">Read</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">current</span><span class="nv"> </span><span class="s">README</span><span class="nv"> </span><span class="s">first</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">avoid</span><span class="nv"> </span><span class="s">duplicates.</span><span class="nv"> </span><span class="s">Create</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">PR</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">any</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">findings."</span>
 <span class="w">        </span><span class="nt">env</span><span class="p">:</span>
 <span class="w">          </span><span class="nt">GITHUB_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.GITHUB_TOKEN }}</span>
 </code></pre></div>
@@ -8236,7 +8238,7 @@ cagent<span class="w"> </span>push<span class="w"> </span>./cagent-curator-lite.
       <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

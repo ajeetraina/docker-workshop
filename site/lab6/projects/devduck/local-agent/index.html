@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../../../css/brand.css">
     
     <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../../../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../../../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -8558,7 +8560,7 @@
 <h4 id="method-2-simulate-offline-mode"><strong>Method 2: Simulate Offline Mode</strong></h4>
 <p>Temporarily disable internet to force local processing:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Block external API access (temporary)</span>
-docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>devduck-agent<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;echo &#39;127.0.0.1 api.cerebras.ai&#39; &gt;&gt; /etc/hosts&quot;</span>
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>devduck-agent<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"echo '127.0.0.1 api.cerebras.ai' &gt;&gt; /etc/hosts"</span>
 
 <span class="c1"># Now test with complex queries</span>
 <span class="c1"># They should fallback to Local Agent</span>
@@ -8567,7 +8569,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <div class="highlight"><pre><span></span><code>You: Explain object-oriented programming concepts
 </code></pre></div></p>
 <p><strong>Restore connectivity:</strong>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>devduck-agent<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;sed -i &#39;/api.cerebras.ai/d&#39; /etc/hosts&quot;</span>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>devduck-agent<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"sed -i '/api.cerebras.ai/d' /etc/hosts"</span>
 </code></pre></div></p>
 <h3 id="exercise-2-local-agent-performance-analysis">🔍 Exercise 2: Local Agent Performance Analysis</h3>
 <h4 id="response-time-comparison">Response Time Comparison</h4>
@@ -8577,32 +8579,32 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">benchmark_local_agent</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Benchmark Local Agent response times.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Benchmark Local Agent response times."""</span>
 
     <span class="c1"># Queries likely to route to Local Agent</span>
     <span class="n">local_queries</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s2">&quot;Hello&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;What is a variable in Python?&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Show me a basic for loop&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;Simple HTML template&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;How to declare a JavaScript function?&quot;</span>
+        <span class="s2">"Hello"</span><span class="p">,</span>
+        <span class="s2">"What is a variable in Python?"</span><span class="p">,</span>
+        <span class="s2">"Show me a basic for loop"</span><span class="p">,</span>
+        <span class="s2">"Simple HTML template"</span><span class="p">,</span>
+        <span class="s2">"How to declare a JavaScript function?"</span>
     <span class="p">]</span>
 
     <span class="n">times</span> <span class="o">=</span> <span class="p">[]</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;🏠 Benchmarking Local Agent...&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"🏠 Benchmarking Local Agent..."</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">query</span> <span class="ow">in</span> <span class="n">local_queries</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Testing: </span><span class="si">{</span><span class="n">query</span><span class="p">[:</span><span class="mi">30</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Testing: </span><span class="si">{</span><span class="n">query</span><span class="p">[:</span><span class="mi">30</span><span class="p">]</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
 
         <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
 
         <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
-            <span class="s1">&#39;http://localhost:8000/chat&#39;</span><span class="p">,</span>
+            <span class="s1">'http://localhost:8000/chat'</span><span class="p">,</span>
             <span class="n">json</span><span class="o">=</span><span class="p">{</span>
-                <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="n">query</span><span class="p">,</span>
-                <span class="s2">&quot;conversation_id&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;benchmark-</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-                <span class="s2">&quot;force_local&quot;</span><span class="p">:</span> <span class="kc">True</span>  <span class="c1"># If supported</span>
+                <span class="s2">"message"</span><span class="p">:</span> <span class="n">query</span><span class="p">,</span>
+                <span class="s2">"conversation_id"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"benchmark-</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="s2">"force_local"</span><span class="p">:</span> <span class="kc">True</span>  <span class="c1"># If supported</span>
             <span class="p">},</span>
             <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span>
         <span class="p">)</span>
@@ -8610,7 +8612,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
         <span class="n">duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
         <span class="n">times</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">duration</span><span class="p">)</span>
 
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Response time: </span><span class="si">{</span><span class="n">duration</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Response time: </span><span class="si">{</span><span class="n">duration</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
         <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
 
     <span class="c1"># Statistics</span>
@@ -8619,15 +8621,15 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
     <span class="n">min_time</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">times</span><span class="p">)</span>
     <span class="n">max_time</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">times</span><span class="p">)</span>
 
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📊 Local Agent Performance:&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Average: </span><span class="si">{</span><span class="n">avg_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Median:  </span><span class="si">{</span><span class="n">median_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Min:     </span><span class="si">{</span><span class="n">min_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Max:     </span><span class="si">{</span><span class="n">max_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">📊 Local Agent Performance:"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Average: </span><span class="si">{</span><span class="n">avg_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Median:  </span><span class="si">{</span><span class="n">median_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Min:     </span><span class="si">{</span><span class="n">min_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Max:     </span><span class="si">{</span><span class="n">max_time</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">times</span>
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
     <span class="n">benchmark_local_agent</span><span class="p">()</span>
 </code></pre></div>
 <p><strong>Run the benchmark:</strong>
@@ -8644,7 +8646,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 </code></pre></div></p>
 <p><strong>Quick Fixes:</strong>
 <div class="highlight"><pre><span></span><code>You: Fix this Python code: 
-print(&quot;Hello World&quot;
+print("Hello World"
 </code></pre></div></p>
 <h4 id="documentation-and-explanations">Documentation and Explanations</h4>
 <p><strong>Concept Explanations:</strong>
@@ -8671,7 +8673,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 docker<span class="w"> </span>compose<span class="w"> </span>down
 
 <span class="c1"># Edit your .env file with different model</span>
-cat<span class="w"> </span>&gt;<span class="w"> </span>.env.local-model<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>.env.local-model<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <span class="s"># Lightweight model (faster, less capable)</span>
 <span class="s">LOCAL_MODEL_NAME=microsoft/DialoGPT-small</span>
 
@@ -8713,30 +8715,30 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 </code></pre></div>
 <h4 id="cpu-optimization">CPU Optimization</h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Create optimization script</span>
-cat<span class="w"> </span>&gt;<span class="w"> </span>optimize_local_agent.py<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>optimize_local_agent.py<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <span class="s">#!/usr/bin/env python3</span>
 <span class="s">import os</span>
 <span class="s">import torch</span>
 
 <span class="s">def optimize_local_performance():</span>
-<span class="s">    &quot;&quot;&quot;Apply local agent performance optimizations.&quot;&quot;&quot;</span>
+<span class="s">    """Apply local agent performance optimizations."""</span>
 
 <span class="s">    # Set optimal thread count for PyTorch</span>
 <span class="s">    torch.set_num_threads(min(4, os.cpu_count()))</span>
 
 <span class="s">    # Enable optimized attention (if available)</span>
-<span class="s">    if hasattr(torch.backends, &#39;cuda&#39;):</span>
+<span class="s">    if hasattr(torch.backends, 'cuda'):</span>
 <span class="s">        torch.backends.cuda.matmul.allow_tf32 = True</span>
 
 <span class="s">    # Set memory growth (if using GPU)</span>
 <span class="s">    if torch.cuda.is_available():</span>
 <span class="s">        torch.cuda.empty_cache()</span>
-<span class="s">        print(&quot;✅ CUDA optimizations applied&quot;)</span>
+<span class="s">        print("✅ CUDA optimizations applied")</span>
 
-<span class="s">    print(&quot;✅ CPU optimizations applied&quot;)</span>
-<span class="s">    print(f&quot;📊 Using {torch.get_num_threads()} threads&quot;)</span>
+<span class="s">    print("✅ CPU optimizations applied")</span>
+<span class="s">    print(f"📊 Using {torch.get_num_threads()} threads")</span>
 
-<span class="s">if __name__ == &#39;__main__&#39;:</span>
+<span class="s">if __name__ == '__main__':</span>
 <span class="s">    optimize_local_performance()</span>
 <span class="s">EOF</span>
 
@@ -8762,11 +8764,11 @@ function calculateTotal(items) {
 <div class="highlight"><pre><span></span><code>You: Convert this to arrow function syntax:
 
 function greet(name) {
-  return &quot;Hello, &quot; + name;
+  return "Hello, " + name;
 }
 </code></pre></div></p>
 <p><strong>Scenario 3: Error Explanation</strong>
-<div class="highlight"><pre><span></span><code>You: What&#39;s wrong with this Python code?
+<div class="highlight"><pre><span></span><code>You: What's wrong with this Python code?
 
 def process_list(items):
     for i in range(len(items))
@@ -8799,39 +8801,39 @@ def process_list(items):
 <h4 id="create-specialized-prompts">Create Specialized Prompts</h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Create local_agent_templates.py</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">LocalAgentTemplates</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Custom templates for Local Agent specialization.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""Custom templates for Local Agent specialization."""</span>
 
-    <span class="n">CODE_REVIEW_PROMPT</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+    <span class="n">CODE_REVIEW_PROMPT</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">    You are a code review assistant. For the given code:</span>
 <span class="s2">    1. Check for syntax errors</span>
 <span class="s2">    2. Suggest improvements</span>
 <span class="s2">    3. Identify potential bugs</span>
 <span class="s2">    4. Keep responses concise and actionable</span>
-<span class="s2">    &quot;&quot;&quot;</span>
+<span class="s2">    """</span>
 
-    <span class="n">QUICK_HELP_PROMPT</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+    <span class="n">QUICK_HELP_PROMPT</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">    Provide quick, practical help. Include:</span>
 <span class="s2">    1. Direct answer to the question</span>
 <span class="s2">    2. Simple code example if applicable</span>
 <span class="s2">    3. One-line explanation</span>
 <span class="s2">    No lengthy explanations needed.</span>
-<span class="s2">    &quot;&quot;&quot;</span>
+<span class="s2">    """</span>
 
-    <span class="n">TEMPLATE_GENERATOR_PROMPT</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+    <span class="n">TEMPLATE_GENERATOR_PROMPT</span> <span class="o">=</span> <span class="s2">"""</span>
 <span class="s2">    Generate clean, minimal code templates.</span>
 <span class="s2">    Include:</span>
 <span class="s2">    1. Essential structure only</span>
 <span class="s2">    2. Clear placeholder comments</span>
 <span class="s2">    3. Basic error handling</span>
 <span class="s2">    4. Standard naming conventions</span>
-<span class="s2">    &quot;&quot;&quot;</span>
+<span class="s2">    """</span>
 
 <span class="c1"># Usage example</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">use_specialized_prompt</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">template_type</span><span class="o">=</span><span class="s2">&quot;quick_help&quot;</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">use_specialized_prompt</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">template_type</span><span class="o">=</span><span class="s2">"quick_help"</span><span class="p">):</span>
     <span class="n">templates</span> <span class="o">=</span> <span class="n">LocalAgentTemplates</span><span class="p">()</span>
-    <span class="n">prompt</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">templates</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">template_type</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">_PROMPT&quot;</span><span class="p">)</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">templates</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">template_type</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="si">}</span><span class="s2">_PROMPT"</span><span class="p">)</span>
 
-    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prompt</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">Query: </span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prompt</span><span class="si">}</span><span class="se">\n\n</span><span class="s2">Query: </span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">"</span>
 </code></pre></div>
 <h3 id="performance-monitoring">📊 Performance Monitoring</h3>
 <h4 id="create-local-agent-dashboard">Create Local Agent Dashboard</h4>
@@ -8854,23 +8856,23 @@ def process_list(items):
         <span class="n">uptime</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_time</span>
 
         <span class="k">return</span> <span class="p">{</span>
-            <span class="s2">&quot;uptime_seconds&quot;</span><span class="p">:</span> <span class="n">uptime</span><span class="p">,</span>
-            <span class="s2">&quot;total_requests&quot;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">request_count</span><span class="p">,</span>
-            <span class="s2">&quot;avg_response_time&quot;</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">response_times</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">response_times</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">response_times</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s2">&quot;requests_per_minute&quot;</span><span class="p">:</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">request_count</span> <span class="o">/</span> <span class="n">uptime</span><span class="p">)</span> <span class="o">*</span> <span class="mi">60</span> <span class="k">if</span> <span class="n">uptime</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s2">&quot;memory_usage_mb&quot;</span><span class="p">:</span> <span class="n">psutil</span><span class="o">.</span><span class="n">Process</span><span class="p">()</span><span class="o">.</span><span class="n">memory_info</span><span class="p">()</span><span class="o">.</span><span class="n">rss</span> <span class="o">/</span> <span class="mi">1024</span> <span class="o">/</span> <span class="mi">1024</span><span class="p">,</span>
-            <span class="s2">&quot;cpu_percent&quot;</span><span class="p">:</span> <span class="n">psutil</span><span class="o">.</span><span class="n">cpu_percent</span><span class="p">()</span>
+            <span class="s2">"uptime_seconds"</span><span class="p">:</span> <span class="n">uptime</span><span class="p">,</span>
+            <span class="s2">"total_requests"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">request_count</span><span class="p">,</span>
+            <span class="s2">"avg_response_time"</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">response_times</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">response_times</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">response_times</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"requests_per_minute"</span><span class="p">:</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">request_count</span> <span class="o">/</span> <span class="n">uptime</span><span class="p">)</span> <span class="o">*</span> <span class="mi">60</span> <span class="k">if</span> <span class="n">uptime</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+            <span class="s2">"memory_usage_mb"</span><span class="p">:</span> <span class="n">psutil</span><span class="o">.</span><span class="n">Process</span><span class="p">()</span><span class="o">.</span><span class="n">memory_info</span><span class="p">()</span><span class="o">.</span><span class="n">rss</span> <span class="o">/</span> <span class="mi">1024</span> <span class="o">/</span> <span class="mi">1024</span><span class="p">,</span>
+            <span class="s2">"cpu_percent"</span><span class="p">:</span> <span class="n">psutil</span><span class="o">.</span><span class="n">cpu_percent</span><span class="p">()</span>
         <span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">print_stats</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="n">stats</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_stats</span><span class="p">()</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;🏠 Local Agent Statistics:&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;   Uptime: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;uptime_seconds&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;   Requests: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;total_requests&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;   Avg Response: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;avg_response_time&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;   Rate: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;requests_per_minute&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> req/min&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;   Memory: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;memory_usage_mb&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MB&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;   CPU: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">&#39;cpu_percent&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"🏠 Local Agent Statistics:"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Uptime: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'uptime_seconds'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Requests: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'total_requests'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Avg Response: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'avg_response_time'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Rate: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'requests_per_minute'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> req/min"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   Memory: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'memory_usage_mb'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> MB"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"   CPU: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'cpu_percent'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
 
 <span class="c1"># Usage</span>
 <span class="n">monitor</span> <span class="o">=</span> <span class="n">LocalAgentMonitor</span><span class="p">()</span>
@@ -8925,56 +8927,56 @@ def process_list(items):
 </table>
 <h4 id="performance-optimization-checklist">Performance Optimization Checklist</h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># Create optimization checklist script</span>
-cat<span class="w"> </span>&gt;<span class="w"> </span>local_agent_optimization.sh<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>local_agent_optimization.sh<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <span class="s">#!/bin/bash</span>
 
-<span class="s">echo &quot;🔧 Local Agent Optimization Checklist&quot;</span>
-<span class="s">echo &quot;=====================================&quot;</span>
+<span class="s">echo "🔧 Local Agent Optimization Checklist"</span>
+<span class="s">echo "====================================="</span>
 
 <span class="s"># Check 1: Memory availability</span>
-<span class="s">MEM_TOTAL=$(free -m | awk &#39;NR==2{print $2}&#39;)</span>
-<span class="s">MEM_AVAILABLE=$(free -m | awk &#39;NR==2{print $7}&#39;)</span>
-<span class="s">echo &quot;Memory: ${MEM_AVAILABLE}MB / ${MEM_TOTAL}MB available&quot;</span>
+<span class="s">MEM_TOTAL=$(free -m | awk 'NR==2{print $2}')</span>
+<span class="s">MEM_AVAILABLE=$(free -m | awk 'NR==2{print $7}')</span>
+<span class="s">echo "Memory: ${MEM_AVAILABLE}MB / ${MEM_TOTAL}MB available"</span>
 
 <span class="s">if [ $MEM_AVAILABLE -lt 4000 ]; then</span>
-<span class="s">    echo &quot;⚠️  Consider using smaller model (DialoGPT-small)&quot;</span>
+<span class="s">    echo "⚠️  Consider using smaller model (DialoGPT-small)"</span>
 <span class="s">else</span>
-<span class="s">    echo &quot;✅ Memory sufficient for medium/large models&quot;</span>
+<span class="s">    echo "✅ Memory sufficient for medium/large models"</span>
 <span class="s">fi</span>
 
 <span class="s"># Check 2: CPU cores</span>
 <span class="s">CPU_CORES=$(nproc)</span>
-<span class="s">echo &quot;CPU Cores: $CPU_CORES&quot;</span>
+<span class="s">echo "CPU Cores: $CPU_CORES"</span>
 
 <span class="s">if [ $CPU_CORES -lt 4 ]; then</span>
-<span class="s">    echo &quot;⚠️  Limited CPU - optimize thread count&quot;</span>
+<span class="s">    echo "⚠️  Limited CPU - optimize thread count"</span>
 <span class="s">else</span>
-<span class="s">    echo &quot;✅ CPU suitable for multi-threading&quot;</span>
+<span class="s">    echo "✅ CPU suitable for multi-threading"</span>
 <span class="s">fi</span>
 
 <span class="s"># Check 3: Disk space for models</span>
-<span class="s">DISK_SPACE=$(df -BG /app/models 2&gt;/dev/null | awk &#39;NR==2{print $4}&#39; | sed &#39;s/G//&#39;)</span>
-<span class="s">echo &quot;Disk Space: ${DISK_SPACE}GB available for models&quot;</span>
+<span class="s">DISK_SPACE=$(df -BG /app/models 2&gt;/dev/null | awk 'NR==2{print $4}' | sed 's/G//')</span>
+<span class="s">echo "Disk Space: ${DISK_SPACE}GB available for models"</span>
 
-<span class="s">if [ &quot;$DISK_SPACE&quot; -lt 5 ]; then</span>
-<span class="s">    echo &quot;⚠️  Limited disk space - clean old models&quot;</span>
+<span class="s">if [ "$DISK_SPACE" -lt 5 ]; then</span>
+<span class="s">    echo "⚠️  Limited disk space - clean old models"</span>
 <span class="s">else</span>
-<span class="s">    echo &quot;✅ Sufficient disk space&quot;</span>
+<span class="s">    echo "✅ Sufficient disk space"</span>
 <span class="s">fi</span>
 
 <span class="s"># Check 4: Model loading time</span>
-<span class="s">echo &quot;Testing model loading time...&quot;</span>
+<span class="s">echo "Testing model loading time..."</span>
 <span class="s">START_TIME=$(date +%s)</span>
-<span class="s">docker compose exec devduck-agent python -c &quot;import torch; print(&#39;Model check complete&#39;)&quot; 2&gt;/dev/null</span>
+<span class="s">docker compose exec devduck-agent python -c "import torch; print('Model check complete')" 2&gt;/dev/null</span>
 <span class="s">END_TIME=$(date +%s)</span>
 <span class="s">LOAD_TIME=$((END_TIME - START_TIME))</span>
 
-<span class="s">echo &quot;Model load test: ${LOAD_TIME}s&quot;</span>
+<span class="s">echo "Model load test: ${LOAD_TIME}s"</span>
 
 <span class="s">if [ $LOAD_TIME -gt 30 ]; then</span>
-<span class="s">    echo &quot;⚠️  Slow model loading - consider smaller model&quot;</span>
+<span class="s">    echo "⚠️  Slow model loading - consider smaller model"</span>
 <span class="s">else</span>
-<span class="s">    echo &quot;✅ Model loading performance acceptable&quot;</span>
+<span class="s">    echo "✅ Model loading performance acceptable"</span>
 <span class="s">fi</span>
 
 <span class="s">EOF</span>
@@ -8997,11 +8999,11 @@ chmod<span class="w"> </span>+x<span class="w"> </span>local_agent_optimization.
         <span class="bp">self</span><span class="o">.</span><span class="n">ttl</span> <span class="o">=</span> <span class="n">ttl</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_generate_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Generate cache key from query.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Generate cache key from query."""</span>
         <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">md5</span><span class="p">(</span><span class="n">query</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get cached response if available and valid.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Get cached response if available and valid."""</span>
         <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_key</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">:</span>
@@ -9010,38 +9012,38 @@ chmod<span class="w"> </span>+x<span class="w"> </span>local_agent_optimization.
         <span class="n">entry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
 
         <span class="c1"># Check TTL</span>
-        <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">entry</span><span class="p">[</span><span class="s1">&#39;timestamp&#39;</span><span class="p">]</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">ttl</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">entry</span><span class="p">[</span><span class="s1">'timestamp'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">ttl</span><span class="p">:</span>
             <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
             <span class="k">return</span> <span class="kc">None</span>
 
-        <span class="n">entry</span><span class="p">[</span><span class="s1">&#39;hits&#39;</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
-        <span class="k">return</span> <span class="n">entry</span><span class="p">[</span><span class="s1">&#39;response&#39;</span><span class="p">]</span>
+        <span class="n">entry</span><span class="p">[</span><span class="s1">'hits'</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">entry</span><span class="p">[</span><span class="s1">'response'</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">response</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Cache a response.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Cache a response."""</span>
         <span class="c1"># Evict oldest entries if cache is full</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_size</span><span class="p">:</span>
             <span class="n">oldest_key</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="o">.</span><span class="n">keys</span><span class="p">(),</span> 
-                           <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">&#39;timestamp&#39;</span><span class="p">])</span>
+                           <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">[</span><span class="n">k</span><span class="p">][</span><span class="s1">'timestamp'</span><span class="p">])</span>
             <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">[</span><span class="n">oldest_key</span><span class="p">]</span>
 
         <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generate_key</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s1">&#39;response&#39;</span><span class="p">:</span> <span class="n">response</span><span class="p">,</span>
-            <span class="s1">&#39;timestamp&#39;</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">(),</span>
-            <span class="s1">&#39;hits&#39;</span><span class="p">:</span> <span class="mi">0</span>
+            <span class="s1">'response'</span><span class="p">:</span> <span class="n">response</span><span class="p">,</span>
+            <span class="s1">'timestamp'</span><span class="p">:</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">(),</span>
+            <span class="s1">'hits'</span><span class="p">:</span> <span class="mi">0</span>
         <span class="p">}</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">stats</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Get cache statistics.&quot;&quot;&quot;</span>
-        <span class="n">total_hits</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">&#39;hits&#39;</span><span class="p">]</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="w">        </span><span class="sd">"""Get cache statistics."""</span>
+        <span class="n">total_hits</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="s1">'hits'</span><span class="p">]</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
 
         <span class="k">return</span> <span class="p">{</span>
-            <span class="s1">&#39;size&#39;</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">),</span>
-            <span class="s1">&#39;max_size&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_size</span><span class="p">,</span>
-            <span class="s1">&#39;total_hits&#39;</span><span class="p">:</span> <span class="n">total_hits</span><span class="p">,</span>
-            <span class="s1">&#39;hit_rate&#39;</span><span class="p">:</span> <span class="n">total_hits</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">)),</span>
-            <span class="s1">&#39;ttl&#39;</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">ttl</span>
+            <span class="s1">'size'</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">),</span>
+            <span class="s1">'max_size'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_size</span><span class="p">,</span>
+            <span class="s1">'total_hits'</span><span class="p">:</span> <span class="n">total_hits</span><span class="p">,</span>
+            <span class="s1">'hit_rate'</span><span class="p">:</span> <span class="n">total_hits</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cache</span><span class="p">)),</span>
+            <span class="s1">'ttl'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">ttl</span>
         <span class="p">}</span>
 
 <span class="c1"># Example usage</span>
@@ -9049,9 +9051,9 @@ chmod<span class="w"> </span>+x<span class="w"> </span>local_agent_optimization.
 
 <span class="c1"># Simulate caching</span>
 <span class="n">test_queries</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;What is Python?&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Hello&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;Basic for loop example&quot;</span>
+    <span class="s2">"What is Python?"</span><span class="p">,</span>
+    <span class="s2">"Hello"</span><span class="p">,</span>
+    <span class="s2">"Basic for loop example"</span>
 <span class="p">]</span>
 
 <span class="k">for</span> <span class="n">query</span> <span class="ow">in</span> <span class="n">test_queries</span><span class="p">:</span>
@@ -9059,14 +9061,14 @@ chmod<span class="w"> </span>+x<span class="w"> </span>local_agent_optimization.
     <span class="n">cached_response</span> <span class="o">=</span> <span class="n">cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">cached_response</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;💾 Cache hit for: </span><span class="si">{</span><span class="n">query</span><span class="p">[:</span><span class="mi">30</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"💾 Cache hit for: </span><span class="si">{</span><span class="n">query</span><span class="p">[:</span><span class="mi">30</span><span class="p">]</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;🔍 Cache miss for: </span><span class="si">{</span><span class="n">query</span><span class="p">[:</span><span class="mi">30</span><span class="p">]</span><span class="si">}</span><span class="s2">...&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"🔍 Cache miss for: </span><span class="si">{</span><span class="n">query</span><span class="p">[:</span><span class="mi">30</span><span class="p">]</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
         <span class="c1"># Simulate response generation</span>
-        <span class="n">response</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Generated response for: </span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">&quot;</span>
+        <span class="n">response</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Generated response for: </span><span class="si">{</span><span class="n">query</span><span class="si">}</span><span class="s2">"</span>
         <span class="n">cache</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">response</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">📊 Cache stats: </span><span class="si">{</span><span class="n">cache</span><span class="o">.</span><span class="n">stats</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">📊 Cache stats: </span><span class="si">{</span><span class="n">cache</span><span class="o">.</span><span class="n">stats</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="troubleshooting-local-agent-issues">Troubleshooting Local Agent Issues</h2>
 <h3 id="common-problems">🐛 Common Problems</h3>
@@ -9077,7 +9079,7 @@ chmod<span class="w"> </span>+x<span class="w"> </span>local_agent_optimization.
 - Memory allocation errors</p>
 <p><strong>Diagnosis:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Check model download status</span>
-docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>devduck-agent<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">&quot;model&quot;</span>
+docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>devduck-agent<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span><span class="s2">"model"</span>
 
 <span class="c1"># Check disk space</span>
 docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>devduck-agent<span class="w"> </span>df<span class="w"> </span>-h<span class="w"> </span>/app/models
@@ -9097,18 +9099,18 @@ docker<span class="w"> </span>stats<span class="w"> </span>devduck-agent
 <span class="c1">#       memory: 8G</span>
 
 <span class="c1"># Pre-download model</span>
-docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>devduck-agent<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;from transformers import AutoTokenizer, AutoModelForCausalLM; AutoTokenizer.from_pretrained(&#39;microsoft/DialoGPT-small&#39;); AutoModelForCausalLM.from_pretrained(&#39;microsoft/DialoGPT-small&#39;)&quot;</span>
+docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>devduck-agent<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from transformers import AutoTokenizer, AutoModelForCausalLM; AutoTokenizer.from_pretrained('microsoft/DialoGPT-small'); AutoModelForCausalLM.from_pretrained('microsoft/DialoGPT-small')"</span>
 </code></pre></div></p>
 <h4 id="issue-2-slow-response-times">Issue 2: Slow Response Times</h4>
 <p><strong>Diagnosis:</strong>
 <div class="highlight"><pre><span></span><code><span class="c1"># Profile response times</span>
-curl<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;@curl-format.txt&quot;</span><span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Content-Type: application/json&quot;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;message&quot;:&quot;Hello&quot;,&quot;conversation_id&quot;:&quot;test&quot;}&#39;</span><span class="w"> </span><span class="se">\</span>
+curl<span class="w"> </span>-w<span class="w"> </span><span class="s2">"@curl-format.txt"</span><span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"message":"Hello","conversation_id":"test"}'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>http://localhost:8000/chat
 
 <span class="c1"># Create curl-format.txt</span>
-cat<span class="w"> </span>&gt;<span class="w"> </span>curl-format.txt<span class="w"> </span><span class="s">&lt;&lt; &#39;EOF&#39;</span>
+cat<span class="w"> </span>&gt;<span class="w"> </span>curl-format.txt<span class="w"> </span><span class="s">&lt;&lt; 'EOF'</span>
 <span class="s">time_namelookup:  %{time_namelookup}s</span>
 <span class="s">time_connect:     %{time_connect}s</span>
 <span class="s">time_appconnect:  %{time_appconnect}s</span>
@@ -9241,7 +9243,7 @@ cat<span class="w"> </span>&gt;<span class="w"> </span>curl-format.txt<span clas
       <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>

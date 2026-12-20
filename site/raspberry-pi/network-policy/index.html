@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
       
@@ -31,7 +31,7 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
         
         <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
@@ -60,6 +60,8 @@
       <link rel="stylesheet" href="../../css/sidebar.css">
     
       <link rel="stylesheet" href="../../css/learning-modes.css">
+    
+      <link rel="stylesheet" href="../../css/brand.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -102,7 +104,7 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Docker workshop" class="md-header__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -234,7 +236,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Docker workshop" class="md-nav__button md-logo" aria-label="Docker workshop" data-md-component="logo">
       
-  <img src="../../images/docker-logo-white.svg" alt="logo">
+  <img src="../../images/docker-logo-blue.svg" alt="logo">
 
     </a>
     Docker workshop
@@ -7372,8 +7374,8 @@
 <h1 id="control-the-network">Control the Network</h1>
 <p>This module assumes the <strong>Balanced</strong> policy from setup. Rules here use <code>--sandbox pi-lab</code>, so other sandboxes are unaffected.</p>
 <h2 id="the-default">The default</h2>
-<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pi-lab<span class="w"> </span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;%{http_code}\n&quot;</span><span class="w"> </span>https://github.com
-sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pi-lab<span class="w"> </span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;%{http_code}\n&quot;</span><span class="w"> </span>https://example.com
+<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pi-lab<span class="w"> </span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span>https://github.com
+sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pi-lab<span class="w"> </span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span>https://example.com
 </code></pre></div>
 <p>Real output:</p>
 <div class="highlight"><pre><span></span><code>200
@@ -7382,7 +7384,7 @@ sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>p
 <p>GitHub is on the allow list. <code>example.com</code> is not, so the request is refused.</p>
 <h2 id="allow-a-host">Allow a host</h2>
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>policy<span class="w"> </span>allow<span class="w"> </span>network<span class="w"> </span>--sandbox<span class="w"> </span>pi-lab<span class="w"> </span>example.com
-sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pi-lab<span class="w"> </span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;%{http_code}\n&quot;</span><span class="w"> </span>https://example.com
+sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pi-lab<span class="w"> </span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span>https://example.com
 </code></pre></div>
 <p>Real output:</p>
 <div class="highlight"><pre><span></span><code>Added rule 111c0a31-4434-4c81-8137-1809fa21be4d to policy local (scope: sandbox:pi-lab): example.com [tcp]
@@ -7390,7 +7392,7 @@ sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>p
 </code></pre></div>
 <h2 id="deny-a-host">Deny a host</h2>
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>policy<span class="w"> </span>deny<span class="w"> </span>network<span class="w"> </span>--sandbox<span class="w"> </span>pi-lab<span class="w"> </span>github.com
-sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pi-lab<span class="w"> </span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;%{http_code}\n&quot;</span><span class="w"> </span>https://github.com
+sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pi-lab<span class="w"> </span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span>https://github.com
 </code></pre></div>
 <p>Real output:</p>
 <div class="highlight"><pre><span></span><code>Added rule b9e09440-d8ae-40e4-875d-77671ea7f5f0 to policy local (scope: sandbox:pi-lab): github.com [tcp,udp]
@@ -7412,7 +7414,7 @@ pi-lab    network   github.com:443                                            1
 </code></pre></div>
 <h2 id="remove-the-rule">Remove the rule</h2>
 <div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>policy<span class="w"> </span>rm<span class="w"> </span>network<span class="w"> </span>--sandbox<span class="w"> </span>pi-lab<span class="w"> </span>--resource<span class="w"> </span>github.com
-sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pi-lab<span class="w"> </span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">&quot;%{http_code}\n&quot;</span><span class="w"> </span>https://github.com
+sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>pi-lab<span class="w"> </span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s2">"%{http_code}\n"</span><span class="w"> </span>https://github.com
 </code></pre></div>
 <p>Real output (run from a script, with <code>--force</code> to skip the confirmation):</p>
 <div class="highlight"><pre><span></span><code>Removed rule from policy local: resources=github.com
@@ -7520,7 +7522,7 @@ sbx<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>p
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.instant", "navigation.top", "navigation.footer", "search.highlight", "search.share"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
     
   </body>
