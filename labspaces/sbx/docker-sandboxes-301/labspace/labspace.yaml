@@ -8,10 +8,6 @@ description: |
 # The terminal tabs are a real terminal on your machine (ttyd, started by
 # start-labspace.sh), because sbx's microVMs can't run inside a container.
 services:
-  - title: Terminal 1
-    id: term1
-    url: http://localhost:8085
-    icon: terminal
   - title: Terminal 2
     id: term2
     url: http://localhost:8085
