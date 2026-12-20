@@ -3,13 +3,13 @@ version: "2.0"
 metadata:
   id: "dhi-proactive"
   title: "DHI (Pro-active Approach)"
-  summary: "Simulated walkthrough of the DHI (Pro-active Approach) Labspace track."
+  summary: "Walkthrough of the DHI (Pro-active Approach) Labspace track."
 state:
   page: 0
 defaults:
   unmatched:
     stderr:
-      - "simspace: this command isn't part of this simulated lab."
+      - "simspace: this command isn't part of this lab."
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
@@ -50,7 +50,7 @@ scenarios:
         --format: "{{json .Provenance}}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c23"
@@ -91,7 +91,7 @@ scenarios:
         --predicate: "\\\n"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c19"
@@ -109,7 +109,7 @@ scenarios:
         --format: "{{json .Provenance}}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c5"
@@ -143,7 +143,7 @@ scenarios:
         --predicate-type: "https://spdx.dev/Document"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c24"
@@ -178,7 +178,7 @@ scenarios:
         --predicate: "<DHI_PREFIX>node:24-debian13-fips"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c15"
@@ -193,7 +193,7 @@ scenarios:
         --predicate-type: "https://spdx.dev/Document"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c31"
@@ -208,7 +208,7 @@ scenarios:
         --output: "vex.json"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c1"
@@ -223,7 +223,7 @@ scenarios:
         --provenance: "mode=max"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c12"
@@ -237,7 +237,7 @@ scenarios:
         --c: "echo 'shell available - attack surface'"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
     completes: "page-02"
@@ -277,7 +277,7 @@ scenarios:
         - "<DHI_PREFIX>node:24-debian13"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c30"
@@ -290,7 +290,7 @@ scenarios:
         - "catalog-service:dhi"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c22"
@@ -303,7 +303,7 @@ scenarios:
         --pretty: "<DHI_PREFIX>node:24-debian13"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c11"
@@ -316,7 +316,7 @@ scenarios:
         --rm: "catalog-service:dhi"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c33"
@@ -329,7 +329,7 @@ scenarios:
         --vex: "vex.json"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
     completes: "page-03"
@@ -342,7 +342,7 @@ scenarios:
         --vex: "vex.json"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c2"

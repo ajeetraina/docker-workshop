@@ -166,6 +166,12 @@ Verify your version:
 sbx version
 ```
 
+You should see output like this:
+
+```text no-run-button
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
+```
+
 ## Step 2 - Choose your gateway
 
 Pick one of the two methods below. Both end with `SBX_MCP_URL` exported and the `sbx mcp` subtree unlocked - the rest of the lab is identical either way.

@@ -80,6 +80,13 @@ tracks:
     icon: cloud
     tag: "Docker & AI"
 
+  - id: project-narwhal
+    title: "Project Narwhal"
+    nav: ["Docker and AI", "Project Narwhal"]
+    description: "Project Narwhal is a Mac app that runs coding agents - Claude Code, Codex, or OpenCode - and brings their work back to one window."
+    icon: sailing
+    tag: "Docker & AI"
+
   - id: ai-governance
     title: "AI Governance"
     nav: ["Docker and AI", "AI Governance"]

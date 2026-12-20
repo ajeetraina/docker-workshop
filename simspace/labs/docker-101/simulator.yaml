@@ -3,13 +3,13 @@ version: "2.0"
 metadata:
   id: "docker-101"
   title: "Docker 101"
-  summary: "Simulated walkthrough of the Docker 101 Labspace track."
+  summary: "Walkthrough of the Docker 101 Labspace track."
 state:
   page: 0
 defaults:
   unmatched:
     stderr:
-      - "simspace: this command isn't part of this simulated lab."
+      - "simspace: this command isn't part of this lab."
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
@@ -26,7 +26,7 @@ scenarios:
         --p: "5432:5432"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c7"
@@ -42,7 +42,7 @@ scenarios:
         --p: "5433:5432"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c8"
@@ -58,7 +58,23 @@ scenarios:
         --p: "5434:5432"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c9"
+    when:
+      command:
+        - "docker"
+        - "exec"
+      args:
+        "0": "psql"
+        --it: "postgres1"
+        --d: "postgres"
+        --U: "postgres"
+        --W: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c2"
@@ -79,7 +95,7 @@ scenarios:
         --watch: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c1"
@@ -93,10 +109,25 @@ scenarios:
         --t: "ubuntu"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
     completes: "page-02"
+  - id: "c10"
+    when:
+      command:
+        - "docker"
+        - "rm"
+      args:
+        "0": "postgres2"
+        "1": "postgres3"
+        --f: "postgres1"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+    completes: "page-03"
   - id: "c5"
     when:
       command:
@@ -108,23 +139,9 @@ scenarios:
         --watch: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
-  - id: "c9"
-    when:
-      command:
-        - "docker"
-        - "exec"
-      args:
-        "0": "bash"
-        --it: "postgres1"
-    then:
-      output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
-      state:
-        page: 3
-    completes: "page-03"
   - id: "c3"
     when:
       command:
@@ -133,7 +150,7 @@ scenarios:
         - "https://github.com/ajeetraina/labspace-developer-productivity"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c4"
@@ -143,6 +160,6 @@ scenarios:
         - "labspace-developer-productivity"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3

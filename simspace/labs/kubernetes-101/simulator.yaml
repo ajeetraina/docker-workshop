@@ -3,13 +3,13 @@ version: "2.0"
 metadata:
   id: "kubernetes-101"
   title: "Kubernetes 101"
-  summary: "Simulated walkthrough of the Kubernetes 101 Labspace track."
+  summary: "Walkthrough of the Kubernetes 101 Labspace track."
 state:
   page: 0
 defaults:
   unmatched:
     stderr:
-      - "simspace: this command isn't part of this simulated lab."
+      - "simspace: this command isn't part of this lab."
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
@@ -33,7 +33,7 @@ scenarios:
         --d: "{\"model\":\"ai/smollm2\",\"messages\":[{\"role\":\"user\",\"content\":\"In one short sentence, what is Kubernetes?\"}]}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c48"
@@ -54,7 +54,7 @@ scenarios:
         --d: "{\"model\":\"ai/smollm2\",\"messages\":[{\"role\":\"user\",\"content\":\"In one short sentence, what is Kubernetes?\"}]}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c38"
@@ -76,7 +76,7 @@ scenarios:
         --c: "for i in $(seq 1 4); do wget -qO- http://web/api; done"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c23"
@@ -119,7 +119,7 @@ scenarios:
         --c: "for i in $(seq 1 4); do wget -qO- http://web/api; done"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c24"
@@ -159,7 +159,7 @@ scenarios:
         --c: "for i in $(seq 1 4); do wget -qO- http://web/api; done"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c19"
@@ -176,7 +176,7 @@ scenarios:
         --o: "jsonpath={.items[0].metadata.name})"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c39"
@@ -194,7 +194,7 @@ scenarios:
         - "deployment/web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
     completes: "page-05"
@@ -210,7 +210,7 @@ scenarios:
         --o: "compose-bridge/k8s"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
   - id: "c14"
@@ -238,7 +238,7 @@ scenarios:
         --l: "com.docker.model.runner=true"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
     completes: "page-07"
@@ -253,7 +253,7 @@ scenarios:
         --t: "registry.dockerlabs.xyz/k8s-101/web:2.0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c53"
@@ -269,7 +269,7 @@ scenarios:
         --f: "k8s/"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
     completes: "page-08"
@@ -286,7 +286,7 @@ scenarios:
         - "up"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
   - id: "c32"
@@ -299,7 +299,7 @@ scenarios:
         - "web=registry.dockerlabs.xyz/k8s-101/web:2.0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c27"
@@ -313,7 +313,7 @@ scenarios:
         --replicas: "5"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c29"
@@ -327,7 +327,7 @@ scenarios:
         --replicas: "2"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c28"
@@ -340,7 +340,7 @@ scenarios:
         --o: "wide"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c45"
@@ -353,7 +353,7 @@ scenarios:
         --n: "genai-demo"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
   - id: "c8"
@@ -366,7 +366,7 @@ scenarios:
         --t: "registry.dockerlabs.xyz/k8s-101/web:1.0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c12"
@@ -378,7 +378,7 @@ scenarios:
         - "web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c15"
@@ -390,7 +390,7 @@ scenarios:
         - "web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c17"
@@ -402,7 +402,7 @@ scenarios:
         - "web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
   - id: "c21"
     when:
       command:
@@ -412,7 +412,7 @@ scenarios:
         - "web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c22"
@@ -424,7 +424,7 @@ scenarios:
         - "web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c33"
@@ -436,7 +436,7 @@ scenarios:
         - "deployment/web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c36"
@@ -448,7 +448,7 @@ scenarios:
         - "deployment/web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c37"
@@ -460,7 +460,7 @@ scenarios:
         - "deployment/web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c41"
@@ -472,7 +472,7 @@ scenarios:
         - "web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c6"
@@ -485,7 +485,7 @@ scenarios:
         --A: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
   - id: "c10"
@@ -497,7 +497,7 @@ scenarios:
         --f: "k8s/pod.yaml"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c16"
@@ -509,7 +509,7 @@ scenarios:
         --f: "k8s/deployment.yaml"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c20"
@@ -521,7 +521,7 @@ scenarios:
         --f: "k8s/service.yaml"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c40"
@@ -533,7 +533,7 @@ scenarios:
         --f: "k8s/ingress.yaml"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c44"
@@ -545,7 +545,7 @@ scenarios:
         --k: "compose-bridge/k8s/overlays/model-runner"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
   - id: "c54"
@@ -557,7 +557,7 @@ scenarios:
         --k: "compose-bridge/k8s/overlays/model-runner"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c55"
@@ -569,7 +569,7 @@ scenarios:
         --f: "k8s/"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c2"
@@ -580,7 +580,7 @@ scenarios:
         - "https://github.com/ajeetraina/labspace-kubernetes-101"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
   - id: "c4"
@@ -591,7 +591,7 @@ scenarios:
         - "up"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
   - id: "c5"
@@ -602,7 +602,7 @@ scenarios:
         - "nodes"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
   - id: "c9"
@@ -613,7 +613,7 @@ scenarios:
         - "registry.dockerlabs.xyz/k8s-101/web:1.0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c11-p2-2"
@@ -627,7 +627,7 @@ scenarios:
         seq.c11: "2:1"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
         seq.c11: "2:1"
@@ -642,7 +642,7 @@ scenarios:
         page: 2
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
         seq.c11: "2:1"
@@ -657,7 +657,7 @@ scenarios:
         seq.c11: "3:1"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
         seq.c11: "3:1"
@@ -672,7 +672,7 @@ scenarios:
         page: 3
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
         seq.c11: "3:1"
@@ -686,7 +686,7 @@ scenarios:
         page: 0
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
         seq.c11: "2:1"
@@ -700,7 +700,7 @@ scenarios:
         page: 1
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
         seq.c11: "2:1"
@@ -714,7 +714,7 @@ scenarios:
         page: 4
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
         seq.c11: "3:1"
@@ -728,7 +728,7 @@ scenarios:
         page: 5
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
         seq.c11: "3:1"
@@ -742,7 +742,7 @@ scenarios:
         page: 6
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
         seq.c11: "3:1"
@@ -756,7 +756,7 @@ scenarios:
         page: 7
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
         seq.c11: "3:1"
@@ -770,7 +770,7 @@ scenarios:
         page: 8
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
         seq.c11: "3:1"
@@ -782,7 +782,7 @@ scenarios:
         - "web"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c18"
@@ -793,7 +793,7 @@ scenarios:
         - "replicaset"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c31"
@@ -804,7 +804,7 @@ scenarios:
         - "registry.dockerlabs.xyz/k8s-101/web:2.0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c3"
@@ -814,7 +814,7 @@ scenarios:
         - "labspace-kubernetes-101"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
   - id: "c7"
@@ -824,7 +824,7 @@ scenarios:
         - "cluster-info"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
     completes: "page-01"
@@ -835,7 +835,7 @@ scenarios:
         - "http://app.dockerlabs.xyz/api"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
     completes: "page-06"

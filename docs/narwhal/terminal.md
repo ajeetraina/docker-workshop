@@ -1,0 +1,85 @@
+# Drive Narwhal from Terminal
+
+The `narwhal` command lets scripts and terminals start sessions and open pages in the app.
+
+---
+
+## Step 1: Install the command
+
+In Narwhal, open **Settings → Keyboard → Command-line tool** and choose **Install**. It goes to `/usr/local/bin`, or to `~/.local/bin` if that is not writable - make sure the folder is on your `PATH`.
+
+```bash
+narwhal help
+```
+
+```
+usage: narwhal new [--prompt TEXT] [--sandbox NAME] [--file PATH ...]
+       narwhal start --sandbox NAME [--folder PATH] [--prompt TEXT] [-y]
+       narwhal open --sandbox NAME [--session ID]
+       narwhal search [QUERY]
+       narwhal settings [PAGE]
+       narwhal artifacts
+       narwhal quick-panel
+       narwhal sandboxes
+       narwhal project [NAME] [--sandbox NAME]
+       narwhal projects
+```
+
+!!! info "macOS asks once"
+    The command talks to the app through AppleScript. The first time, macOS asks whether your terminal may control Narwhal.
+
+---
+
+## Step 2: List sandboxes
+
+```bash
+narwhal sandboxes
+```
+
+This lists sandboxes with their agent and running state.
+
+<!-- TODO: capture real output of `narwhal sandboxes` -->
+
+---
+
+## Step 3: Start a session
+
+Sessions can only start in a sandbox that is **already running**. Use a sandbox name from the list above:
+
+```bash
+narwhal start --sandbox web --prompt "Find why the import is slow"
+```
+
+`start` asks for confirmation first (`-y` skips it) and prints the session ID. `--folder` takes a path on your Mac to start in one of the sandbox's folders.
+
+<!-- TODO: capture real output of `narwhal start` -->
+
+Exit statuses: **0** success, **2** you cancelled, **1** any other failure.
+
+---
+
+## Other commands
+
+| Command | Does |
+|---|---|
+| `narwhal new --prompt TEXT` | Opens the New session page with the text filled in. Nothing is sent. |
+| `narwhal open --sandbox NAME` | Opens the sandbox's page |
+| `narwhal search QUERY` | Opens search |
+| `narwhal settings PAGE` | Opens Settings at that page |
+
+The same actions are available as links - a `start` link always asks for confirmation:
+
+```
+narwhal://new?prompt=Find%20why%20the%20import%20is%20slow
+narwhal://start?sandbox=web&prompt=Find%20why%20the%20import%20is%20slow
+```
+
+and as AppleScript / Shortcuts actions: New Session, Start Session, Open Sandbox, List Sandboxes, Open Project, List Projects.
+
+---
+
+## ✅ Checkpoint
+
+- [ ] The `narwhal` command is installed and on your `PATH`
+- [ ] `narwhal sandboxes` lists your sandboxes
+- [ ] `narwhal start` starts a session in a running sandbox

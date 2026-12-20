@@ -146,6 +146,13 @@ nav:
       - Lifecycle & Expiration: cloud-sandbox/lifecycle.md
       - Files, Ports & SSH: cloud-sandbox/files-ports-ssh.md
       - Environment Files: cloud-sandbox/environment-files.md
+    - Project Narwhal:
+      - Overview: narwhal/overview.md
+      - Install & Set Up: narwhal/install.md
+      - Your First Session: narwhal/first-session.md
+      - Sandboxes as Code (sbxenv): narwhal/sbxenv.md
+      - Drive Narwhal from Terminal: narwhal/terminal.md
+      - Going Further: narwhal/going-further.md
     - AI Governance:
       - Setup: ai-governance/setup.md
       - Why AI Governance: ai-governance/introduction.md

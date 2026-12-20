@@ -3,7 +3,7 @@
   "page": 2,
   "text": "docker build -t catalog-service:dhi --sbom=true --provenance=mode=max .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -48,42 +48,42 @@
   "page": 2,
   "text": "docker run --rm catalog-service:dhi sh",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "docker run --rm catalog-service:slim sh -c \"echo 'shell available - attack surface'\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "docker scout attest list <DHI_PREFIX>node:24-debian13",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "docker scout attest get <DHI_PREFIX>node:24-debian13 \\\n    --predicate-type https://spdx.dev/Document",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "docker buildx imagetools inspect <DHI_PREFIX>node:24-debian13 \\\n    --format '{{json .Provenance}}' | head -80",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "docker trust inspect --pretty <DHI_PREFIX>node:24-debian13",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -102,35 +102,35 @@
   "page": 3,
   "text": "docker scout attest get \\\n    --predicate-type https://docker.com/dhi/stig/v0.1 \\\n    --predicate \\\n    <DHI_PREFIX>node:24-debian13-fips",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "docker scout attest list catalog-service:dhi",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "docker scout vex get catalog-service:dhi --output vex.json",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "grype catalog-service:dhi --vex vex.json",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "trivy image --vex vex.json catalog-service:dhi",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  }
 ]

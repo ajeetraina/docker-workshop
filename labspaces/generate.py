@@ -44,7 +44,7 @@ VARIABLES = {
     "DHI_PREFIX": "Your DHI prefix: dhi.io/ for the free tier, or your-org/dhi- for a paid plan with dhi-node mirrored",
 }
 
-SIM_NOTICE = re.compile(r"> \[!IMPORTANT\]\n> \*\*This is the simulated version of the .*?\n\n", re.S)
+SIM_NOTICE = re.compile(r"> \[!IMPORTANT\]\n> \*\*(?:This is the simulated version of the|This lab follows the) .*?\n\n", re.S)
 
 
 def repo_name(track_id):

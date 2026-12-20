@@ -1,16 +1,30 @@
 [
  {
   "page": 2,
-  "text": "sbx version",
+  "text": "brew install docker/tap/sbx",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "==> Fetching downloads for: docker/tap/sbx",
+   "✔︎ Cask sbx (0.57.0)",
+   "==> Installing Cask sbx",
+   "==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'",
+   "==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'",
+   "==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'",
+   "==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'",
+   "🍺  sbx was successfully installed!"
   ]
  },
  {
   "page": 2,
-  "text": "# macOS\nbrew install docker/tap/sbx\n\n# Linux\ncurl -fsSL https://get.docker.com | sudo REPO_ONLY=1 sh\nsudo apt-get install docker-sbx\nsudo usermod -aG kvm $USER\nnewgrp kvm",
+  "text": "curl -fsSL https://get.docker.com | sudo REPO_ONLY=1 sh\nsudo apt-get install docker-sbx\nsudo usermod -aG kvm $USER\nnewgrp kvm",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx version",
+  "output": [
+   "sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)"
   ]
  },
  {
@@ -33,84 +47,84 @@
   "page": 2,
   "text": "export OPENAI_API_KEY=sk-proj-...    # your real key, set in your own shell",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "env:OPENAI_API_KEY = \"sk-proj-...\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "echo \"$OPENAI_API_KEY\" | sbx secret set -g openai",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "export ANTHROPIC_API_KEY=sk-ant-...    # your real key, set in your own shell",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "env:ANTHROPIC_API_KEY = \"sk-ant-...\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "echo \"$ANTHROPIC_API_KEY\" | sbx secret set -g anthropic",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "export GOOGLE_API_KEY=AIza...    # your real key, set in your own shell",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "env:GEMINI_API_KEY = \"AIza...\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "echo \"$GOOGLE_API_KEY\" | sbx secret set -g google",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "sbx secret ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "git clone https://github.com/dockersamples/sbx-quickstart ~/sbx-lab\ncd ~/sbx-lab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "cd ~/sbx-lab\nsbx create <agent> .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -125,7 +139,7 @@
   "page": 2,
   "text": "sbx run sbxlab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -149,287 +163,287 @@
   "page": 3,
   "text": "sbx policy allow network <db-host>:5432",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "# One-time, elevated, per machine\nEnable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All -NoRestart\n# Then, as the developer (no admin):\nwinget install -h Docker.sbx",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "winget install -h Docker.sbx",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "sbx login",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "sbx secret set anthropic",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "$env:ANTHROPIC_API_KEY = \"...\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "sbx policy",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "sudo usermod -aG kvm $USER\nnewgrp kvm",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 6,
   "text": "# Current directory becomes the primary read-write workspace\nsbx run opencode\n\n# Attach an explicit path instead\nsbx run opencode ~/my-project\n\n# A mountless sandbox: no host workspace at all (scratch space inside the VM)\nsbx create --name scratch opencode",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 6,
   "text": "sbx run opencode ~/project-a ~/shared-libs:ro ~/docs:ro",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 6,
   "text": "sbx run --clone opencode ~/my-project",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 6,
   "text": "sbx run --name my-sandbox",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 6,
   "text": "sbx run opencode --name feature ~/my-project\nsbx run opencode --name spike   ~/my-project",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "sbx run opencode   # start with the opencode agent\nsbx run claude      # start with Claude Code\nsbx run shell       # no agent at all — a bare Linux shell you drive manually",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "sbx run me/my-agent-kit:latest --kit me/my-mixin:latest",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "DOCKER_SANDBOXES_DOCKER_SIZE=30g sbx create ...",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "sbx template save my-sandbox my-template:v1   # snapshot a running sandbox\nsbx run -t my-template:v1 opencode             # start a new sandbox from it\nsbx template ls                                 # list saved templates\nsbx template rm my-template:v1                  # delete one",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "# Inside your sandbox, Compose behaves normally\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f app",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "# One-off: create a sandbox with a 30 GB Docker volume\nDOCKER_SANDBOXES_DOCKER_SIZE=30g sbx create opencode ~/my-project\n\n# Persistent default for every new sandbox\nsbx settings set sandbox.disk.dockerVolume 30g",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "# Publish at creation time\nsbx run --publish 8080:3000 opencode ~/my-project\n\n# Publish on an existing sandbox\nsbx ports my-sandbox --publish 8080:3000\n\n# List current published ports\nsbx ports my-sandbox\n\n# Stop publishing a port\nsbx ports my-sandbox --unpublish 8080:3000",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "# Allow outbound to the shared DB server\nsbx policy allow network 10.0.0.5:5432",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "# On the server (not in a sandbox)\nPOSTGRES_PASSWORD=<strong-secret> docker compose -f shared-db.compose.yaml up -d",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "sbx policy allow network localhost:11434\n# Then from inside the sandbox: http://host.docker.internal:11434",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "# Deliver the credential without writing it to disk in the sandbox\nsbx secret set DB_PASSWORD",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 9,
   "text": "sbx policy ls\nsbx policy allow network registry.npmjs.org\nsbx policy allow network api.anthropic.com\nsbx policy allow network github.com:443\nsbx policy allow network 10.0.0.5:5432   # the on-prem shared DB\nsbx policy deny  network example.com\nsbx policy rm    network example.com",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 9,
   "text": "sbx policy allow network localhost:11434\n# then, from inside the sandbox:\ncurl http://host.docker.internal:11434",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 9,
   "text": "sbx policy allow network <server>:5432",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 9,
   "text": "#!/usr/bin/env sh\n# Usage: sh allowlist.sh <db-host>\nset -eu\nDB_HOST=\"${1:?usage: sh allowlist.sh <db-host>}\"\n# Shared database on the on-prem Linux server\nsbx policy allow network \"${DB_HOST}:5432\"\n# Model provider (keep only the one(s) you use)\nsbx policy allow network api.anthropic.com\nsbx policy allow network api.x.ai\nsbx policy allow network opencode.ai:443\n# Package registries / source control\nsbx policy allow network registry.npmjs.org\nsbx policy allow network pypi.org\nsbx policy allow network files.pythonhosted.org\nsbx policy allow network proxy.golang.org\nsbx policy allow network crates.io\nsbx policy allow network github.com:443\necho \"--- active rules ---\"\nsbx policy ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 9,
   "text": "sbx settings set proxy http://proxy.corp:3128\nsbx settings set no_proxy \"registry.internal,10.0.0.0/8\"\nsbx daemon restart",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 10,
   "text": "# Leave this alone; setting it to 0 turns caching OFF\nDOCKER_SANDBOXES_ENABLE_VIRTIOFS_CACHE=0",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 10,
   "text": "# Run inside the sandbox, then compare against the same commands natively\ntime npm ci\ntime npm run build\ntime npm test",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 12,
   "text": "POSTGRES_PASSWORD=<strong-secret> docker compose -f shared-db.compose.yaml up -d",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 12,
   "text": "sbx env plan   # preview what will be created\nsbx env run    # create the sandbox and attach",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 12,
   "text": "sh allowlist.sh 10.0.0.5\nsbx policy ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 12,
   "text": "# Lifecycle\nsbx run opencode ~/my-project\nsbx run --name feature opencode ~/proj\nsbx run --name feature\nsbx create --name scratch opencode\nsbx ls\nsbx stop my-sandbox\nsbx rm my-sandbox\nsbx prune --dry-run\n\n# Shell inside a sandbox\nsbx exec -it my-sandbox bash\n\n# Ports\nsbx ports my-sandbox --publish 8080:3000\nsbx ports my-sandbox\n\n# Files\nsbx cp ./config.json my-sandbox:/home/agent/workspace/\nsbx cp my-sandbox:/home/agent/workspace/out.log ./\n\n# Environments\nsbx env plan | run | create | exec | rm\n\n# Templates\nsbx template save my-sandbox my-template:v1\nsbx run -t my-template:v1 opencode\n\n# Settings\nsbx settings list\nsbx settings set sandbox.disk.dockerVolume 30g\nsbx daemon restart",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 12,
   "text": "lsmod | grep kvm\nsudo usermod -aG kvm alice",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 12,
   "text": "ssh alice@dev-server\nsbx login\ncd ~/projects/my-app\nsbx policy allow network localhost:5432   # DB lives on this same host\nsbx run opencode",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 12,
   "text": "sbx stop my-sandbox\nsbx rm my-sandbox\nsbx prune --dry-run    # show what would be removed\nsbx prune              # actually remove it\nsbx template ls && sbx template rm <name>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 12,
   "text": "OLLAMA_HOST=0.0.0.0 ollama serve\nsbx policy allow network localhost:11434",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 14,
   "text": "sbx run sbxlab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -444,70 +458,70 @@
   "page": 14,
   "text": "sbx",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 15,
   "text": "sbx login    # skip if already signed in",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 15,
   "text": "sbx setup ssh",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 15,
   "text": "sbx setup ssh --alias \"*.mysbx\"\n# then connect with:  ssh sbxlab.mysbx",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 15,
   "text": "mkdir -p ~/workdemo && cd ~/workdemo\nsbx run --name sbxlab codex .\nssh sbxlab.sbx",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 15,
   "text": "hostname          # the sandbox, not your Mac\nwhoami            # the sandbox user, not your host user\npwd               # your mounted workspace\nls ~              # only the workspace - no host home dir\ncat ~/.ssh/id_rsa 2>&1   # No such file or directory - your keys aren't here",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 15,
   "text": "ssh sbxlab.sbx -- echo hello\nssh sbxlab.sbx -- 'cd backend && pytest tests/ -q'\nssh sbxlab.sbx -- git -C ~/sbx-lab status",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 15,
   "text": "# Pull a build artifact out of the sandbox\nscp sbxlab.sbx:/home/agent/out/report.html ./report.html\n\n# Sync a directory into the sandbox\nrsync -av ./fixtures/ sbxlab.sbx:/home/agent/fixtures/",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 15,
   "text": "sbx cp ./config.json sbxlab:/home/agent/\nsbx cp sbxlab:/home/agent/output.log ./",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 15,
   "text": "# Publish sandbox port 8080 to an ephemeral host port\nsbx ports sbxlab --publish 8080\n\n# Or pin a specific host port\nsbx ports sbxlab --publish 3000:8080\n\n# List what's published\nsbx ports sbxlab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -587,35 +601,35 @@
   "page": 16,
   "text": "cat ~/.aws/credentials    # still here\ncat ~/.ssh/id_rsa         # still here\nls -la ~/                 # unchanged\ndocker ps                 # your host containers - sbxlab never appears\nsbx ls                    # sbxlab appears here instead",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "cd ~/sbx-lab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "sbx run sbxlab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "exit",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "ls -la .git/hooks/",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -638,77 +652,77 @@
   "page": 17,
   "text": "rm .git/hooks/pre-commit",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "find .git/hooks -type f ! -name \"*.sample\" -delete",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "sbx run sbxlab --branch=agent-experiment",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "exit",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "cd ~/sbx-lab\ngit diff main..agent-experiment",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "ls -la ~/sbxlab-worktrees/agent-experiment/.git/hooks/",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "git merge agent-experiment",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 17,
   "text": "git branch -D agent-experiment",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 18,
   "text": "echo \"$OPENAI_API_KEY\" | sbx secret set -g openai",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 18,
   "text": "echo \"$ANTHROPIC_API_KEY\" | sbx secret set -g anthropic",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 18,
   "text": "echo \"$GOOGLE_API_KEY\" | sbx secret set -g google",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -724,161 +738,161 @@
   "page": 18,
   "text": "echo $OPENAI_API_KEY\nprintenv | grep -i openai\nprintenv | grep -i api_key",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 18,
   "text": "echo $ANTHROPIC_API_KEY\necho $CLAUDE_API_KEY\nprintenv | grep -i anthropic\nprintenv | grep -i api_key",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 18,
   "text": "echo $GOOGLE_API_KEY\necho $GEMINI_API_KEY\nprintenv | grep -i google\nprintenv | grep -i gemini\nprintenv | grep -i api_key",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 18,
   "text": "# On host - not inside the sandbox\necho \"$(gh auth token)\" | sbx secret set -g github",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 18,
   "text": "sbx secret set sbxlab <secret-name>   # scoped to sbxlab only",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "brew install --cask 1password-cli",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "# After adding the 1Password apt repo\nsudo apt install 1password-cli",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "winget install AgileBits.1Password.CLI",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "op --version",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "eval $(op signin)",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "op whoami",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "# List your vaults\nop vault list\n\n# List items in a vault\nop item list --vault Employee\n\n# Inspect an item to find the field name (don't assume \"token\")\nop item get \"OpenAI API Key\" --vault Employee",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "set -o pipefail\nop read \"op://Employee/OpenAI/credential\" | sbx secret set -g openai",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "sbx secret rm -g openai\nop read \"op://Employee/OpenAI/credential\" | sbx secret set -g openai",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "sbx secret ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "OPENAI_API_KEY=\"op://Employee/OpenAI/credential\" op run -- sbx run codex\nANTHROPIC_API_KEY=\"op://Employee/Anthropic/credential\" op run -- sbx run claude",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "op run --env-file=.sbx-secrets.env -- sbx run claude",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "sbx run --name op-test shell -d\nsbx exec op-test -- bash -lc 'echo \"OPENAI_API_KEY=$OPENAI_API_KEY\"'\nsbx rm op-test",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "cp ~/.config/sbx/credentials.yaml ~/.config/sbx/credentials.yaml.bak",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 19,
   "text": "sbx run --name inj-test shell -d\nsbx exec inj-test -- bash -lc \\\n  'curl -s -o /dev/null -w \"%{http_code}\\n\" https://api.openai.com/v1/models \\\n   -H \"Authorization: Bearer $OPENAI_API_KEY\"'\nsbx rm inj-test",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 20,
   "text": "sbx policy ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 20,
   "text": "sbx run sbxlab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 20,
   "text": "sbx policy deny network pypi.org",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -892,35 +906,35 @@
   "page": 20,
   "text": "sbx stop sbxlab\nsbx run sbxlab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 20,
   "text": "sbx policy ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 20,
   "text": "sbx policy rm network --id <uuid-from-policy-ls>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 20,
   "text": "sbx policy ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 20,
   "text": "sbx stop sbxlab\nsbx run sbxlab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -935,147 +949,147 @@
   "page": 20,
   "text": "sbx policy allow network localhost:11434",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 21,
   "text": "sbx run sbxlab --branch=fix-bugs",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 21,
   "text": "cd ~/sbx-lab\n\n# See the worktree\nls .sbx/\n\n# See all worktrees\ngit worktree list\n\n# Watch commits appear in real time\ngit log --oneline fix-bugs",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 21,
   "text": "# See the full diff\ngit diff main..fix-bugs\n\n# Or just the changed files\ngit diff main..fix-bugs --name-only",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 21,
   "text": "git push origin fix-bugs\n\ngh pr create \\\n  --head fix-bugs \\\n  --title \"Fix: pagination offset bug\" \\\n  --body \"Fixes off-by-one error in list_issues() pagination\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 21,
   "text": "sbx run sbxlab --branch auto",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 21,
   "text": "ls .sbx/\n# sbxlab-worktrees/\n#   fix-bugs/    ← the agent worked here",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 21,
   "text": "sbx rm sbxlab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 22,
   "text": "cd ~/sbx-lab\nsbx run sbxlab --branch=add-search -- \"$(cat prompts/implement-search.txt)\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 22,
   "text": "cd ~/sbx-lab\nsbx run sbxlab --branch=add-notif -- \"$(cat prompts/implement-notifications.txt)\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 22,
   "text": "cd ~/sbx-lab\n\n# Watch commits appear on each branch\nwatch -n 2 'git log --oneline add-search | head -5; echo \"---\"; git log --oneline add-notif | head -5'",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 22,
   "text": "sbx policy log sbxlab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 22,
   "text": "# Review search implementation\ngit diff main..add-search\ngit diff main..add-search --stat\n\n# Review notifications implementation\ngit diff main..add-notif\ngit diff main..add-notif --stat",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 22,
   "text": "git push origin add-search\ngh pr create --head add-search \\\n  --title \"Implement issue search\" \\\n  --body \"Implements GET /issues/search endpoint\"\n\ngit push origin add-notif\ngh pr create --head add-notif \\\n  --title \"Implement status change notifications\" \\\n  --body \"Implements email notifications on status changes\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 22,
   "text": "git worktree remove .sbx/sbxlab-worktrees/add-search\ngit worktree remove .sbx/sbxlab-worktrees/add-notif\ngit branch -d add-search add-notif",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "docker model ls\ncurl -s http://localhost:12434/engines/llama.cpp/v1/models | head -20",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "docker model pull ai/smollm2:360M-Q4_K_M",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "docker model pull ai/qwen3:8B-Q4_K_M",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "mkdir -p /tmp/dmr-test && cd /tmp/dmr-test\nsbx create --name dmr-test shell .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "sbx policy allow network localhost:12434",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "sbx policy ls | grep localhost",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -1089,70 +1103,70 @@
   "page": 23,
   "text": "hostname\ncat /etc/os-release | head -2",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "curl -s http://host.docker.internal:12434/engines/llama.cpp/v1/models | head -30",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "curl -s http://host.docker.internal:12434/engines/llama.cpp/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": \"ai/smollm2:360M-Q4_K_M\",\n    \"messages\": [{\"role\":\"user\",\"content\":\"Reply with exactly: sbx to DMR works\"}],\n    \"max_tokens\": 20\n  }'",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "cat > test_local.py <<'EOF'\nfrom openai import OpenAI\n\nclient = OpenAI(\n    base_url=\"http://host.docker.internal:12434/engines/llama.cpp/v1\",\n    api_key=\"not-needed\"\n)\n\nresp = client.chat.completions.create(\n    model=\"ai/qwen3:8B-Q4_K_M\",\n    messages=[{\n        \"role\": \"user\",\n        \"content\": \"Write a Python function that reads a CSV and counts rows.\"\n    }]\n)\nprint(resp.choices[0].message.content)\nEOF",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "pip install --break-system-packages openai\npython3 test_local.py",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "sbx stop dmr-test\nsbx rm dmr-test",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "cd /tmp/dmr-test\nsbx create --name dmr-codex codex .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "export OPENAI_BASE_URL=http://host.docker.internal:12434/engines/llama.cpp/v1\nexport OPENAI_API_KEY=not-needed\ncodex \"write a Python script that prints the first 10 Fibonacci numbers\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 23,
   "text": "sbx policy log dmr-codex",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 24,
   "text": "mkdir -p ~/.claude/skills/devboard-triage\ncat > ~/.claude/skills/devboard-triage/SKILL.md <<'EOF'\n---\nname: devboard-triage\ndescription: Triage DevBoard issues. Use when asked to label, prioritize, or summarize bugs in the DevBoard FastAPI + Next.js issue tracker.\n---\n\n# DevBoard Triage\n\nWhen triaging a DevBoard issue:\n\n1. Read the issue title and body.\n2. Assign a **severity**: `critical`, `high`, `medium`, or `low`.\n3. Assign a **component**: `api`, `web`, `db`, or `infra`.\n4. Suggest the smallest reproduction step.\n5. Output a one-line summary in the form:\n   `[severity][component] <short summary>`\n\nPrefer `critical` for data loss, auth bypass, or crashes on startup.\nEOF",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -1168,7 +1182,7 @@
   "page": 24,
   "text": "sbx skills import",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -1183,7 +1197,7 @@
   "page": 24,
   "text": "cd ~/sbx-lab\nsbx run sbxlab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -1197,14 +1211,14 @@
   "page": 24,
   "text": "sbx create --no-share-skills --name cleanroom codex .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 24,
   "text": "sbx exec cleanroom ls ~/.agents/skills\n# ls: cannot access '/home/agent/.agents/skills': No such file or directory",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -1250,7 +1264,7 @@
   "page": 25,
   "text": "# The workspace mount is your directory, at the same absolute path\nsbx env exec -- sh -c 'pwd; ls -la'",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -1266,14 +1280,14 @@
   "page": 25,
   "text": "sbx env create .sbxenv.yaml .sbxenv.local.yaml\nsbx env exec .sbxenv.yaml .sbxenv.local.yaml -- \\\n  sh -c 'echo \"APP_ENV=$APP_ENV\"; echo \"EXTRA=$EXTRA\"; echo \"GREETING=$GREETING\"'",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 25,
   "text": "APP_ENV=production-override    # overridden by the local file\nEXTRA=added-by-override        # added by the local file\nGREETING=hello from sbxenv     # preserved from the base file",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -1287,184 +1301,191 @@
  },
  {
   "page": 26,
-  "text": "sbx version",
+  "text": "brew install docker/tap/sbx        # macOS\n# winget install -h Docker.sbx     # Windows",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "==> Fetching downloads for: docker/tap/sbx",
+   "✔︎ Cask sbx (0.57.0)",
+   "==> Installing Cask sbx",
+   "==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'",
+   "==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'",
+   "==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'",
+   "==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'",
+   "🍺  sbx was successfully installed!"
   ]
  },
  {
   "page": 26,
-  "text": "brew install docker/tap/sbx        # macOS\n# winget install -h Docker.sbx     # Windows",
+  "text": "sbx version",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)"
   ]
  },
  {
   "page": 26,
   "text": "sbx login",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 26,
   "text": "sbx secret set -g anthropic     # paste the key when prompted\nsbx secret ls                   # confirm it's stored",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 26,
   "text": "sbx create claude ~/laptop-to-cloud-demo --name laptop-to-cloud-demo\nsbx ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 26,
   "text": "sbx exec laptop-to-cloud-demo bash -lc 'python3 worker.py'",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 26,
   "text": "sbx exec laptop-to-cloud-demo bash -lc 'cp worker.py /home/agent/worker.py'",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 26,
   "text": "sbx move laptop-to-cloud-demo --to cloud --name laptop-to-cloud-demo --ttl 30m --force",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 26,
   "text": "sbx --cloud exec laptop-to-cloud-demo bash -lc 'python3 /home/agent/worker.py --full'",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 26,
   "text": "sbx --cloud ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 26,
   "text": "sbx cp laptop-to-cloud-demo:/home/agent/result.txt .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 26,
   "text": "sbx --cloud rm laptop-to-cloud-demo -f\nsbx --cloud template rm tmpl_001m3zsqt39yxnwtwr8ksx3qxka --force",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 27,
   "text": "# Lifecycle\nsbx create --name=X <agent> .        # create sandbox with your chosen agent\nsbx run X                              # attach to sandbox\nsbx run X --branch=NAME                # branch mode\nsbx ls                                 # list sandboxes\nsbx stop X / sbx rm X                  # pause / delete\n\n# Inspection\nsbx exec -it X bash                    # shell inside sandbox\nsbx ports X --publish H:S              # port forwarding\n\n# Network policy\nsbx policy ls                          # show rules\nsbx policy log X                       # live connection log\nsbx policy allow network DOMAIN        # allow a domain\nsbx policy deny network DOMAIN         # block a domain\nsbx policy reset                       # choose new default policy\n\n# Secrets\nsbx secret set -g SERVICE              # store globally\nsbx secret ls                          # list secrets",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "git clone https://github.com/dockersamples/sbx-quickstart ~/sbx-lab\ncd ~/sbx-lab",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "docker compose up --build -d",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "docker compose ps",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "curl -s \"http://localhost:8000/projects/1/issues?page=1&page_size=2\" | jq '.[] | .id'",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "docker compose exec backend pytest tests/test_issues.py::test_pagination_first_page -v",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "sbx run sbxlab --branch fix/pagination",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "sbx ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "cd ~/sbx-lab-sbxlab-fix-pagination\ngit diff",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "cd ~/sbx-lab\ngit status   # clean",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "sbx\n# press Tab to switch to Network",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "# Re-run the test on the host to double-check\ndocker compose exec backend pytest tests/test_issues.py -v",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "cd ~/sbx-lab\ngit merge sbxlab/fix-pagination\ngit branch -d sbxlab/fix-pagination",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 28,
   "text": "sbx stop sbxlab\ndocker compose down",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  }
 ]

@@ -1,0 +1,6 @@
+# Docker Sandboxes Labspaces that passed test_host.py and the UI check. Written by publish.sh.
+published:
+- id: docker-sandboxes-101
+  repo: ajeetraina/labspace-docker-sandboxes-101
+- id: docker-sandboxes-201
+  repo: ajeetraina/labspace-docker-sandboxes-201

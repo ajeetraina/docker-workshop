@@ -14,6 +14,54 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 tracks = {t["id"]: t for t in yaml.safe_load(open(os.path.join(ROOT, "simspace", "tracks.yaml")))["tracks"]}
 published = (yaml.safe_load(open(os.path.join(ROOT, "labspaces", "published.yaml"))) or {}).get("published", [])
 
+SBX = os.path.join(ROOT, "labspaces", "sbx")
+sbx_published = (yaml.safe_load(open(os.path.join(SBX, "published.yaml"))) or {}).get("published", []) \
+    if os.path.exists(os.path.join(SBX, "published.yaml")) else []
+
+
+def sbx_section():
+    """The Docker Sandboxes 101/201/301 path: listed only after labspaces/sbx/publish.sh
+    recorded a passing HOST-TEST-REPORT.md. Card text comes from each labspace.yaml."""
+    if not sbx_published:
+        return []
+    sec = [
+        "## 🧪 Docker Sandboxes: 101 → 201 → 301",
+        "",
+        "A learning path for [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`), which run",
+        "each AI agent in its own **microVM**. A microVM can't nest inside a container, so in these",
+        "Labspaces the terminal tabs are **a real terminal on your machine** (via `ttyd`, listening",
+        "on 127.0.0.1 only) and every `sbx` command runs there.",
+        "",
+        "**You need:** Docker Desktop, the `sbx` CLI (signed in), and `ttyd` — on macOS:",
+        "`brew install docker/tap/sbx ttyd`. Start a Labspace with its commands, open",
+        "[http://localhost:3030](http://localhost:3030), and press **Ctrl+C** to stop it.",
+        "",
+        '<div class="grid cards" markdown>',
+        "",
+    ]
+    for p in sbx_published:
+        spec = yaml.safe_load(open(os.path.join(SBX, p["id"], "labspace", "labspace.yaml")))
+        desc = " ".join(spec["description"].split())
+        name = p["repo"].split("/")[1]
+        sec += [
+            f"-   __{spec['title']}__",
+            "",
+            "    ---",
+            "",
+            f"    {desc}",
+            "",
+            "    ```bash",
+            f"    git clone https://github.com/{p['repo']}",
+            f"    cd {name} && bash start-labspace.sh",
+            "    ```",
+            "",
+            f"    [Source](https://github.com/{p['repo']}) · "
+            f"[Test report](https://github.com/{p['repo']}/blob/main/HOST-TEST-REPORT.md)",
+            "",
+        ]
+    return sec + ["</div>", ""]
+
+
 out = [
     "---",
     "title: Labspaces",
@@ -25,9 +73,14 @@ out = [
     "",
     "# 🛠️ Labspaces",
     "",
-    "Real, hands-on Docker Workshop labs that run on **your own machine** (Mac, Windows or Linux).",
-    "Each Labspace opens the workshop instructions next to VS Code with a real terminal in your",
-    "browser, and every command runs for real against your Docker.",
+    "Real, hands-on Docker Workshop labs that run on **your own machine**. Each Labspace opens the",
+    "instructions in your browser next to a real terminal, and every command runs for real.",
+    "",
+] + sbx_section() + [
+    "## Docker Workshop Labspaces",
+    "",
+    "Each of these opens the workshop instructions next to VS Code with a real terminal in your",
+    "browser (Mac, Windows or Linux), and every command runs for real against your Docker.",
     "",
     "**You need:** Docker Desktop (or Docker Engine with Compose v2.39+). To start a Labspace, run its",
     "command, then open [http://localhost:3030](http://localhost:3030). Stop it with",
@@ -61,4 +114,4 @@ if not published:
     out.insert(-2, "_No Labspaces are published yet._\n")
 os.makedirs(os.path.join(ROOT, "docs", "labspace"), exist_ok=True)
 open(os.path.join(ROOT, "docs", "labspace", "index.md"), "w").write("\n".join(out))
-print(f"docs/labspace/index.md: {len(published)} Labspace(s)")
+print(f"docs/labspace/index.md: {len(published)} Labspace(s) + {len(sbx_published)} Docker Sandboxes Labspace(s)")

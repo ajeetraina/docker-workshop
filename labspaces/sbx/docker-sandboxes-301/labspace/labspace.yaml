@@ -1,0 +1,32 @@
+title: Docker Sandboxes 301 — Cloud & the Agentic Platform
+description: |
+  Take the same sandbox off your laptop. Move a sandbox to Docker's cloud, bring
+  up a Codex agent in a cloud sandbox, enforce network policy at the edge with
+  deny rules, give the agent tools with MCP, reproduce it all from one
+  sbxenv.yaml, and see where sandboxes sit in the Docker Agentic Platform.
+
+# The terminal tabs are a real terminal on your machine (ttyd, started by
+# start-labspace.sh), because sbx's microVMs can't run inside a container.
+services:
+  - title: Terminal 1
+    id: term1
+    url: http://localhost:8085
+    icon: terminal
+  - title: Terminal 2
+    id: term2
+    url: http://localhost:8085
+    icon: terminal
+
+sections:
+  - title: From laptop to cloud
+    contentPath: 00-laptop-to-cloud.md
+  - title: Bring up an agent in the cloud
+    contentPath: 01-bring-up-in-the-cloud.md
+  - title: Network policy, enforced at the edge
+    contentPath: 02-network-policy.md
+  - title: Give the agent tools with MCP
+    contentPath: 03-mcp-tools.md
+  - title: Declarative, reproducible environments
+    contentPath: 04-declarative-environments.md
+  - title: The Docker Agentic Platform & clean up
+    contentPath: 05-agentic-platform.md

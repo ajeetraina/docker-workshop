@@ -3,13 +3,13 @@ version: "2.0"
 metadata:
   id: "agentic-compose"
   title: "Agentic Compose"
-  summary: "Simulated walkthrough of the Agentic Compose Labspace track."
+  summary: "Walkthrough of the Agentic Compose Labspace track."
 state:
   page: 0
 defaults:
   unmatched:
     stderr:
-      - "simspace: this command isn't part of this simulated lab."
+      - "simspace: this command isn't part of this lab."
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
@@ -174,7 +174,7 @@ scenarios:
         - "cerebras_config.py"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
   - id: "c69"
@@ -320,7 +320,7 @@ scenarios:
         --gt: "30"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c52"
@@ -398,7 +398,7 @@ scenarios:
         - "optimize_local_agent.py"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c43"
@@ -478,7 +478,7 @@ scenarios:
         --build: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c183"
@@ -526,7 +526,7 @@ scenarios:
         "--d\n\n#": "Run"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c39"
@@ -567,7 +567,7 @@ scenarios:
         --sh: "/app/models/*"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c109"
@@ -607,7 +607,7 @@ scenarios:
         --d: "{\"message\":\"Hello\",\"conversation_id\":\"test\"}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
     completes: "page-06"
@@ -643,7 +643,7 @@ scenarios:
         - "ai/llama3.2:1B-Q8_0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c102"
@@ -678,7 +678,7 @@ scenarios:
         --h: "/app/models\n\n#"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c106"
@@ -712,7 +712,7 @@ scenarios:
         --c: "from transformers import AutoTokenizer, AutoModelForCausalLM; AutoTokenizer.from_pretrained('microsoft/DialoGPT-small'); AutoModelForCausalLM.from_pretrained('microsoft/DialoGPT-small')"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c35"
@@ -746,7 +746,7 @@ scenarios:
           #"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c11"
@@ -780,7 +780,7 @@ scenarios:
         --la: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c199"
@@ -808,7 +808,7 @@ scenarios:
         --f: "agent-service"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c195"
@@ -842,7 +842,7 @@ scenarios:
           #"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c1"
@@ -872,7 +872,7 @@ scenarios:
         "--version\n\n#": "Check"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c19"
@@ -899,7 +899,7 @@ scenarios:
         - "agents/requirements.txt"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c27"
@@ -925,7 +925,7 @@ scenarios:
         --build: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c215"
@@ -948,7 +948,7 @@ scenarios:
         --f: "agents"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c123"
@@ -971,7 +971,7 @@ scenarios:
         --i: "cerebras\\|api\\|routing"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
   - id: "c213"
@@ -995,7 +995,7 @@ scenarios:
         --f: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c179"
@@ -1021,7 +1021,7 @@ scenarios:
         --build: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c32"
@@ -1043,7 +1043,7 @@ scenarios:
         --s: "http://localhost:8000/health"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
     completes: "page-05"
@@ -1066,7 +1066,7 @@ scenarios:
         - "import-products"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
     completes: "page-08"
@@ -1088,7 +1088,7 @@ scenarios:
         - "hf.co/menlo/jan-nano-gguf:q4_k_m"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
     completes: "page-04"
@@ -1108,7 +1108,7 @@ scenarios:
         --d: "{\"username\": \"microsoft\", \"agent\": \"hackathon_recommender\"}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
     completes: "page-09"
@@ -1129,7 +1129,7 @@ scenarios:
         - "ai/llama3.2:1B-Q8_0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c110"
@@ -1146,7 +1146,7 @@ scenarios:
         --d: "{\"message\":\"Hello\",\"conversation_id\":\"test\"}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c185"
@@ -1163,7 +1163,7 @@ scenarios:
         - "8082"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c186"
@@ -1180,7 +1180,7 @@ scenarios:
         - "7777"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c187"
@@ -1197,7 +1197,7 @@ scenarios:
         - "3000"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c124"
@@ -1213,7 +1213,7 @@ scenarios:
         --i: "cerebras\\|api\\|routing"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
   - id: "c220"
@@ -1228,7 +1228,7 @@ scenarios:
         --build: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 10
     completes: "page-10"
@@ -1263,7 +1263,7 @@ scenarios:
         - "LOCAL_MODEL"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c103"
@@ -1279,7 +1279,7 @@ scenarios:
         --i: "model"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c222"
@@ -1293,7 +1293,7 @@ scenarios:
         --build: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 10
   - id: "c196"
@@ -1307,7 +1307,7 @@ scenarios:
         --d: "{\"message\": \"What are your most expensive electronics?\"}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c219"
@@ -1321,7 +1321,7 @@ scenarios:
         --d: "{\"username\": \"microsoft\", \"agent\": \"hackathon_recommender\"}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c184"
@@ -1337,7 +1337,7 @@ scenarios:
         --d: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c36"
@@ -1352,7 +1352,7 @@ scenarios:
         --c: "echo '127.0.0.1 api.cerebras.ai' >> /etc/hosts"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c37"
@@ -1367,7 +1367,7 @@ scenarios:
         --c: "sed -i '/api.cerebras.ai/d' /etc/hosts"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c41"
@@ -1382,7 +1382,7 @@ scenarios:
         --la: "/app/models/"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c42"
@@ -1397,7 +1397,7 @@ scenarios:
         --sh: "/app/models/*"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c104"
@@ -1412,7 +1412,7 @@ scenarios:
         --h: "/app/models"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c108"
@@ -1427,7 +1427,7 @@ scenarios:
         --c: "from transformers import AutoTokenizer, AutoModelForCausalLM; AutoTokenizer.from_pretrained('microsoft/DialoGPT-small'); AutoModelForCausalLM.from_pretrained('microsoft/DialoGPT-small')"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c23"
@@ -1441,7 +1441,7 @@ scenarios:
         - "agents/Dockerfile"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c25"
@@ -1455,7 +1455,7 @@ scenarios:
         - "up"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c54"
@@ -1469,7 +1469,7 @@ scenarios:
         - "optimize_local_agent.py"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c34"
@@ -1483,7 +1483,7 @@ scenarios:
         --s: "http://localhost:8000/health"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c45"
@@ -1496,7 +1496,7 @@ scenarios:
         - "EOF"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c53"
@@ -1509,7 +1509,7 @@ scenarios:
         - "EOF"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c70"
@@ -1522,7 +1522,7 @@ scenarios:
         - "EOF"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c111"
@@ -1535,7 +1535,7 @@ scenarios:
         - "EOF"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c127"
@@ -1548,7 +1548,7 @@ scenarios:
         - "EOF"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
   - id: "c192"
@@ -1561,7 +1561,7 @@ scenarios:
         - "Gateway"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c182"
@@ -1575,7 +1575,7 @@ scenarios:
         --build: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
   - id: "c202"
     when:
       command:
@@ -1586,7 +1586,7 @@ scenarios:
         --f: "chatbot-backend"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c203"
@@ -1599,7 +1599,7 @@ scenarios:
         --f: "agent-service"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c216"
@@ -1612,7 +1612,7 @@ scenarios:
         --f: "agents-ui"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c217"
@@ -1625,7 +1625,7 @@ scenarios:
         --f: "agents"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c7"
@@ -1637,7 +1637,7 @@ scenarios:
         - "ai/llama3.2:1B-Q8_0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
   - id: "c8"
     when:
       command:
@@ -1647,7 +1647,7 @@ scenarios:
         - "ai/mistral:7B-Q4_0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c9"
@@ -1659,7 +1659,7 @@ scenarios:
         - "hf.co/menlo/lucy-gguf:q8_0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c10"
@@ -1671,7 +1671,7 @@ scenarios:
         - "hf.co/menlo/jan-nano-gguf:q4_k_m"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c189"
@@ -1683,7 +1683,7 @@ scenarios:
         - "Backend"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c190"
@@ -1695,7 +1695,7 @@ scenarios:
         - "Chatbot"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c191"
@@ -1707,7 +1707,7 @@ scenarios:
         - "Agents"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c194"
@@ -1719,7 +1719,7 @@ scenarios:
         - "ai/llama3.2:1B-Q8_0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c201"
@@ -1731,7 +1731,7 @@ scenarios:
         - "ai/llama3.2:1B-Q8_0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c207"
@@ -1745,7 +1745,7 @@ scenarios:
         - "ai-agents-hackathon-recommender"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c28"
@@ -1758,7 +1758,7 @@ scenarios:
         --d: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c29"
@@ -1771,7 +1771,7 @@ scenarios:
         --build: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
   - id: "c214"
     when:
       command:
@@ -1782,7 +1782,7 @@ scenarios:
         --f: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c3"
@@ -1793,7 +1793,7 @@ scenarios:
         - "version"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c5"
@@ -1804,7 +1804,7 @@ scenarios:
         - "info"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c12"
@@ -1815,7 +1815,7 @@ scenarios:
         - "https://github.com/dockersamples/docker-cerebras-demo.git"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c15"
@@ -1832,7 +1832,7 @@ scenarios:
           CEREBRAS_CHAT_MODEL=qwen-3-235b-a22b-instruct-2507"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c26"
@@ -1843,7 +1843,7 @@ scenarios:
         - "up"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c31"
@@ -1867,7 +1867,7 @@ scenarios:
         - "down"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c46"
@@ -1878,7 +1878,7 @@ scenarios:
         - ".env"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c71"
@@ -1889,7 +1889,7 @@ scenarios:
         - "local_agent_optimization.sh"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c105"
@@ -1900,7 +1900,7 @@ scenarios:
         - "devduck-agent"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c180"
@@ -1911,7 +1911,7 @@ scenarios:
         - "https://github.com/ajeetraina/catalog-service-node-chatbot.git"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c193"
@@ -1922,7 +1922,7 @@ scenarios:
         - "ls"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c206"
@@ -1933,7 +1933,7 @@ scenarios:
         - "import-products"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c208"
@@ -1944,7 +1944,7 @@ scenarios:
         - "https://github.com/ajeetraina/ai-agents-hackathon-recommender"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c33"
@@ -1956,7 +1956,7 @@ scenarios:
         --no-stream: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c4"
@@ -1966,7 +1966,7 @@ scenarios:
         - "ps"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c13"
@@ -1976,7 +1976,7 @@ scenarios:
         - "docker-cerebras-demo"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c20"
@@ -1986,7 +1986,7 @@ scenarios:
         - "compose.yml"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c21"
@@ -1996,7 +1996,7 @@ scenarios:
         - "agents/main.py"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c22"
@@ -2006,7 +2006,7 @@ scenarios:
         - "agents/requirements.txt"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c24"
@@ -2016,7 +2016,7 @@ scenarios:
         - "agents/Dockerfile"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c38"
@@ -2026,7 +2026,7 @@ scenarios:
         - "local_agent_benchmark.py"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c107"
@@ -2036,7 +2036,7 @@ scenarios:
         - "LOCAL_MODEL_NAME=microsoft/DialoGPT-small"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c125"
@@ -2046,7 +2046,7 @@ scenarios:
         - "cerebras_comparison.py"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
   - id: "c128"
@@ -2056,7 +2056,7 @@ scenarios:
         - "cerebras_config.py"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
   - id: "c177"
@@ -2066,7 +2066,7 @@ scenarios:
         - "cerebras_monitor.py"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 7
     completes: "page-07"
@@ -2077,7 +2077,7 @@ scenarios:
         - "catalog-service-node-chatbot"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c197"
@@ -2087,7 +2087,7 @@ scenarios:
         - "http://localhost:8082/api/products/search?q=smartphone&maxPrice=800"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c198"
@@ -2097,7 +2097,7 @@ scenarios:
         - "http://localhost:8082/api/categories"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c200"
@@ -2107,7 +2107,7 @@ scenarios:
         - "stats"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c209"
@@ -2117,7 +2117,7 @@ scenarios:
         - "ai-agents-hackathon-recommender"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c210"
@@ -2129,7 +2129,7 @@ scenarios:
           github.personal_access_token=XXX"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c211"
@@ -2139,7 +2139,7 @@ scenarios:
         - ".mcp.env"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c221"
@@ -2149,7 +2149,7 @@ scenarios:
         - "compose-for-agents/a2a"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 10
   - id: "c2"
@@ -2160,7 +2160,7 @@ scenarios:
         --version: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c14"
@@ -2171,7 +2171,7 @@ scenarios:
         --la: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c16"
@@ -2180,7 +2180,7 @@ scenarios:
         - "CEREBRAS_API_KEY=your_cerebras_api_key"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c17"
@@ -2189,7 +2189,7 @@ scenarios:
         - "CEREBRAS_BASE_URL=https://api.cerebras.ai/v1"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c18"
@@ -2198,7 +2198,7 @@ scenarios:
         - "CEREBRAS_CHAT_MODEL=qwen-3-235b-a22b-instruct-2507"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c72"
@@ -2207,7 +2207,7 @@ scenarios:
         - "./local_agent_optimization.sh"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c205"
@@ -2216,7 +2216,7 @@ scenarios:
         - "./add-products.sh"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 8
   - id: "c212"
@@ -2225,7 +2225,7 @@ scenarios:
         - "github.personal_access_token=XXX"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 9
   - id: "c168"

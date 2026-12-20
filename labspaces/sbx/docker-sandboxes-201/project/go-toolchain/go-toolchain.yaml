@@ -1,0 +1,25 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Go toolchain
+description: Go from the official release archive, modules prepared per sandbox
+provides: ["go@1.27.1"]
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      install:
+        allow: [proxy.golang.org, sum.golang.org, storage.googleapis.com]
+      runtime:
+        allow: [proxy.golang.org, sum.golang.org, storage.googleapis.com]
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - command: |
+            set -eu
+            cd "$WORKSPACE_DIR"
+            [ -f go.mod ] || exit 0
+            HOME=/home/agent go mod download
+          user: "1000"
+          env: [WORKSPACE_DIR]
+          description: Download the workspace's Go modules

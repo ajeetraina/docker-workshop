@@ -48,20 +48,27 @@ Substitute `<your-org>` with your Docker Hub organization (where you have admin 
 
 Choose the platform you're running `sbx` on. Later sections use this to show you the right install commands and file paths.
 
-## Quick check
+## Install sbx
 
-Verify sbx is installed:
-
-```bash
-sbx version
-```
-
-If it's not installed, then run the install command for your platform:
+Run the install command for your platform:
 
 === "macOS"
 
     ```bash
     brew install docker/tap/sbx
+    ```
+
+    You should see output like this:
+
+    ```text
+    ==> Fetching downloads for: docker/tap/sbx
+    ✔︎ Cask sbx (0.57.0)
+    ==> Installing Cask sbx
+    ==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
+    ==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
+    ==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
+    ==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
+    🍺  sbx was successfully installed!
     ```
 
 === "Windows"
@@ -113,6 +120,20 @@ If it's not installed, then run the install command for your platform:
     ```bash
     sudo usermod -aG kvm $USER && newgrp kvm
     ```
+
+## Quick check
+
+Verify sbx is installed:
+
+```bash
+sbx version
+```
+
+You should see output like this:
+
+```text
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
+```
 
 Verify you're logged in to Docker:
 

@@ -8,8 +8,7 @@
       "description": "Core container concepts and a real-world sample app - inner vs outer loop, running Postgres, and the Product Catalog develop → test → build → secure flow.",
       "icon": "deployed_code",
       "tags": [
-        "Docker Fundamentals",
-        "Simulated"
+        "Docker Fundamentals"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -22,8 +21,7 @@
       "description": "This repo is a demo project that demonstrates all of Docker's services in a single project.",
       "icon": "storefront",
       "tags": [
-        "Docker Fundamentals",
-        "Simulated"
+        "Docker Fundamentals"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -36,8 +34,7 @@
       "description": "Deploy a real app to a live cluster and learn the building blocks hands-on - Pods, Deployments, Services, scaling, rolling updates, and Ingress.",
       "icon": "hub",
       "tags": [
-        "Docker Fundamentals",
-        "Simulated"
+        "Docker Fundamentals"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -50,8 +47,7 @@
       "description": "Build, run, and share AI agents with Docker's declarative multi-agent runtime - concepts, built-in tools, MCP/DMR/RAG integrations, and projects.",
       "icon": "smart_toy",
       "tags": [
-        "Docker & AI",
-        "Simulated"
+        "Docker & AI"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -64,8 +60,7 @@
       "description": "Run LLMs locally inside Docker - no cloud required, GPU-accelerated inference out of the box.",
       "icon": "rocket_launch",
       "tags": [
-        "Docker & AI",
-        "Simulated"
+        "Docker & AI"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -78,8 +73,7 @@
       "description": "Connect AI models to real tools and services via the Model Context Protocol, managed securely through Docker.",
       "icon": "power",
       "tags": [
-        "Docker & AI",
-        "Simulated"
+        "Docker & AI"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -92,8 +86,7 @@
       "description": "Multi-agent workflows orchestrated with Docker Compose - DevDuck, agentic Product Catalog, and an A2A fact checker.",
       "icon": "extension",
       "tags": [
-        "Docker & AI",
-        "Simulated"
+        "Docker & AI"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -106,8 +99,7 @@
       "description": "Run AI coding agents in isolated microVMs with the `sbx` CLI - credential proxying, network policy, and governance at scale.",
       "icon": "science",
       "tags": [
-        "Docker & AI",
-        "Simulated"
+        "Docker & AI"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -120,8 +112,7 @@
       "description": "Run agents in microVMs on a Raspberry Pi 5 - isolation, network policy, and fitting it all on 8 GB of RAM.",
       "icon": "memory",
       "tags": [
-        "Docker & AI",
-        "Simulated"
+        "Docker & AI"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -134,8 +125,20 @@
       "description": "Scale `sbx` agents onto Docker-managed infrastructure - the same CLI with a `--cloud` flag.",
       "icon": "cloud",
       "tags": [
-        "Docker & AI",
-        "Simulated"
+        "Docker & AI"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "project-narwhal",
+      "path": "labs/project-narwhal/labspace.yaml",
+      "kind": "lab",
+      "title": "Project Narwhal",
+      "description": "Project Narwhal is a Mac app that runs coding agents - Claude Code, Codex, or OpenCode - and brings their work back to one window.",
+      "icon": "sailing",
+      "tags": [
+        "Docker & AI"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -148,8 +151,7 @@
       "description": "Enforce policy on agents - network and filesystem controls, MCP guardrails, observability, and sandbox kits.",
       "icon": "policy",
       "tags": [
-        "Docker & AI",
-        "Simulated"
+        "Docker & AI"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -162,8 +164,7 @@
       "description": "Harden images with best practices - minimal base images, multi-stage builds, non-root users, read-only filesystems, and secrets handling.",
       "icon": "lock",
       "tags": [
-        "Docker & Security",
-        "Simulated"
+        "Docker & Security"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -176,8 +177,7 @@
       "description": "A reactive approach - continuous scanning, CI integration, and recommendations to fix vulnerabilities.",
       "icon": "search",
       "tags": [
-        "Docker & Security",
-        "Simulated"
+        "Docker & Security"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -190,8 +190,7 @@
       "description": "Start Secure. Docker Hardened Images are purpose-built from the ground up to be extremely minimal - not stripped-down versions of something bloated.",
       "icon": "verified_user",
       "tags": [
-        "Docker & Security",
-        "Simulated"
+        "Docker & Security"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -204,8 +203,7 @@
       "description": "A proactive approach - migrate to DHI, image scanning, compliance, and attestations.",
       "icon": "shield",
       "tags": [
-        "Docker & Security",
-        "Simulated"
+        "Docker & Security"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -218,8 +216,7 @@
       "description": "Secure the supply chain end-to-end - browse the DHI catalog and migrate to hardened images with `dhictl`.",
       "icon": "link",
       "tags": [
-        "Docker & Security",
-        "Simulated"
+        "Docker & Security"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -232,8 +229,7 @@
       "description": "Enable Docker Offload, start a session, and run GPU workloads on cloud infrastructure.",
       "icon": "bolt",
       "tags": [
-        "Docker Offload",
-        "Simulated"
+        "Docker Offload"
       ],
       "estimatedMinutes": null,
       "tracking": null
@@ -246,8 +242,7 @@
       "description": "Master the cloud sandbox lifecycle hands-on - sizing, idle timeout, TTL, stop/resume/delete, multi-machine workflows, and cost control.",
       "icon": "cloud_sync",
       "tags": [
-        "Docker Offload",
-        "Simulated"
+        "Docker Offload"
       ],
       "estimatedMinutes": null,
       "tracking": null

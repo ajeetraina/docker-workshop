@@ -10,17 +10,36 @@ This module gets you from "installed `sbx`" to "cloud access confirmed." Three s
 - **An active Docker Agentic Platform subscription** with cloud access activated. New accounts receive complimentary credits.
 - **An agent credential** - this lab uses Claude Code, which needs an Anthropic API key.
 
-Check your version:
+Install or upgrade `sbx`:
+
+```bash
+brew install docker/tap/sbx        # macOS
+# winget install -h Docker.sbx     # Windows
+```
+
+You should see output like this:
+
+```text
+==> Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==> Installing Cask sbx
+==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
+==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
+==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
+==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
+🍺  sbx was successfully installed!
+```
+
+Then check your version (it must be `0.45.0` or later):
 
 ```bash
 sbx version
 ```
 
-If you're below `0.45.0`, upgrade:
+You should see output like this:
 
-```bash
-brew install docker/tap/sbx        # macOS
-# winget install -h Docker.sbx     # Windows
+```text
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
 ```
 
 ---

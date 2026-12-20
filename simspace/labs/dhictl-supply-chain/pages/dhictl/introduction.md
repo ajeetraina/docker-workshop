@@ -1,7 +1,7 @@
 <!-- Generated from docs/dhictl/introduction.md by simspace/generator/generate.ts. Edit the docs page, not this file. -->
 
 > [!IMPORTANT]
-> **This is the simulated version of the [Supply Chain with dhictl](https://www.dockerworkshop.com/dhictl/introduction/) Labspace track.** The terminal is simulated: nothing runs on your machine, and commands print only the output shown in the workshop instructions. To run this workshop for real, follow the Labspace track.
+> **This lab follows the [Supply Chain with dhictl](https://www.dockerworkshop.com/dhictl/introduction/) Labspace track.** Commands run in the browser, not on your machine, and print the output shown in the workshop instructions. To run them on your own machine, follow the Labspace track.
 
 ## Introduction & Setup
 

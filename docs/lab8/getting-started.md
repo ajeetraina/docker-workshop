@@ -15,27 +15,48 @@ Before starting the lab, confirm your environment is ready. Every exercise depen
 
 ---
 
-## Step 1 - Verify sbx is installed
+## Step 1 - Install sbx
 
-Open a terminal on your host machine and run:
+Open a terminal on your host machine and install `sbx`.
+
+**macOS**
+
+```bash
+brew install docker/tap/sbx
+```
+
+You should see output like this:
+
+```text
+==> Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==> Installing Cask sbx
+==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
+==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
+==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
+==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
+🍺  sbx was successfully installed!
+```
+
+**Linux**
+
+```bash
+curl -fsSL https://get.docker.com | sudo REPO_ONLY=1 sh
+sudo apt-get install docker-sbx
+sudo usermod -aG kvm $USER
+newgrp kvm
+```
+
+Then verify that `sbx` is installed:
 
 ```bash
 sbx version
 ```
 
-Expected output: a version string like `sbx 0.21.0` or similar.
+You should see output like this:
 
-If you see `command not found`, install sbx first:
-
-```bash
-# macOS
-brew install docker/tap/sbx
-
-# Linux
-curl -fsSL https://get.docker.com | sudo REPO_ONLY=1 sh
-sudo apt-get install docker-sbx
-sudo usermod -aG kvm $USER
-newgrp kvm
+```text
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
 ```
 
 ---

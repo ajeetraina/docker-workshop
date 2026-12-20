@@ -1,0 +1,11 @@
+# A shareable environment: the kits + args a teammate needs, declared once.
+schemaVersion: "1"
+name: acme-dev
+agent: shell
+kits:
+  - sbx/shell:1.1.0
+  - source: ./acme-api
+    args:
+      team: payments
+      environment: staging
+workspace: .

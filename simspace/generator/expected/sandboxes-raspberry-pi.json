@@ -12,35 +12,35 @@
   "page": 2,
   "text": "groups | grep -w kvm",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "sudo usermod -aG kvm $USER",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "curl -fLO https://github.com/docker/sbx-releases/releases/latest/download/DockerSandboxes-linux-arm64-ubuntu2604.deb\nsudo apt-get install -y ./DockerSandboxes-linux-arm64-ubuntu2604.deb\nsbx version",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "sbx version v0.54.0 4bec4a5ce093466e54b034146965b143d065dc09",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "sbx login",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -204,7 +204,7 @@
   "page": 6,
   "text": "sbx exec pi-lab docker run -d --name web -p 8080:80 nginx:alpine",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -221,7 +221,7 @@
   "page": 6,
   "text": "sbx port unpublish pi-lab 8080:8080",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -242,35 +242,35 @@
   "page": 7,
   "text": "for i in 2 3; do\n  mkdir -p ~/Projects/pi-sbx-lab-$i\n  sbx create --name pi-lab-$i --cpus 1 --memory 1g shell ~/Projects/pi-sbx-lab-$i\ndone\nsbx ls\nfree -m",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "sbx exec pi-lab sh -c 'for i in 1 2; do (timeout 45 sh -c \"while :; do :; done\") & done; wait'",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "watch -n 2 'cat /sys/class/thermal/thermal_zone0/temp /sys/class/hwmon/hwmon*/fan1_input'",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "sbx df",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "mkdir -p ~/Projects/pi-sbx-claude\nsbx create --name pi-claude --cpus 2 --memory 2g claude ~/Projects/pi-sbx-claude",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -285,21 +285,21 @@
   "page": 8,
   "text": "sbx run --name pi-claude",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "python3 ~/Projects/pi-sbx-claude/pi_temp.py",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "sbx rm pi-lab pi-lab-2 pi-lab-3 pi-claude\nsbx ls",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {

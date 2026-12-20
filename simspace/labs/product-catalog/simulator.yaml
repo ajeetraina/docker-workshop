@@ -3,13 +3,13 @@ version: "2.0"
 metadata:
   id: "product-catalog"
   title: "Product Catalog - A Sample Demo App"
-  summary: "Simulated walkthrough of the Product Catalog - A Sample Demo App Labspace track."
+  summary: "Walkthrough of the Product Catalog - A Sample Demo App Labspace track."
 state:
   page: 0
 defaults:
   unmatched:
     stderr:
-      - "simspace: this command isn't part of this simulated lab."
+      - "simspace: this command isn't part of this lab."
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
@@ -28,7 +28,7 @@ scenarios:
         --builder: "cloud-dockerdevrel-demo-builder"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
     completes: "page-05"
@@ -45,7 +45,7 @@ scenarios:
         --d: "{\"name\":\"New Product\",\"description\":\"A fancy description for an awesome product\",\"upc\":\"100000000004\",\"price\":100}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
     completes: "page-03"
@@ -61,7 +61,7 @@ scenarios:
         --d: "{\"name\":\"New Product\",\"description\":\"A fancy description for an awesome product\",\"upc\":\"100000000004\",\"price\":100}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c1"
@@ -82,7 +82,7 @@ scenarios:
         --watch: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c20"
@@ -96,7 +96,7 @@ scenarios:
         --driver: "cloud"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c21"
@@ -110,7 +110,7 @@ scenarios:
         --builder: "cloud-dockerdevrel-demo-builder"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c4"
@@ -124,7 +124,7 @@ scenarios:
         --watch: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c23"
@@ -137,7 +137,7 @@ scenarios:
         --t: "scout:v1.0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c24"
@@ -150,7 +150,7 @@ scenarios:
         --t: "scout:v2.0"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
     completes: "page-06"
@@ -163,7 +163,7 @@ scenarios:
         - "dev"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c9"
@@ -176,7 +176,7 @@ scenarios:
         --d: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c22"
@@ -189,7 +189,7 @@ scenarios:
         --whitespace: "fix"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c2"
@@ -200,7 +200,7 @@ scenarios:
         - "https://github.com/ajeetraina/labspace-developer-productivity"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c5"
@@ -211,7 +211,7 @@ scenarios:
         - "https://github.com/dockersamples/catalog-service-node"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c12"
@@ -222,7 +222,7 @@ scenarios:
         - "dev"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c17"
@@ -233,7 +233,7 @@ scenarios:
         - "unit-test"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c18"
@@ -244,7 +244,7 @@ scenarios:
         - "integration-test"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
     completes: "page-04"
@@ -255,7 +255,7 @@ scenarios:
         - "labspace-developer-productivity"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c6"
@@ -265,7 +265,7 @@ scenarios:
         - "demo/sdlc-e2e\n./setup.sh"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c7"
@@ -275,7 +275,7 @@ scenarios:
         - "demo/sdlc-e2e"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c11"
@@ -285,7 +285,7 @@ scenarios:
         - "install"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c8"
@@ -294,7 +294,7 @@ scenarios:
         - "./setup.sh"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c15"

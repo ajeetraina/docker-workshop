@@ -1,0 +1,22 @@
+# The sbx Labspace layout (from github.com/ajeetraina/labspace-sbx):
+# sbx runs agents in microVMs on YOUR machine, which can't nest inside a
+# container. So the terminal tabs are ttyd on the host (start-labspace.sh),
+# and the workspace container is a placeholder that satisfies depends_on.
+services:
+  configurator:
+    environment:
+      PROJECT_CLONE_URL: https://github.com/ajeetraina/labspace-docker-sandboxes-301
+
+  workspace:
+    image: ajeetraina777/labspace-workspace-ttyd:latest
+    pull_policy: always
+    command: ttyd --writable bash
+    ports: !override []
+    environment:
+      PORT: "8086"
+
+  interface:
+    image: ajeetraina777/labspace-interface-sbx:latest
+    pull_policy: always
+    environment:
+      WORKSPACE_TYPE: ttyd

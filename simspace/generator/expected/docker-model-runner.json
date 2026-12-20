@@ -23,7 +23,7 @@
   "page": 2,
   "text": "docker desktop enable model-runner",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -64,7 +64,7 @@
   "page": 2,
   "text": "docker model pull ai/llama3.2:1B-Q8_0",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -95,7 +95,7 @@
   "page": 2,
   "text": "docker model rm ai/llama3.2:1B-Q8_0",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -110,7 +110,7 @@
   "page": 2,
   "text": "docker run -d -p 5000:5000 --name registry registry:2",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -150,49 +150,49 @@
   "page": 3,
   "text": "# Pull the AI model for chatbot and agents\ndocker model pull ai/llama3.2:1B-Q8_0",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "# Clone the repository\ngit clone https://github.com/ajeetraina/catalog-service-node-chatbot.git\ncd catalog-service-node-chatbot\n\n# Start the complete system\ndocker compose up -d --build",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "# Test natural language queries\ncurl -X POST http://localhost:8082/api/chat \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"message\": \"What are your most expensive electronics?\"}'\n\n\n# Test category lookup\ncurl http://localhost:8082/api/categories",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "# Use the provided import script\n./add-products.sh\n\n# Or use the Node.js automation script\nnpm run import-products",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 4,
   "text": "git clone https://github.com/dockersamples/genai-model-runner-metrics\ncd genai-model-runner-metrics",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 4,
   "text": "docker model pull ai/llama3.2:1B-Q8_0",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 4,
   "text": "docker compose up -d --build",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  }
 ]

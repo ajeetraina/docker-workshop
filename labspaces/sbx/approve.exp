@@ -1,0 +1,12 @@
+#!/usr/bin/expect -f
+# Test helper: run an sbx command under a terminal and answer its credential
+# binding prompt with "1" (Approve all), as the lessons tell learners to.
+#   expect approve.exp sbx create ... 
+set timeout 600
+spawn {*}$argv
+expect {
+  -re {Choice \[1-3} { send "1\r"; exp_continue }
+  eof {}
+}
+catch wait result
+exit [lindex $result 3]

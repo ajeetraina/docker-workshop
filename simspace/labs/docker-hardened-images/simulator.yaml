@@ -3,13 +3,13 @@ version: "2.0"
 metadata:
   id: "docker-hardened-images"
   title: "Docker Hardened Images"
-  summary: "Simulated walkthrough of the Docker Hardened Images Labspace track."
+  summary: "Walkthrough of the Docker Hardened Images Labspace track."
 state:
   page: 0
 defaults:
   unmatched:
     stderr:
-      - "simspace: this command isn't part of this simulated lab."
+      - "simspace: this command isn't part of this lab."
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
@@ -55,7 +55,7 @@ scenarios:
         --predicate: "\\\n"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c11"
@@ -71,7 +71,7 @@ scenarios:
         --p: "3005:3000"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c14"
@@ -87,7 +87,7 @@ scenarios:
         --predicate-type: "https://spdx.dev/Document"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c19"
@@ -126,7 +126,7 @@ scenarios:
         --predicate: "<YOUR_ORG_NAME>/dhi-node:24-debian13-fips"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c6"
@@ -142,7 +142,7 @@ scenarios:
         --t: "<YOUR_ORG_NAME>/demo-node-doi:v1"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c8"
@@ -158,7 +158,7 @@ scenarios:
         --t: "<YOUR_ORG_NAME>/demo-node-dhi:v1"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c15"
@@ -173,7 +173,7 @@ scenarios:
         --predicate-type: "https://spdx.dev/Document"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c26"
@@ -188,7 +188,7 @@ scenarios:
         --output: "vex.json"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
     completes: "page-05"
@@ -230,7 +230,7 @@ scenarios:
         - "<YOUR_ORG_NAME>"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c13"
@@ -243,7 +243,7 @@ scenarios:
         - "<YOUR_ORG_NAME>/dhi-node:24-debian13"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c25"
@@ -256,7 +256,7 @@ scenarios:
         - "<YOUR_ORG_NAME>/demo-node-dhi:v1"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c3"
@@ -270,7 +270,7 @@ scenarios:
         - "labspace-dhi-node"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
     completes: "page-02"
@@ -339,7 +339,7 @@ scenarios:
         - "https://github.com/dockersamples/labspace-dhi-node.git"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c12"
@@ -350,7 +350,7 @@ scenarios:
         - "demo-node"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
     completes: "page-04"
@@ -371,7 +371,7 @@ scenarios:
         - "labspace-dhi-node"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c16"

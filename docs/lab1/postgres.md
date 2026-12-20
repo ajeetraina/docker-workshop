@@ -27,16 +27,15 @@ docker run -d --name postgres3 -e POSTGRES_PASSWORD=dev -p 5434:5432 postgres:12
 ```
 
 
-Open a shell inside the `postgres1` container. In Docker Desktop, go to **Containers**, select `postgres1` and open the **Exec** tab. Or, from a terminal, run:
+Exec into the first container and open a `psql` session:
 
 ```
-docker exec -it postgres1 bash
+docker exec -it postgres1 psql -d postgres -U postgres -W
 ```
 
-At the container's `#` prompt, connect with `psql`. When asked for the password, enter `dev` (the `POSTGRES_PASSWORD` value from the `docker run` command):
+When prompted, enter the password `dev`:
 
-```
-# psql -d postgres -U postgres -W
+```text
 Password: 
 psql (17.2 (Debian 17.2-1.pgdg120+1))
 Type "help" for help.
@@ -126,4 +125,8 @@ Press `q` to close the result, type `\q` to quit `psql`, and type `exit` to leav
 
 ## Remove the container
 
-Open Docker Dashboard > Selecting all the running Postgres containsrs and delete them in a single step.
+Exit `psql` with `\q`, then stop and remove all three Postgres containers in a single step:
+
+```
+docker rm -f postgres1 postgres2 postgres3
+```

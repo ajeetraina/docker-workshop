@@ -1,7 +1,7 @@
 <!-- Generated from docs/lab6/overview.md by simspace/generator/generate.ts. Edit the docs page, not this file. -->
 
 > [!IMPORTANT]
-> **This is the simulated version of the [Agentic Compose](https://www.dockerworkshop.com/lab6/overview/) Labspace track.** The terminal is simulated: nothing runs on your machine, and commands print only the output shown in the workshop instructions. To run this workshop for real, follow the Labspace track.
+> **This lab follows the [Agentic Compose](https://www.dockerworkshop.com/lab6/overview/) Labspace track.** Commands run in the browser, not on your machine, and print the output shown in the workshop instructions. To run them on your own machine, follow the Labspace track.
 
 GenAI applications have evolved beyond simple text generation into sophisticated systems that actively reason, strategize, and execute complex workflows autonomously. We call it "agentic GenAI"-a shift from AI systems that primarily generate content to systems that can actively engage in the world, solve problems, and achieve goals autonomously. These agentic GenAI applications don't just process requests-they understand goals, decompose problems, and orchestrate solutions across multiple systems and services.
 

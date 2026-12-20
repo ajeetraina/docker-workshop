@@ -1,7 +1,7 @@
 <!-- Generated from docs/lab1/overview.md by simspace/generator/generate.ts. Edit the docs page, not this file. -->
 
 > [!IMPORTANT]
-> **This is the simulated version of the [Docker 101](https://www.dockerworkshop.com/lab1/overview/) Labspace track.** The terminal is simulated: nothing runs on your machine, and commands print only the output shown in the workshop instructions. To run this workshop for real, follow the Labspace track.
+> **This lab follows the [Docker 101](https://www.dockerworkshop.com/lab1/overview/) Labspace track.** Commands run in the browser, not on your machine, and print the output shown in the workshop instructions. To run them on your own machine, follow the Labspace track.
 
 The **inner loop** is the iterative process of writing, building, and debugging code that a single developer performs before sharing the code, either publicly or with their team. It is typically characterized by frequent changes to the code as the developer learns more about the problem they are trying to solve.
 

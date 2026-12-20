@@ -24,7 +24,7 @@ import { Simulator } from "/usr/local/app/packages/simulator/src/engine/index.ts
 const labsDir = process.argv[2] ?? "/labs";
 const docsDir = process.argv[3] ?? "/docs";
 const expectedDir = process.argv[4] ?? "/expected";
-const ACK = "(simulated) ✓ Command accepted. The workshop instructions describe what to expect.";
+const ACK = "✓ Command accepted. The workshop instructions describe what to expect.";
 
 let failures = 0, runs = 0, typed = 0, documented = 0;
 const fail = (m: string) => { failures++; if (failures <= 60) console.log(`    ✗ ${m}`); };

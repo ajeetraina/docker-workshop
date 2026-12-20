@@ -1,0 +1,164 @@
+[
+ {
+  "page": 2,
+  "text": "brew install --cask docker/tap/sbx    # Docker Sandboxes\nsbx login                             # opens your browser\nsbx policy init balanced              # what sandboxes may reach online",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx secret set anthropic              # asks for the key, and keeps it\nsbx secret set openai",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "sbx version",
+  "output": [
+   "sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)"
+  ]
+ },
+ {
+  "page": 4,
+  "text": "mkdir -p ~/narwhal-lab-demo && cd ~/narwhal-lab-demo\necho 'hello from the host' > README.md",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx kit inspect sbx/github-ssh:1.1.0",
+  "output": [
+   "",
+   "  Name:         github-ssh",
+   "  Kind:         mixin",
+   "  Schema:       v3",
+   "  Display:      GitHub SSH",
+   "  Description:  Pre-populates GitHub host keys so SSH operations work without interactive host verification prompts.",
+   "  Template:     docker.io/sbx/github-ssh@sha256:935717200f2a1867823d730b4377990989416679a4fbd2e053c60821999a271f",
+   "  Policies:",
+   "    Network:    1 allow, 0 deny",
+   "    Commands:   1 install, 0 startup, 0 init files"
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx env plan",
+  "output": [
+   "ENVIRONMENT",
+   "  Name:  narwhal-lab-demo",
+   "  File:  /Users/you/narwhal-lab-demo/sbxenv.yaml",
+   "",
+   "SANDBOX",
+   "  + narwhal-lab-demo",
+   "      agent: shell",
+   "",
+   "KITS",
+   "  + sbx/github-ssh:1.1.0",
+   "",
+   "WORKSPACES",
+   "  ! /Users/you/narwhal-lab-demo — present, not recorded as applied, needs your approval",
+   "",
+   "ENV",
+   "  + APP_ENV",
+   "      value: workshop",
+   "",
+   "  3 to add · 0 to change · 0 to destroy · 1 needs approval",
+   "  ○ not approved yet — applying asks once"
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx env create",
+  "output": [
+   "SANDBOX",
+   "  Name:       narwhal-lab-demo",
+   "  Agent:      shell",
+   "  Kits:       docker.io/sbx/shell@sha256:f75a445b85f15e0713b935c684c37b90acfa25569b0c1e095d28a9b6612adbe6",
+   "              sbx/github-ssh:1.1.0",
+   "  Workspace:  /Users/you/narwhal-lab-demo (rw)",
+   "              /Users/you/narwhal-lab-demo/sbxenv.yaml (ro)",
+   "  Image:      docker.io/sbx/shell@sha256:f75a445b85f15e0713b935c684c37b90acfa25569b0c1e095d28a9b6612adbe6",
+   "  CPU:        18",
+   "  Memory:     18 GiB",
+   "",
+   "IMAGE",
+   "  ○ image — checking…",
+   "  ✓ image — ready · 218.0 MB",
+   "",
+   "AGENT",
+   "    assembling kit image from 2 kits",
+   "    loading kit image docker.io/sbx/shell@sha256:f75a445b85f15e0713b935c684c37b90acfa25569b0c1e095d28a9b6612adbe6",
+   "    loading kit image docker.io/sbx/github-ssh:1.1.0",
+   "  ✓ assembled kit image (4 layers)",
+   "    running 2 install commands",
+   "      $ Derive a stable per-sandbox /etc/machine-id from SANDBOX_ID (kit=shell, user=0)",
+   "      ✓ Derive a stable per-sandbox /etc/machine-id from SANDBOX_ID (kit=shell, user=0, 10ms)",
+   "      $ Fetch and install GitHub host keys from api.github.com/meta (kit=github-ssh, user=0)",
+   "      ✓ Fetch and install GitHub host keys from api.github.com/meta (kit=github-ssh, user=0, 585ms)",
+   "      view install logs in the sandbox: ls /var/log/sbx-kits",
+   "",
+   "  ✓ Created sandbox narwhal-lab-demo"
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx env exec -- sh -c 'echo \"APP_ENV=$APP_ENV\"; cat README.md; grep -c github.com ~/.ssh/known_hosts'",
+  "output": [
+   "APP_ENV=workshop",
+   "hello from the host",
+   "3"
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx env rm",
+  "output": [
+   "SANDBOX",
+   "  - narwhal-lab-demo",
+   "      agent: shell",
+   "",
+   "  0 to add · 0 to change · 1 to destroy",
+   "Removed sandbox narwhal-lab-demo"
+  ]
+ },
+ {
+  "page": 5,
+  "text": "narwhal help",
+  "output": [
+   "usage: narwhal new [--prompt TEXT] [--sandbox NAME] [--file PATH ...]",
+   "       narwhal start --sandbox NAME [--folder PATH] [--prompt TEXT] [-y]",
+   "       narwhal open --sandbox NAME [--session ID]",
+   "       narwhal search [QUERY]",
+   "       narwhal settings [PAGE]",
+   "       narwhal artifacts",
+   "       narwhal quick-panel",
+   "       narwhal sandboxes",
+   "       narwhal project [NAME] [--sandbox NAME]",
+   "       narwhal projects"
+  ]
+ },
+ {
+  "page": 5,
+  "text": "narwhal sandboxes",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "narwhal start --sandbox web --prompt \"Find why the import is slow\"",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "brew install mcavage/tap/marsh",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ }
+]
