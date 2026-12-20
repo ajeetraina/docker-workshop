@@ -1,0 +1,10 @@
+# Labspaces that passed labspaces/test.py locally AND as published. Written by publish.sh.
+published:
+- track: docker-101
+  repo: ajeetraina/labspace-dockerworkshop-docker-101
+  artifact: ajeetraina777/labspace-dockerworkshop-docker-101
+  docs: ../lab1/overview/
+- track: container-security
+  repo: ajeetraina/labspace-dockerworkshop-container-security
+  artifact: ajeetraina777/labspace-dockerworkshop-container-security
+  docs: ../security/container-security/overview/

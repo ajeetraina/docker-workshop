@@ -1,0 +1,49 @@
+# Labspaces to generate, with per-track Labspace settings. Only tracks that
+# pass labspaces/test.py (run for real on this machine) are published.
+#
+#   illustrative: text in example snippets that cannot run as a step (no Run button)
+#   test_variables: values for Labspace variables when testing
+#   expect_fail: reviewed steps the docs show failing: run (first line), error, reason
+#   host_only:  text in blocks the docs mean to run on the learner's own
+#               machine (e.g. launching another Labspace); shown without a Run button
+#   workspace:  compose override for the workspace service (image, ports, env)
+#   services:   extra tabs in the Labspace interface
+labspaces:
+  docker-101:
+    host_only:
+    - git clone https://github.com/ajeetraina/labspace-developer-productivity
+  product-catalog: {}
+  docker-hardened-images:
+    test_variables:
+      YOUR_ORG_NAME: ajeetraina777
+  container-security:
+    test_variables:
+      YOUR_ORG: ajeetraina777
+      DHI_PREFIX: dhi.io/
+    illustrative:
+    - docker build --secret id=mysecret,src=./mysecret.txt -t myapp .
+    - registry.example.com/catalog-service:prod
+    expect_fail:
+    - run: docker exec catalog-hardened sh -c "echo test > /tmp/test.txt"
+      error: Read-only file system
+      reason: 'Docs: Expected output: sh: /tmp/test.txt: Read-only file system'
+    - run: docker rm $(docker ps -a -q) -f
+      error: requires at least 1 argument
+      reason: Cleans leftovers from previous runs; a fresh Labspace has none. Not shown in the docs - flagged as a docs fix.
+    - run: docker scout cves catalog-service:slim \
+      error: vulnerabilities found
+      reason: 'Docs (Scout CI gate, --exit-code): "Exit code is non-zero if anything matches."'
+    title: Container Security, Docker Scout & DHI
+    include:
+    - docker-scout
+    - dhi-proactive
+    workspace:
+      image: ajeetraina777/labspace-workspace-dockerworkshop-security:1.0
+  dhictl-supply-chain:
+    test_variables:
+      YOUR_ORG_NAME: ajeetraina777
+  docker-model-runner: {}
+  kubernetes-101: {}
+  mcp-catalog-toolkit: {}
+  docker-agent: {}
+  agentic-compose: {}
