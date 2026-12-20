@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/simspace", "destination": "/simspace/", "permanent": true }
+  ]
+}
