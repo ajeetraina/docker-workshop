@@ -4,7 +4,7 @@
 - `sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)`
 - Host: Darwin arm64
 - Every block below ran for real, in order, in one shell session started in a fresh copy of the repo.
-**Result: FAIL** (25 blocks)
+**Result: PASS** (32 blocks)
 
 
 ## From laptop to cloud
@@ -63,10 +63,10 @@ sbx move my-project --to cloud --name my-project-cloud --ttl 30m -f
 ```
 
 ```text
-Moved to cloud sandbox my-project-cloud (sbx_001ma9mnazpjmeh7j97dtn8j8sa)
-  Attach with:  sbx --cloud run sbx_001ma9mnazpjmeh7j97dtn8j8sa
-  Template:     tmpl_001ma9mm5peh9tmnygrpynqw21p backs it; remove it once the sandbox is deleted
-  Remove with:  sbx --cloud template rm tmpl_001ma9mm5peh9tmnygrpynqw21p
+Moved to cloud sandbox my-project-cloud (sbx_001maa5pmtb9z0fa07dk4q9jxrh)
+  Attach with:  sbx --cloud run sbx_001maa5pmtb9z0fa07dk4q9jxrh
+  Template:     tmpl_001maa5mnvsnbh8y182xhe82aj6 backs it; remove it once the sandbox is deleted
+  Remove with:  sbx --cloud template rm tmpl_001maa5mnvsnbh8y182xhe82aj6
   Expires:      Expires in 29m; the sandbox will then be stopped (it can be
                 started again later).
 warning: Secrets managed by sbx are not copied. The destination may use its own secrets; you may need to sign in again.
@@ -88,7 +88,7 @@ sbx ls --cloud
 
 ```text
 SANDBOX                  AGENT   ID                                STATUS      PORTS   WORKSPACE   CREATED
-shell/my-project-cloud   shell   sbx_001ma9mnazpjmeh7j97dtn8j8sa   ● running           -           1s
+shell/my-project-cloud   shell   sbx_001maa5pmtb9z0fa07dk4q9jxrh   ● running           -           2s
 ```
 **PASS**
 
@@ -213,7 +213,7 @@ sbx run -d --name codex-demo --cpus 1 --memory 2g --ttl 4h codex --cloud
 ```
 
 ```text
-sbx_001ma9mntyf050pyjtj3fxh3cq7
+sbx_001maa5q78hkekh9bkbck99wmr7
 info: "codex" now ships as a kit; resolving docker.io/sbx/codex:latest
 
 SANDBOX
@@ -237,7 +237,7 @@ sbx attach codex-demo --cloud
 
 ```text
 SANDBOX            AGENT   ID                                STATUS      PORTS   WORKSPACE   CREATED
-codex/codex-demo   codex   sbx_001ma9mntyf050pyjtj3fxh3cq7   ● running           -           2s
+codex/codex-demo   codex   sbx_001maa5q78hkekh9bkbck99wmr7   ● running           -           3s
 ```
 **PASS**
 
@@ -256,7 +256,7 @@ sbx ls --cloud
 
 ```text
 SANDBOX            AGENT   ID                                STATUS      PORTS   WORKSPACE   CREATED
-codex/codex-demo   codex   sbx_001ma9mntyf050pyjtj3fxh3cq7   ● running           -           9s
+codex/codex-demo   codex   sbx_001maa5q78hkekh9bkbck99wmr7   ● running           -           9s
 ```
 **PASS**
 
@@ -309,7 +309,7 @@ sbx run -d --name codex-dhi-demo --cpus 1 --memory 2g --ttl 2h --allow-network d
 ```
 
 ```text
-sbx_001ma9mpfjydayb2b3dag14tt91
+sbx_001maa5qvr0gk365qtw78t8hkgd
 info: "codex" now ships as a kit; resolving docker.io/sbx/codex:latest
 
 SANDBOX
@@ -321,7 +321,7 @@ SANDBOX
 
 AGENT
   ○ configuring 1 kit
-  ✓ configured 1 kit (5s)
+  ✓ configured 1 kit (6s)
 ```
 **PASS**
 
@@ -570,9 +570,9 @@ grep -v '^\s*#' dhi-mixin/sbxenv.yaml | grep -v '^$'
 ```text
 schemaVersion: "1"
 name: codex-dhi-demo
-agent: sbx-kit-codex
+agent: codex
 kits:
-  - source: docker/sbx-kit-codex:0.162.1
+  - source: sbx/codex:0.179.0
   - source: .
 workspace: .
 sandboxOptions:
@@ -611,13 +611,13 @@ ENVIRONMENT
 
 SANDBOX
   + codex-dhi-demo
-      agent: sbx-kit-codex
+      agent: codex
       sandboxOptions.memory: 2g
       sandboxOptions.cpus: 1
       sandboxOptions.pullPolicy: always
 
 KITS
-  + docker/sbx-kit-codex:0.162.1
+  + sbx/codex:0.179.0
   + /Users/you/docker-sandboxes-301/docker-cloud-sandboxes-demo/agent-cli/codex-dhi/dhi-mixin
 
 WORKSPACES
@@ -662,13 +662,13 @@ ENVIRONMENT
 
 SANDBOX
   + codex-dhi-demo
-      agent: sbx-kit-codex
+      agent: codex
       sandboxOptions.memory: 2g
       sandboxOptions.cpus: 1
       sandboxOptions.pullPolicy: always
 
 KITS
-  + docker/sbx-kit-codex:0.162.1
+  + sbx/codex:0.179.0
   + /Users/you/docker-sandboxes-301/docker-cloud-sandboxes-demo/agent-cli/codex-dhi/dhi-mixin
 
 WORKSPACES
@@ -695,7 +695,157 @@ BINDINGS
 
   5 to add · 0 to change · 0 to destroy · 3 need approval
   ! this plan runs commands on this machine, outside the sandbox, with your own privileges
-error: resolve kits: kit "docker/sbx-kit-codex:0.162.1": fetch manifest: GET "https://registry-1.docker.io/v2/docker/sbx-kit-codex/manifests/0.162.1": response status code 401: unauthorized: authentication required: [map[Action:pull Class: Name:docker/sbx-kit-codex Type:repository]]
+
+PROVISION
+  Scope:  codex-dhi-demo
+  ✓ github — secret · command
+  ✓ openai — secret · command
+  ✓ environment — provisioned
+
+SANDBOX
+  Name:       codex-dhi-demo
+  Agent:      codex
+  Kits:       sbx/codex:0.179.0
+              /Users/you/docker-sandboxes-301/docker-cloud-sandboxes-demo/agent-cli/codex-dhi/dhi-mixin
+  Workspace:  /Users/you/docker-sandboxes-301/docker-cloud-sandboxes-demo/agent-cli/codex-dhi/dhi-mixin (rw)
+              /Users/you/docker-sandboxes-301/docker-cloud-sandboxes-demo/agent-cli/codex-dhi/dhi-mixin/sbxenv.yaml (ro)
+  Skills:     9 entries · read-only
+    Source:   /Users/you/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills
+    Target:   /home/agent/.agents/skills
+  Image:      docker.io/sbx/codex@sha256:53110f994db3cf51591726d5f3381bc7c0d8d2c456cad4e805aa13280e2c3e05
+  CPU:        1
+  Memory:     2g
+
+IMAGE
+  ○ image — pulling…
+      53110f994db3 already present
+      e9b1a0fa08d0 already present
+      3229b5ee6fb9 already present
+      d12cb64179fd already present
+      a67e76adfef9 already present
+      7cd9c5a7a19b already present
+      ea506712b8e4 already present
+  ✓ image — ready · 386.8 MB
+
+AGENT
+    assembling kit image from 2 kits
+    loading kit image docker.io/sbx/codex:0.179.0
+    loading kit image /Users/you/docker-sandboxes-301/docker-cloud-sandboxes-demo/agent-cli/codex-dhi/dhi-mixin
+  ✓ assembled kit image (4 layers)
+    setting 4 environment variables
+      +CODEX_MODEL +CODEX_REASONING_EFFORT +DHI_MCP_URL (+1 more)
+    running 2 install commands
+      $ Derive a stable per-sandbox /etc/machine-id from SANDBOX_ID (kit=codex, user=0)
+      ✓ Derive a stable per-sandbox /etc/machine-id from SANDBOX_ID (kit=codex, user=0, 8ms)
+      $ Seed Codex config/auth from SBX_CRED_OPENAI_MODE (kit=codex, user=agent)
+      ✓ Seed Codex config/auth from SBX_CRED_OPENAI_MODE (kit=codex, user=agent, 6ms)
+      view install logs in the sandbox: ls /var/log/sbx-kits
+    writing 1 init file
+    registering 3 startup commands, run on every container start
+      ○ Register the sandbox MCP gateway in ~/.codex/config.toml (kit=codex, user=agent)
+      ○ Relaunch the clipboard bridge codex reads images through (kit=codex, background, user=0)
+      ○ Register the DHI MCP server with codex/claude (best-effort;… (kit=dhi-mixin, user=1000)
+      view startup log in the sandbox: cat /var/log/sbx-kit-startup.log
+
+  ✓ Created sandbox codex-dhi-demo
+
+KITS
+  ○ /Users/you/docker-sandboxes-301/docker-cloud-sandboxes-demo/agent-cli/codex-dhi/dhi-mixin — building…
+  ✓ /Users/you/docker-sandboxes-301/docker-cloud-sandboxes-demo/agent-cli/codex-dhi/dhi-mixin — built (2s)
+      sbx-kit-src:dhi-mixin-1cc9ceb7a0ed
 ```
-**FAIL (exit 1)**
+**PASS**
+
+```bash
+sbx policy ls codex-dhi-demo
+```
+
+```text
+  Policy for sandbox:  codex-dhi-demo
+
+NETWORK
+  • allow 206 hosts from 8b5c7ff3-2d78-47d6-88a9-35e4577f146d, local-policy
+  • deny 7 hosts from 8b5c7ff3-2d78-47d6-88a9-35e4577f146d
+  • fallback: deny when no rule decides from default-deny-all
+
+FILESYSTEM
+  • read allow all paths from local-policy
+  • write allow all paths from local-policy
+```
+**PASS**
+
+## The Docker Agentic Platform & clean up
+
+```bash
+docker model run ai/smollm2 "Hi"
+```
+
+```text
+Hello, I'm happy to help you with any question or task you have. How can I assist you today?
+```
+**PASS**
+
+```bash
+docker agent run agentcatalog/pirate --model dmr/ai/smollm2 --exec "Say hi in one short sentence."
+```
+
+```text
+Arr matey! 'By the spindly bit o' me leg, I'm here to tell ye!
+```
+**PASS**
+
+```bash
+sbx rm --force codex-dhi-demo --cloud
+```
+
+```text
+Removed sandbox codex-dhi-demo
+  ○ removing sandbox codex-dhi-demo
+```
+**PASS**
+
+```bash
+sbx env rm --force dhi-mixin
+```
+
+```text
+
+SANDBOX
+  - codex-dhi-demo
+      agent: codex
+      sandboxOptions.memory: 2g
+      sandboxOptions.cpus: 1
+      sandboxOptions.pullPolicy: always
+
+SECRETS
+  - github
+      command: printf '%s' "${GITHUB_TOKEN:?export GITHUB_TOKEN first}"
+      workdir: fresh host temporary directory
+  - openai
+      command: printf '%s' "${OPENAI_API_KEY:?export OPENAI_API_KEY first}"
+      workdir: fresh host temporary directory
+
+  0 to add · 0 to change · 3 to destroy
+Removed sandbox codex-dhi-demo
+Removed secrets scoped to codex-dhi-demo
+```
+**PASS**
+
+```bash
+sbx rm --force my-project
+```
+
+```text
+Removed sandbox my-project
+```
+**PASS**
+
+```bash
+sbx ls --cloud
+```
+
+```text
+No sandboxes found
+```
+**PASS**
 

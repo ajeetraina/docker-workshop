@@ -52,6 +52,26 @@ cd labspace-docker-sandboxes-201 && bash start-labspace.sh
 
 [Source](https://github.com/ajeetraina/labspace-docker-sandboxes-201) · [Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-201/blob/main/HOST-TEST-REPORT.md)
 
+### Docker Sandboxes 301 — Cloud & the Agentic Platform
+
+Take sandboxes to Docker's cloud: run a Codex agent there, enforce network policy at the edge, add MCP tools, and reproduce it all from one `sbxenv.yaml`.
+
+```bash
+git clone https://github.com/ajeetraina/labspace-docker-sandboxes-301
+cd labspace-docker-sandboxes-301 && bash start-labspace.sh
+```
+
+??? info "Prerequisites"
+
+    - Docker Desktop (or Docker Engine with Compose v2.39+)
+    - The `sbx` CLI, signed in (`sbx login`). macOS: `brew install docker/tap/sbx`
+    - `ttyd`. macOS: `brew install ttyd` · Ubuntu/Debian: `sudo apt install ttyd`
+    - **Docker Cloud Sandboxes access** (Docker Agentic Platform). Cloud sandboxes **bill while running**; every lesson tears down what it creates.
+    - An OpenAI key or account for Codex (`sbx secret set openai --cloud`).
+    - Docker Desktop with Model Runner and Docker Agent (last lesson).
+
+[Source](https://github.com/ajeetraina/labspace-docker-sandboxes-301) · [Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-301/blob/main/HOST-TEST-REPORT.md)
+
 ## 🐳 Docker Workshop
 
 Open [localhost:3030](http://localhost:3030) after starting. No install? Try the [Simspace](../simspace/) versions.

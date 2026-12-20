@@ -4,3 +4,5 @@ published:
   repo: ajeetraina/labspace-docker-sandboxes-101
 - id: docker-sandboxes-201
   repo: ajeetraina/labspace-docker-sandboxes-201
+- id: docker-sandboxes-301
+  repo: ajeetraina/labspace-docker-sandboxes-301

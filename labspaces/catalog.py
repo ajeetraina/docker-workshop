@@ -25,6 +25,8 @@ SBX_SUMMARY = {
                             "network rule, and capture it all in an `sbxenv.yaml`.",
     "docker-sandboxes-201": "Author your own sandbox kits: tools, language runtimes, agent skills and "
                             "credentials, then publish and sign them.",
+    "docker-sandboxes-301": "Take sandboxes to Docker's cloud: run a Codex agent there, enforce network "
+                            "policy at the edge, add MCP tools, and reproduce it all from one `sbxenv.yaml`.",
 }
 WORKSHOP_PREREQS = ["Docker Desktop (or Docker Engine with Compose v2.39+)"]
 

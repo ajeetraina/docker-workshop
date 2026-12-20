@@ -7222,6 +7222,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#docker-sandboxes-301-cloud-the-agentic-platform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker Sandboxes 301 — Cloud &amp; the Agentic Platform
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -7326,6 +7337,23 @@ Open <a href="http://localhost:3030">localhost:3030</a> after starting; press <s
 </ul>
 </details>
 <p><a href="https://github.com/ajeetraina/labspace-docker-sandboxes-201">Source</a> · <a href="https://github.com/ajeetraina/labspace-docker-sandboxes-201/blob/main/HOST-TEST-REPORT.md">Test report</a></p>
+<h3 id="docker-sandboxes-301-cloud-the-agentic-platform">Docker Sandboxes 301 — Cloud &amp; the Agentic Platform</h3>
+<p>Take sandboxes to Docker's cloud: run a Codex agent there, enforce network policy at the edge, add MCP tools, and reproduce it all from one <code>sbxenv.yaml</code>.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/ajeetraina/labspace-docker-sandboxes-301
+<span class="nb">cd</span><span class="w"> </span>labspace-docker-sandboxes-301<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bash<span class="w"> </span>start-labspace.sh
+</code></pre></div>
+<details class="info">
+<summary>Prerequisites</summary>
+<ul>
+<li>Docker Desktop (or Docker Engine with Compose v2.39+)</li>
+<li>The <code>sbx</code> CLI, signed in (<code>sbx login</code>). macOS: <code>brew install docker/tap/sbx</code></li>
+<li><code>ttyd</code>. macOS: <code>brew install ttyd</code> · Ubuntu/Debian: <code>sudo apt install ttyd</code></li>
+<li><strong>Docker Cloud Sandboxes access</strong> (Docker Agentic Platform). Cloud sandboxes <strong>bill while running</strong>; every lesson tears down what it creates.</li>
+<li>An OpenAI key or account for Codex (<code>sbx secret set openai --cloud</code>).</li>
+<li>Docker Desktop with Model Runner and Docker Agent (last lesson).</li>
+</ul>
+</details>
+<p><a href="https://github.com/ajeetraina/labspace-docker-sandboxes-301">Source</a> · <a href="https://github.com/ajeetraina/labspace-docker-sandboxes-301/blob/main/HOST-TEST-REPORT.md">Test report</a></p>
 <h2 id="docker-workshop">🐳 Docker Workshop</h2>
 <p>Open <a href="http://localhost:3030">localhost:3030</a> after starting. No install? Try the <a href="../simspace/">Simspace</a> versions.</p>
 <h3 id="docker-101">Docker 101</h3>
