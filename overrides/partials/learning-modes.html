@@ -1,13 +1,15 @@
 {#-
-  Learning-mode switcher. Every MkDocs page is Labspace content, so Labspace is
-  always the active mode here. Simspace is a separate static app served at
-  /simspace/ (built from simspace/ — see simspace/README.md); links are relative
-  to the site root so they work on any host and under `mkdocs serve`.
+  Learning-mode switcher. Labspace = real, hands-on labs run on your own machine
+  (catalog at /labspace/, built by labspaces/). Simspace = the same tracks with a
+  simulated terminal in the browser (/simspace/, built by simspace/). Links are
+  relative to the site root so they work on any host and under `mkdocs serve`.
 -#}
 <nav class="dw-modes" aria-label="Learning mode">
   <div class="dw-modes__inner md-grid">
-    <a class="dw-modes__link dw-modes__link--active" href="{{ base_url }}/" aria-current="true"
-       title="Real hands-on workshops in your own Docker environment">
+    {%- set on_labspace = page and page.url.startswith("labspace/") %}
+    <a class="dw-modes__link{% if on_labspace %} dw-modes__link--active{% endif %}" href="{{ base_url }}/labspace/"
+       {% if on_labspace %}aria-current="page"{% endif %}
+       title="Real hands-on labs that run on your own machine">
       <span class="dw-modes__label">Labspace</span>
       <span class="dw-modes__hint">Hands-on</span>
     </a>

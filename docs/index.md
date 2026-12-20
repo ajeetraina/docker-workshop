@@ -12,7 +12,7 @@ A hands-on, workshop covering the full Docker developer experience - from inner-
 
     Real hands-on workshops using Docker, containers and development tools.
 
-    [Explore Labspace →](#whats-covered)
+    [Explore Labspace →](labspace/)
 
 -   🖥️ __Simspace__
 
