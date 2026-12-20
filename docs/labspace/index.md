@@ -8,85 +8,80 @@ hide:
 
 # 🛠️ Labspaces
 
-Real, hands-on Docker Workshop labs that run on **your own machine**. Each Labspace opens the
-instructions in your browser next to a real terminal, and every command runs for real.
+Hands-on labs that run on your own machine: instructions in your browser, next to a real terminal.
 
-## 🧪 Docker Sandboxes: 101 → 201 → 301
+## 🧪 Docker Sandboxes
 
-A learning path for [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`), which run
-each AI agent in its own **microVM**. A microVM can't nest inside a container, so in these
-Labspaces the terminal tabs are **a real terminal on your machine** (via `ttyd`, listening
-on 127.0.0.1 only) and every `sbx` command runs there.
+A 101 → 201 → 301 path. The terminal runs on your own machine, because sandboxes are microVMs.
+Open [localhost:3030](http://localhost:3030) after starting; press **Ctrl+C** to stop.
 
-**You need:** Docker Desktop, the `sbx` CLI (signed in), and `ttyd` — on macOS:
-`brew install docker/tap/sbx ttyd`. Start a Labspace with its commands, open
-[http://localhost:3030](http://localhost:3030), and press **Ctrl+C** to stop it.
+### Docker Sandboxes 101
 
-<div class="grid cards" markdown>
+Run your first AI agent in a microVM sandbox, customize it with a kit and a network rule, and capture it all in an `sbxenv.yaml`.
 
--   __Docker Sandboxes 101__
+```bash
+git clone https://github.com/ajeetraina/labspace-docker-sandboxes-101
+cd labspace-docker-sandboxes-101 && bash start-labspace.sh
+```
 
-    ---
+??? info "Prerequisites"
 
-    Get started with Docker Sandboxes. Learn the mental model (box, door guard, pretend key, kits), run your first AI agent in a real microVM sandbox, customize it with a kit and a network rule, and capture the whole environment in an `sbxenv.yaml` anyone can reproduce.
+    - Docker Desktop (or Docker Engine with Compose v2.39+)
+    - The `sbx` CLI, signed in (`sbx login`). macOS: `brew install docker/tap/sbx`
+    - `ttyd`. macOS: `brew install ttyd` · Ubuntu/Debian: `sudo apt install ttyd`
+    - An Anthropic account or key for Claude Code (`sbx secret set anthropic`).
 
-    ```bash
-    git clone https://github.com/ajeetraina/labspace-docker-sandboxes-101
-    cd labspace-docker-sandboxes-101 && bash start-labspace.sh
-    ```
+[Source](https://github.com/ajeetraina/labspace-docker-sandboxes-101) · [Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-101/blob/main/HOST-TEST-REPORT.md)
 
-    [Source](https://github.com/ajeetraina/labspace-docker-sandboxes-101) · [Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-101/blob/main/HOST-TEST-REPORT.md)
+### Docker Sandboxes 201 — Kits
 
--   __Docker Sandboxes 201 — Kits__
+Author your own sandbox kits: tools, language runtimes, agent skills and credentials, then publish and sign them.
 
-    ---
+```bash
+git clone https://github.com/ajeetraina/labspace-docker-sandboxes-201
+cd labspace-docker-sandboxes-201 && bash start-labspace.sh
+```
 
-    Author your own Docker Sandbox kits — package a tool and its network rule, put a language runtime in the box, give agents reusable skills, connect to services without exposing credentials, make kits configurable, capture them in sbxenv.yaml, and publish and sign them.
+??? info "Prerequisites"
 
-    ```bash
-    git clone https://github.com/ajeetraina/labspace-docker-sandboxes-201
-    cd labspace-docker-sandboxes-201 && bash start-labspace.sh
-    ```
+    - Docker Desktop (or Docker Engine with Compose v2.39+)
+    - The `sbx` CLI, signed in (`sbx login`). macOS: `brew install docker/tap/sbx`
+    - `ttyd`. macOS: `brew install ttyd` · Ubuntu/Debian: `sudo apt install ttyd`
+    - Docker with `buildx`, and a Docker Hub account you can push to (lesson 6).
+    - `kit-tck` from the [sandbox-kit-spec releases](https://github.com/docker/sandbox-kit-spec/releases) (lesson 6).
 
-    [Source](https://github.com/ajeetraina/labspace-docker-sandboxes-201) · [Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-201/blob/main/HOST-TEST-REPORT.md)
+[Source](https://github.com/ajeetraina/labspace-docker-sandboxes-201) · [Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-201/blob/main/HOST-TEST-REPORT.md)
 
-</div>
+## 🐳 Docker Workshop
 
-## Docker Workshop Labspaces
+Open [localhost:3030](http://localhost:3030) after starting. No install? Try the [Simspace](../simspace/) versions.
 
-Each of these opens the workshop instructions next to VS Code with a real terminal in your
-browser (Mac, Windows or Linux), and every command runs for real against your Docker.
+### Docker 101
 
-**You need:** Docker Desktop (or Docker Engine with Compose v2.39+). To start a Labspace, run its
-command, then open [http://localhost:3030](http://localhost:3030). Stop it with
-`docker compose -f oci://<labspace> down`.
+Core container concepts and a real-world sample app - inner vs outer loop, running Postgres, and the Product Catalog develop → test → build → secure flow.
 
-Prefer not to install anything? Try the [Simspace](../simspace/) versions in your browser.
+```bash
+docker compose -f oci://ajeetraina777/labspace-dockerworkshop-docker-101 up -d
+# stop: docker compose -f oci://ajeetraina777/labspace-dockerworkshop-docker-101 down
+```
 
-<div class="grid cards" markdown>
+??? info "Prerequisites"
 
--   __Docker 101__
+    - Docker Desktop (or Docker Engine with Compose v2.39+)
 
-    ---
+[Workshop track](../lab1/overview/) · [Source](https://github.com/ajeetraina/labspace-dockerworkshop-docker-101) · [Test report](https://github.com/ajeetraina/labspace-dockerworkshop-docker-101/blob/main/TEST-REPORT-published.md)
 
-    Core container concepts and a real-world sample app - inner vs outer loop, running Postgres, and the Product Catalog develop → test → build → secure flow.
+### Container Security
 
-    ```bash
-    docker compose -f oci://ajeetraina777/labspace-dockerworkshop-docker-101 up -d
-    ```
+Harden images with best practices - minimal base images, multi-stage builds, non-root users, read-only filesystems, and secrets handling.
 
-    [Workshop track](../lab1/overview/) · [Source](https://github.com/ajeetraina/labspace-dockerworkshop-docker-101) · [Test report](https://github.com/ajeetraina/labspace-dockerworkshop-docker-101/blob/main/TEST-REPORT-published.md)
+```bash
+docker compose -f oci://ajeetraina777/labspace-dockerworkshop-container-security up -d
+# stop: docker compose -f oci://ajeetraina777/labspace-dockerworkshop-container-security down
+```
 
--   __Container Security__
+??? info "Prerequisites"
 
-    ---
+    - Docker Desktop (or Docker Engine with Compose v2.39+)
 
-    Harden images with best practices - minimal base images, multi-stage builds, non-root users, read-only filesystems, and secrets handling.
-
-    ```bash
-    docker compose -f oci://ajeetraina777/labspace-dockerworkshop-container-security up -d
-    ```
-
-    [Workshop track](../security/container-security/overview/) · [Source](https://github.com/ajeetraina/labspace-dockerworkshop-container-security) · [Test report](https://github.com/ajeetraina/labspace-dockerworkshop-container-security/blob/main/TEST-REPORT-published.md)
-
-</div>
+[Workshop track](../security/container-security/overview/) · [Source](https://github.com/ajeetraina/labspace-dockerworkshop-container-security) · [Test report](https://github.com/ajeetraina/labspace-dockerworkshop-container-security/blob/main/TEST-REPORT-published.md)

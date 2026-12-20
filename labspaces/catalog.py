@@ -19,47 +19,71 @@ sbx_published = (yaml.safe_load(open(os.path.join(SBX, "published.yaml"))) or {}
     if os.path.exists(os.path.join(SBX, "published.yaml")) else []
 
 
+# One-line card summaries, condensed from each labspace.yaml description.
+SBX_SUMMARY = {
+    "docker-sandboxes-101": "Run your first AI agent in a microVM sandbox, customize it with a kit and a "
+                            "network rule, and capture it all in an `sbxenv.yaml`.",
+    "docker-sandboxes-201": "Author your own sandbox kits: tools, language runtimes, agent skills and "
+                            "credentials, then publish and sign them.",
+}
+WORKSHOP_PREREQS = ["Docker Desktop (or Docker Engine with Compose v2.39+)"]
+
+
+def readme_prereqs(path):
+    """The bullets under '## Prerequisites' in a Labspace README (single source of truth)."""
+    items, on = [], False
+    for line in open(path):
+        if line.startswith("## "):
+            on = line.strip() == "## Prerequisites"
+            continue
+        if on and line.startswith("- "):
+            items.append(line[2:].strip())
+    return items
+
+
+def card(title, summary, cmd, prereqs, links):
+    return [
+        f"### {title}",
+        "",
+        summary,
+        "",
+        "```bash",
+        *cmd,
+        "```",
+        "",
+        '??? info "Prerequisites"',
+        "",
+        *[f"    - {p}" for p in prereqs],
+        "",
+        " · ".join(f"[{t}]({u})" for t, u in links),
+        "",
+    ]
+
+
 def sbx_section():
-    """The Docker Sandboxes 101/201/301 path: listed only after labspaces/sbx/publish.sh
-    recorded a passing HOST-TEST-REPORT.md. Card text comes from each labspace.yaml."""
+    """The Docker Sandboxes path: listed only after labspaces/sbx/publish.sh
+    recorded a passing HOST-TEST-REPORT.md."""
     if not sbx_published:
         return []
     sec = [
-        "## 🧪 Docker Sandboxes: 101 → 201 → 301",
+        "## 🧪 Docker Sandboxes",
         "",
-        "A learning path for [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`), which run",
-        "each AI agent in its own **microVM**. A microVM can't nest inside a container, so in these",
-        "Labspaces the terminal tabs are **a real terminal on your machine** (via `ttyd`, listening",
-        "on 127.0.0.1 only) and every `sbx` command runs there.",
-        "",
-        "**You need:** Docker Desktop, the `sbx` CLI (signed in), and `ttyd` — on macOS:",
-        "`brew install docker/tap/sbx ttyd`. Start a Labspace with its commands, open",
-        "[http://localhost:3030](http://localhost:3030), and press **Ctrl+C** to stop it.",
-        "",
-        '<div class="grid cards" markdown>',
+        "A 101 → 201 → 301 path. The terminal runs on your own machine, because sandboxes are microVMs.",
+        "Open [localhost:3030](http://localhost:3030) after starting; press **Ctrl+C** to stop.",
         "",
     ]
     for p in sbx_published:
         spec = yaml.safe_load(open(os.path.join(SBX, p["id"], "labspace", "labspace.yaml")))
-        desc = " ".join(spec["description"].split())
         name = p["repo"].split("/")[1]
-        sec += [
-            f"-   __{spec['title']}__",
-            "",
-            "    ---",
-            "",
-            f"    {desc}",
-            "",
-            "    ```bash",
-            f"    git clone https://github.com/{p['repo']}",
-            f"    cd {name} && bash start-labspace.sh",
-            "    ```",
-            "",
-            f"    [Source](https://github.com/{p['repo']}) · "
-            f"[Test report](https://github.com/{p['repo']}/blob/main/HOST-TEST-REPORT.md)",
-            "",
-        ]
-    return sec + ["</div>", ""]
+        url = f"https://github.com/{p['repo']}"
+        sec += card(
+            spec["title"],
+            SBX_SUMMARY.get(p["id"], " ".join(spec["description"].split())),
+            [f"git clone {url}", f"cd {name} && bash start-labspace.sh"],
+            readme_prereqs(os.path.join(SBX, p["id"], "README.md")),
+            [("Source", url), ("Test report", f"{url}/blob/main/HOST-TEST-REPORT.md")],
+        )
+    return sec
 
 
 out = [
@@ -73,45 +97,29 @@ out = [
     "",
     "# 🛠️ Labspaces",
     "",
-    "Real, hands-on Docker Workshop labs that run on **your own machine**. Each Labspace opens the",
-    "instructions in your browser next to a real terminal, and every command runs for real.",
+    "Hands-on labs that run on your own machine: instructions in your browser, next to a real terminal.",
     "",
 ] + sbx_section() + [
-    "## Docker Workshop Labspaces",
+    "## 🐳 Docker Workshop",
     "",
-    "Each of these opens the workshop instructions next to VS Code with a real terminal in your",
-    "browser (Mac, Windows or Linux), and every command runs for real against your Docker.",
-    "",
-    "**You need:** Docker Desktop (or Docker Engine with Compose v2.39+). To start a Labspace, run its",
-    "command, then open [http://localhost:3030](http://localhost:3030). Stop it with",
-    "`docker compose -f oci://<labspace> down`.",
-    "",
-    "Prefer not to install anything? Try the [Simspace](../simspace/) versions in your browser.",
-    "",
-    '<div class="grid cards" markdown>',
+    "Open [localhost:3030](http://localhost:3030) after starting. No install? Try the [Simspace](../simspace/) versions.",
     "",
 ]
 for p in published:
     t = tracks[p["track"]]
-    out += [
-        f"-   __{t['title']}__",
-        "",
-        "    ---",
-        "",
-        f"    {t['description']}",
-        "",
-        "    ```bash",
-        f"    docker compose -f oci://{p['artifact']} up -d",
-        "    ```",
-        "",
-        f"    [Workshop track]({p['docs']}) · "
-        f"[Source](https://github.com/{p['repo']}) · "
-        f"[Test report](https://github.com/{p['repo']}/blob/main/TEST-REPORT-published.md)",
-        "",
-    ]
-out += ["</div>", ""]
+    url = f"https://github.com/{p['repo']}"
+    out += card(
+        t["title"],
+        t["description"],
+        [f"docker compose -f oci://{p['artifact']} up -d",
+         f"# stop: docker compose -f oci://{p['artifact']} down"],
+        WORKSHOP_PREREQS,
+        [("Workshop track", p["docs"]), ("Source", url),
+         ("Test report", f"{url}/blob/main/TEST-REPORT-published.md")],
+    )
+
 if not published:
-    out.insert(-2, "_No Labspaces are published yet._\n")
+    out.append("_No Labspaces are published yet._\n")
 os.makedirs(os.path.join(ROOT, "docs", "labspace"), exist_ok=True)
 open(os.path.join(ROOT, "docs", "labspace", "index.md"), "w").write("\n".join(out))
 print(f"docs/labspace/index.md: {len(published)} Labspace(s) + {len(sbx_published)} Docker Sandboxes Labspace(s)")
