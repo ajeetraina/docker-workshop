@@ -99,6 +99,20 @@ def main():
         compose = f"docker compose -p {proj} -f oci://dockersamples/labspace -f {d}/compose.override.yaml -f {local}"
     ws = f"{proj}-workspace-1"
 
+    # Never run beside someone else's Labspace: every Labspace shares the fixed
+    # volumes labspace-socket-proxy and labspace-content, so a test's socket
+    # proxy deletes the other Labspace's Docker socket when it stops, and the
+    # cleanup below removes every labspace-resource container.
+    others = set()
+    for vol in ("labspace-socket-proxy", "labspace-content"):
+        for line in sh(f"docker ps --filter volume={vol} --format "
+                       "'{{.Label \"com.docker.compose.project\"}}'").stdout.split():
+            if not line.startswith("ls-"):
+                others.add(line)
+    if others:
+        sys.exit("another Labspace is running (compose project: " + ", ".join(sorted(others)) +
+                 "). Stop it first, e.g. docker compose -p <project> down; refusing to test.")
+
     # Fresh start: no earlier test Labspace may hold the shared ports/volumes.
     for p in sh("docker compose ls -aq").stdout.split():
         if p.startswith("ls-"):
