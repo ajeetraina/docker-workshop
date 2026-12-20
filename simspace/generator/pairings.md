@@ -1228,6 +1228,143 @@ Output (1 lines):
 sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
 ```
 
+## project-narwhal — docs/narwhal/install.md
+
+Command:
+
+```
+sbx version
+```
+
+Output (1 lines):
+
+```
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
+```
+
+## project-narwhal — docs/narwhal/sbxenv.md
+
+Command:
+
+```
+sbx kit inspect sbx/github-ssh:1.1.0
+```
+
+Output (10 lines):
+
+```
+
+  Name:         github-ssh
+  Kind:         mixin
+  Schema:       v3
+  Display:      GitHub SSH
+  Description:  Pre-populates GitHub host keys so SSH operations work without interactive host verification prompts.
+  Template:     docker.io/sbx/github-ssh@sha256:935717200f2a1867823d730b4377990989416679a4fbd2e053c60821999a271f
+  Policies:
+…
+```
+
+## project-narwhal — docs/narwhal/sbxenv.md
+
+Command:
+
+```
+sbx env plan
+```
+
+Output (20 lines):
+
+```
+ENVIRONMENT
+  Name:  narwhal-lab-demo
+  File:  /Users/you/narwhal-lab-demo/sbxenv.yaml
+
+SANDBOX
+  + narwhal-lab-demo
+      agent: shell
+
+…
+```
+
+## project-narwhal — docs/narwhal/sbxenv.md
+
+Command:
+
+```
+sbx env create
+```
+
+Output (28 lines):
+
+```
+SANDBOX
+  Name:       narwhal-lab-demo
+  Agent:      shell
+  Kits:       docker.io/sbx/shell@sha256:f75a445b85f15e0713b935c684c37b90acfa25569b0c1e095d28a9b6612adbe6
+              sbx/github-ssh:1.1.0
+  Workspace:  /Users/you/narwhal-lab-demo (rw)
+              /Users/you/narwhal-lab-demo/sbxenv.yaml (ro)
+  Image:      docker.io/sbx/shell@sha256:f75a445b85f15e0713b935c684c37b90acfa25569b0c1e095d28a9b6612adbe6
+…
+```
+
+## project-narwhal — docs/narwhal/sbxenv.md
+
+Command:
+
+```
+sbx env exec -- sh -c 'echo "APP_ENV=$APP_ENV"; cat README.md; grep -c github.com ~/.ssh/known_hosts'
+```
+
+Output (3 lines):
+
+```
+APP_ENV=workshop
+hello from the host
+3
+```
+
+## project-narwhal — docs/narwhal/sbxenv.md
+
+Command:
+
+```
+sbx env rm
+```
+
+Output (6 lines):
+
+```
+SANDBOX
+  - narwhal-lab-demo
+      agent: shell
+
+  0 to add · 0 to change · 1 to destroy
+Removed sandbox narwhal-lab-demo
+```
+
+## project-narwhal — docs/narwhal/terminal.md
+
+Command:
+
+```
+narwhal help
+```
+
+Output (10 lines):
+
+```
+usage: narwhal new [--prompt TEXT] [--sandbox NAME] [--file PATH ...]
+       narwhal start --sandbox NAME [--folder PATH] [--prompt TEXT] [-y]
+       narwhal open --sandbox NAME [--session ID]
+       narwhal search [QUERY]
+       narwhal settings [PAGE]
+       narwhal artifacts
+       narwhal quick-panel
+       narwhal sandboxes
+…
+```
+
 ## ai-governance — docs/ai-governance/setup.md
 
 Command:

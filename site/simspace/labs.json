@@ -131,6 +131,19 @@
       "tracking": null
     },
     {
+      "id": "project-narwhal",
+      "path": "labs/project-narwhal/labspace.yaml",
+      "kind": "lab",
+      "title": "Project Narwhal",
+      "description": "Project Narwhal is a Mac app that runs coding agents - Claude Code, Codex, or OpenCode - and brings their work back to one window.",
+      "icon": "sailing",
+      "tags": [
+        "Docker & AI"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
       "id": "ai-governance",
       "path": "labs/ai-governance/labspace.yaml",
       "kind": "lab",

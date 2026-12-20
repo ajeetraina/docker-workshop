@@ -8,7 +8,7 @@ catalog:
   icon: "verified_user"
   tags:
     - "Docker & Security"
-  order: 14
+  order: 15
 simulator: "simulator.yaml"
 terminals:
   - id: "host"

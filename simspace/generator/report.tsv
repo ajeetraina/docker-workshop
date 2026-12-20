@@ -105,6 +105,12 @@ cloud-sandboxes	cloud-sandbox/first-cloud-sandbox.md	8 commands	0 with documente
 cloud-sandboxes	cloud-sandbox/lifecycle.md	10 commands	0 with documented output
 cloud-sandboxes	cloud-sandbox/files-ports-ssh.md	6 commands	0 with documented output
 cloud-sandboxes	cloud-sandbox/environment-files.md	3 commands	0 with documented output
+project-narwhal	narwhal/overview.md	0 commands	0 with documented output
+project-narwhal	narwhal/install.md	3 commands	1 with documented output
+project-narwhal	narwhal/first-session.md	0 commands	0 with documented output
+project-narwhal	narwhal/sbxenv.md	6 commands	5 with documented output
+project-narwhal	narwhal/terminal.md	3 commands	1 with documented output
+project-narwhal	narwhal/going-further.md	1 commands	0 with documented output
 ai-governance	ai-governance/setup.md	11 commands	2 with documented output
 ai-governance	ai-governance/introduction.md	0 commands	0 with documented output
 ai-governance	ai-governance/policy-model.md	4 commands	0 with documented output

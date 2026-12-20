@@ -8,7 +8,7 @@ catalog:
   icon: "policy"
   tags:
     - "Docker & AI"
-  order: 11
+  order: 12
 simulator: "simulator.yaml"
 terminals:
   - id: "host"

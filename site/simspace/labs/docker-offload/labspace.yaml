@@ -8,7 +8,7 @@ catalog:
   icon: "bolt"
   tags:
     - "Docker Offload"
-  order: 17
+  order: 18
 simulator: "simulator.yaml"
 terminals:
   - id: "host"

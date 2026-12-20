@@ -8,7 +8,7 @@ catalog:
   icon: "shield"
   tags:
     - "Docker & Security"
-  order: 15
+  order: 16
 simulator: "simulator.yaml"
 terminals:
   - id: "host"
