@@ -113,7 +113,7 @@ when `mkdocs build` cleans `site/`.
 ## Known limitations
 
 - The runtime's lab header reads "Labspace" (hard-coded upstream). Each lab
-  title says "(Simulated)", and the terminal tab is labelled "Simulated terminal".
+  title has no "(Simulated)" suffix, and the terminal tab is labelled "Terminal 1".
 - Landing-page cards have no difficulty or duration: the Labspace docs don't
   state them, and Simspace doesn't invent them.
 - Links that are already broken in the Labspace docs (e.g. `lab6/a2a/compose.yaml`)

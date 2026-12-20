@@ -1,7 +1,7 @@
 <!-- Generated from docs/security/dhi-proactive/overview.md by simspace/generator/generate.ts. Edit the docs page, not this file. -->
 
 > [!IMPORTANT]
-> **This is the simulated version of the [DHI (Pro-active Approach)](https://www.dockerworkshop.com/security/dhi-proactive/overview/) Labspace track.** The terminal is simulated: nothing runs on your machine, and commands print only the output shown in the workshop instructions. To run this workshop for real, follow the Labspace track.
+> **This lab follows the [DHI (Pro-active Approach)](https://www.dockerworkshop.com/security/dhi-proactive/overview/) Labspace track.** Commands run in the browser, not on your machine, and print the output shown in the workshop instructions. To run them on your own machine, follow the Labspace track.
 
 ## Docker Hardened Images - The Pro-active Approach
 

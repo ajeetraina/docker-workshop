@@ -211,9 +211,9 @@
     </a>
     <span class="dw-modes__sep" aria-hidden="true">|</span>
     <a class="dw-modes__link" href="../../simspace/"
-       title="Browser-based simulated labs - no Docker install needed">
+       title="Browser-based labs - no Docker install needed">
       <span class="dw-modes__label">Simspace</span>
-      <span class="dw-modes__hint">Simulated, in-browser</span>
+      <span class="dw-modes__hint">In-browser</span>
     </a>
   </div>
 </nav>
@@ -4815,6 +4815,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#install-sbx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install sbx
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-check" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7070,6 +7081,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#install-sbx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install sbx
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-check" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -7138,15 +7160,22 @@ bash<span class="w"> </span>start-labspace.sh
 </ul>
 <h2 id="pick-your-operating-system">Pick your operating system</h2>
 <p>Choose the platform you're running <code>sbx</code> on. Later sections use this to show you the right install commands and file paths.</p>
-<h2 id="quick-check">Quick check</h2>
-<p>Verify sbx is installed:</p>
-<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>version
-</code></pre></div>
-<p>If it's not installed, then run the install command for your platform:</p>
+<h2 id="install-sbx">Install sbx</h2>
+<p>Run the install command for your platform:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS</label><label for="__tabbed_1_2">Windows</label><label for="__tabbed_1_3">Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>brew<span class="w"> </span>install<span class="w"> </span>docker/tap/sbx
+</code></pre></div>
+<p>You should see output like this:</p>
+<div class="highlight"><pre><span></span><code>==&gt; Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==&gt; Installing Cask sbx
+==&gt; Linking Binary &#39;sbx&#39; to &#39;/opt/homebrew/bin/sbx&#39;
+==&gt; Linking Bash Completion &#39;sbx&#39; to &#39;/opt/homebrew/etc/bash_completion.d/sbx&#39;
+==&gt; Linking Zsh Completion &#39;_sbx&#39; to &#39;/opt/homebrew/share/zsh/site-functions/_sbx&#39;
+==&gt; Linking Fish Completion &#39;sbx.fish&#39; to &#39;/opt/homebrew/share/fish/vendor_completions.d/sbx.fish&#39;
+🍺  sbx was successfully installed!
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -7181,6 +7210,13 @@ sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w
 </div>
 </div>
 </div>
+<h2 id="quick-check">Quick check</h2>
+<p>Verify sbx is installed:</p>
+<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>version
+</code></pre></div>
+<p>You should see output like this:</p>
+<div class="highlight"><pre><span></span><code>sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
+</code></pre></div>
 <p>Verify you're logged in to Docker:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>login
 </code></pre></div>

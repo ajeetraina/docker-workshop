@@ -3,49 +3,49 @@
   "page": 2,
   "text": "docker login",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "docker login dhi.io",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "docker scout config organization <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "git clone https://github.com/dockersamples/catalog-service-node\ncd catalog-service-node\n./demo/sdlc-e2e/setup.sh",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "docker rm $(docker ps -a -q) -f",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "npm install",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "docker build -t catalog-service --sbom=true --provenance=mode=max .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -80,7 +80,7 @@
   "page": 4,
   "text": "docker build -t catalog-service:slim --sbom=true --provenance=mode=max .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -104,84 +104,84 @@
   "page": 5,
   "text": "docker build -t catalog-service:dev --target dev .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "docker build -t catalog-service:prod --target final .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "docker images catalog-service",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 5,
   "text": "docker scout cves catalog-service:prod --only-severity critical,high --org <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 6,
   "text": "docker run --rm --user 1000:1000 catalog-service:slim \\\n    node -e \"console.log(process.getuid())\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 6,
   "text": "docker run --rm catalog-service:slim whoami",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 6,
   "text": "docker scout quickview catalog-service:slim --org <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "docker rm -f catalog-hardened catalog-hardened-tmpfs 2>/dev/null",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "docker run \\\n    -d \\\n    -p 3100:3000 \\\n    --read-only \\\n    --cap-drop=ALL \\\n    --user=65532 \\\n    --name catalog-hardened \\\n    catalog-service:slim",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "docker ps --filter name=catalog-hardened",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "curl http://localhost:3100",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "docker exec catalog-hardened sh -c \"echo test > /tmp/test.txt\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
@@ -195,91 +195,91 @@
   "page": 7,
   "text": "docker run \\\n    -d \\\n    -p 3101:3000 \\\n    --read-only \\\n    --tmpfs /tmp:noexec,nosuid,size=64m \\\n    --cap-drop=ALL \\\n    --user=65532 \\\n    --name catalog-hardened-tmpfs \\\n    catalog-service:slim",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "docker exec catalog-hardened-tmpfs sh -c \"echo test > /tmp/test.txt && cat /tmp/test.txt\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 7,
   "text": "docker rm -f catalog-hardened catalog-hardened-tmpfs",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "docker history catalog-service:slim",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "docker build --secret id=mysecret,src=./mysecret.txt -t myapp .",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "docker run --rm catalog-service:slim which npm   || echo \"npm not found - good\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "docker run --rm catalog-service:slim which yarn  || echo \"yarn not found - good\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "docker run --rm catalog-service:slim which git   || echo \"git not found - good\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "docker run --rm catalog-service:slim which curl    || echo \"curl not found - good\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "docker run --rm catalog-service:slim which wget    || echo \"wget not found - good\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "docker run --rm catalog-service:slim which apt-get || echo \"apt-get not found - good\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "docker run --rm catalog-service:slim which sudo    || echo \"sudo not found - good\"",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 8,
   "text": "docker scout cves catalog-service:slim --format only-packages --org <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  }
 ]

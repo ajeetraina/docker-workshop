@@ -3,13 +3,13 @@ version: "2.0"
 metadata:
   id: "docker-offload"
   title: "Docker Offload"
-  summary: "Simulated walkthrough of the Docker Offload Labspace track."
+  summary: "Walkthrough of the Docker Offload Labspace track."
 state:
   page: 0
 defaults:
   unmatched:
     stderr:
-      - "simspace: this command isn't part of this simulated lab."
+      - "simspace: this command isn't part of this lab."
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
@@ -85,7 +85,7 @@ scenarios:
         - "start"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c3"
@@ -149,7 +149,7 @@ scenarios:
         seq.c5: "2:1"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
         seq.c5: "2:1"

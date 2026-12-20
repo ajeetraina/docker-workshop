@@ -52,7 +52,13 @@ Every exercise from here depends on `sbx` running on your host. **Do not skip th
 sbx version
 ```
 
-Expected: a version string like `sbx 0.32.x`. If it's missing, jump back to **Setup** and install it.
+You should see output like this:
+
+```text
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
+```
+
+If it's missing, jump back to **Setup** and install it.
 
 Make sure you're logged in so org policy and secrets are available:
 

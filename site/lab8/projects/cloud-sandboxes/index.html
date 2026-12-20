@@ -211,9 +211,9 @@
     </a>
     <span class="dw-modes__sep" aria-hidden="true">|</span>
     <a class="dw-modes__link" href="../../../simspace/"
-       title="Browser-based simulated labs - no Docker install needed">
+       title="Browser-based labs - no Docker install needed">
       <span class="dw-modes__label">Simspace</span>
-      <span class="dw-modes__hint">Simulated, in-browser</span>
+      <span class="dw-modes__hint">In-browser</span>
     </a>
   </div>
 </nav>
@@ -7445,12 +7445,25 @@
 <li>A Docker Agentic Platform subscription (new accounts receive complimentary credits)</li>
 <li>An Anthropic API key for the Claude Code agent</li>
 </ul>
-<p>Check your version first:</p>
-<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>version
-</code></pre></div>
-<p>If you're below <code>0.45.0</code>, upgrade:</p>
+<p>Install or upgrade <code>sbx</code>:</p>
 <div class="highlight"><pre><span></span><code>brew<span class="w"> </span>install<span class="w"> </span>docker/tap/sbx<span class="w">        </span><span class="c1"># macOS</span>
 <span class="c1"># winget install -h Docker.sbx     # Windows</span>
+</code></pre></div>
+<p>You should see output like this:</p>
+<div class="highlight"><pre><span></span><code>==&gt; Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==&gt; Installing Cask sbx
+==&gt; Linking Binary &#39;sbx&#39; to &#39;/opt/homebrew/bin/sbx&#39;
+==&gt; Linking Bash Completion &#39;sbx&#39; to &#39;/opt/homebrew/etc/bash_completion.d/sbx&#39;
+==&gt; Linking Zsh Completion &#39;_sbx&#39; to &#39;/opt/homebrew/share/zsh/site-functions/_sbx&#39;
+==&gt; Linking Fish Completion &#39;sbx.fish&#39; to &#39;/opt/homebrew/share/fish/vendor_completions.d/sbx.fish&#39;
+🍺  sbx was successfully installed!
+</code></pre></div>
+<p>Then check your version (it must be <code>0.45.0</code> or later):</p>
+<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>version
+</code></pre></div>
+<p>You should see output like this:</p>
+<div class="highlight"><pre><span></span><code>sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
 </code></pre></div>
 <hr />
 <h2 id="part-1-build-and-test-locally">Part 1 - Build and test locally</h2>

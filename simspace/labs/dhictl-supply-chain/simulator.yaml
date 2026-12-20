@@ -3,13 +3,13 @@ version: "2.0"
 metadata:
   id: "dhictl-supply-chain"
   title: "Supply Chain with dhictl"
-  summary: "Simulated walkthrough of the Supply Chain with dhictl Labspace track."
+  summary: "Walkthrough of the Supply Chain with dhictl Labspace track."
 state:
   page: 0
 defaults:
   unmatched:
     stderr:
-      - "simspace: this command isn't part of this simulated lab."
+      - "simspace: this command isn't part of this lab."
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
@@ -44,7 +44,7 @@ scenarios:
         --o: "$HOME/.docker/cli-plugins/docker-dhi"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
   - id: "c3"
@@ -77,7 +77,7 @@ scenarios:
         --o: "$HOME/.docker/cli-plugins/docker-dhi"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
   - id: "c33"
@@ -99,7 +99,7 @@ scenarios:
         --s: "http://localhost:8090/health"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c34"
@@ -121,7 +121,7 @@ scenarios:
         --s: "http://localhost:8090/health"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c47"
@@ -138,7 +138,7 @@ scenarios:
         --destination: "<YOUR_ORG_NAME>/dhi-node-custom"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c50"
@@ -155,7 +155,7 @@ scenarios:
         --org: "<YOUR_ORG_NAME>"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
     completes: "page-06"
@@ -172,7 +172,7 @@ scenarios:
         --p: "8090:3000"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c49"
@@ -188,7 +188,7 @@ scenarios:
         --org: "<YOUR_ORG_NAME>"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c44"
@@ -203,7 +203,7 @@ scenarios:
         --r: "dhi.io/node,<YOUR_ORG_NAME>/dhi-node"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c15"
@@ -218,7 +218,7 @@ scenarios:
         --c: "400;"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c41"
@@ -233,7 +233,7 @@ scenarios:
         --platform: "linux/amd64"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c46"
@@ -248,7 +248,7 @@ scenarios:
         --org: "<YOUR_ORG_NAME>"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c48"
@@ -263,7 +263,7 @@ scenarios:
         --org: "<YOUR_ORG_NAME>"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c43"
@@ -277,7 +277,7 @@ scenarios:
         - "sha256:<digest>"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c29"
@@ -291,7 +291,7 @@ scenarios:
         --type: "image"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c30"
@@ -305,7 +305,7 @@ scenarios:
         --filter: "node"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c45"
@@ -319,7 +319,7 @@ scenarios:
         --org: "<YOUR_ORG_NAME>"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c23"
@@ -333,7 +333,7 @@ scenarios:
         --only-severity: "critical,high"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
     completes: "page-03"
@@ -365,7 +365,7 @@ scenarios:
         - "dhi.io/node:20-debian12"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c42"
@@ -378,7 +378,7 @@ scenarios:
         - "dhi.io/node:20-debian12"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
   - id: "c38"
@@ -391,7 +391,7 @@ scenarios:
         --format: "table {{.Repository}}:{{.Tag}}\\t{{.Size}}"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c12"
@@ -404,7 +404,7 @@ scenarios:
         --t: "product-catalog:baseline"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c20"
@@ -417,7 +417,7 @@ scenarios:
         --t: "product-catalog:vulnerable"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c32"
@@ -430,7 +430,7 @@ scenarios:
         --t: "product-catalog:hardened"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c22"
@@ -442,7 +442,7 @@ scenarios:
         - "product-catalog:vulnerable"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c28"
@@ -454,7 +454,7 @@ scenarios:
         - "list"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c39"
@@ -466,7 +466,7 @@ scenarios:
         - "product-catalog:hardened"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
     completes: "page-05"
@@ -478,7 +478,7 @@ scenarios:
         - "product-catalog:baseline"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c17"
@@ -489,7 +489,7 @@ scenarios:
         - "catalog"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
     completes: "page-02"
@@ -501,7 +501,7 @@ scenarios:
         - "Dockerfile"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c24"
@@ -514,7 +514,7 @@ scenarios:
         - "DHI_ORG=<YOUR_ORG_NAME>"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c27"
@@ -525,7 +525,7 @@ scenarios:
         - "dhi.io"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c37"
@@ -536,7 +536,7 @@ scenarios:
         - "catalog-hardened"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
   - id: "c10"
@@ -548,7 +548,7 @@ scenarios:
         --help: true
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
     completes: "page-01"
@@ -560,7 +560,7 @@ scenarios:
         --s: "http://localhost:8090/health"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c1"
@@ -570,7 +570,7 @@ scenarios:
         - "version"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
   - id: "c11"
@@ -580,7 +580,7 @@ scenarios:
         - "Dockerfile"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 2
   - id: "c18"
@@ -590,7 +590,7 @@ scenarios:
         - "scripts/introduce-vulnerabilities.sh"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c21"
@@ -600,7 +600,7 @@ scenarios:
         - "login"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
   - id: "c25"
@@ -610,7 +610,7 @@ scenarios:
         - "DHI_API_TOKEN=dckr_pat_xxxxxxxxxxxxxxxxxxxx"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c26"
@@ -620,7 +620,7 @@ scenarios:
         - "DHI_ORG=<YOUR_ORG_NAME>"
     then:
       output:
-        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
   - id: "c8"

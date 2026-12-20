@@ -3,35 +3,35 @@
   "page": 2,
   "text": "docker run -i -t ubuntu /bin/bash",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "git clone https://github.com/ajeetraina/labspace-developer-productivity\ncd labspace-developer-productivity\nCONTENT_PATH=$PWD docker compose up --watch",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "docker run -d --name postgres1 -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:latest",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "docker run -d --name postgres2 -e POSTGRES_PASSWORD=dev -p 5433:5432 postgres:13",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "docker run -d --name postgres3 -e POSTGRES_PASSWORD=dev -p 5434:5432 postgres:12",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  }
 ]

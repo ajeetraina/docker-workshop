@@ -3,56 +3,56 @@
   "page": 2,
   "text": "docker scout quickview catalog-service:slim --org <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "docker scout cves catalog-service:slim \\\n    --only-severity critical,high \\\n    --org <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "docker scout compare \\\n    --ignore-unchanged \\\n    --to catalog-service \\\n    catalog-service:slim \\\n    --org <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 2,
   "text": "docker scout recommendations catalog-service:slim --org <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 3,
   "text": "docker scout cves catalog-service:slim \\\n    --only-severity critical,high \\\n    --org <YOUR_ORG> \\\n    --exit-code",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 4,
   "text": "docker scout recommendations catalog-service:slim --org <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 4,
   "text": "docker scout compare \\\n    --ignore-unchanged \\\n    --to catalog-service \\\n    catalog-service:slim \\\n    --org <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 4,
   "text": "docker scout compare \\\n    --to registry.example.com/catalog-service:prod \\\n    catalog-service:candidate \\\n    --org <YOUR_ORG>",
   "output": [
-   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  }
 ]

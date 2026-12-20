@@ -211,9 +211,9 @@
     </a>
     <span class="dw-modes__sep" aria-hidden="true">|</span>
     <a class="dw-modes__link" href="../../simspace/"
-       title="Browser-based simulated labs - no Docker install needed">
+       title="Browser-based labs - no Docker install needed">
       <span class="dw-modes__label">Simspace</span>
-      <span class="dw-modes__hint">Simulated, in-browser</span>
+      <span class="dw-modes__hint">In-browser</span>
     </a>
   </div>
 </nav>
@@ -3257,10 +3257,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-1-verify-sbx-is-installed" class="md-nav__link">
+  <a href="#step-1-install-sbx" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 1 - Verify sbx is installed
+        Step 1 - Install sbx
       
     </span>
   </a>
@@ -7170,10 +7170,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#step-1-verify-sbx-is-installed" class="md-nav__link">
+  <a href="#step-1-install-sbx" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Step 1 - Verify sbx is installed
+        Step 1 - Install sbx
       
     </span>
   </a>
@@ -7353,20 +7353,32 @@
 </tbody>
 </table>
 <hr />
-<h2 id="step-1-verify-sbx-is-installed">Step 1 - Verify sbx is installed</h2>
-<p>Open a terminal on your host machine and run:</p>
-<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>version
+<h2 id="step-1-install-sbx">Step 1 - Install sbx</h2>
+<p>Open a terminal on your host machine and install <code>sbx</code>.</p>
+<p><strong>macOS</strong></p>
+<div class="highlight"><pre><span></span><code>brew<span class="w"> </span>install<span class="w"> </span>docker/tap/sbx
 </code></pre></div>
-<p>Expected output: a version string like <code>sbx 0.21.0</code> or similar.</p>
-<p>If you see <code>command not found</code>, install sbx first:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># macOS</span>
-brew<span class="w"> </span>install<span class="w"> </span>docker/tap/sbx
-
-<span class="c1"># Linux</span>
-curl<span class="w"> </span>-fsSL<span class="w"> </span>https://get.docker.com<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span><span class="nv">REPO_ONLY</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>sh
+<p>You should see output like this:</p>
+<div class="highlight"><pre><span></span><code>==&gt; Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==&gt; Installing Cask sbx
+==&gt; Linking Binary &#39;sbx&#39; to &#39;/opt/homebrew/bin/sbx&#39;
+==&gt; Linking Bash Completion &#39;sbx&#39; to &#39;/opt/homebrew/etc/bash_completion.d/sbx&#39;
+==&gt; Linking Zsh Completion &#39;_sbx&#39; to &#39;/opt/homebrew/share/zsh/site-functions/_sbx&#39;
+==&gt; Linking Fish Completion &#39;sbx.fish&#39; to &#39;/opt/homebrew/share/fish/vendor_completions.d/sbx.fish&#39;
+🍺  sbx was successfully installed!
+</code></pre></div>
+<p><strong>Linux</strong></p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://get.docker.com<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span><span class="nv">REPO_ONLY</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>sh
 sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>docker-sbx
 sudo<span class="w"> </span>usermod<span class="w"> </span>-aG<span class="w"> </span>kvm<span class="w"> </span><span class="nv">$USER</span>
 newgrp<span class="w"> </span>kvm
+</code></pre></div>
+<p>Then verify that <code>sbx</code> is installed:</p>
+<div class="highlight"><pre><span></span><code>sbx<span class="w"> </span>version
+</code></pre></div>
+<p>You should see output like this:</p>
+<div class="highlight"><pre><span></span><code>sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
 </code></pre></div>
 <hr />
 <h2 id="step-2-log-in-to-docker">Step 2 - Log in to Docker</h2>

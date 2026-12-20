@@ -332,6 +332,41 @@ docker-cerebras-demo-mcp-gateway-1     docker/mcp-gateway:latest           "/doc
 Command:
 
 ```
+brew install docker/tap/sbx
+```
+
+Output (8 lines):
+
+```
+==> Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==> Installing Cask sbx
+==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
+==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
+==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
+==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
+🍺  sbx was successfully installed!
+```
+
+## docker-sandboxes — docs/lab8/getting-started.md
+
+Command:
+
+```
+sbx version
+```
+
+Output (1 lines):
+
+```
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
+```
+
+## docker-sandboxes — docs/lab8/getting-started.md
+
+Command:
+
+```
 sbx login
 ```
 
@@ -742,6 +777,42 @@ Sandbox 'sbxenv-demo' removed
 Removed secrets scoped to "sbxenv-demo"
 ```
 
+## docker-sandboxes — docs/lab8/projects/cloud-sandboxes.md
+
+Command:
+
+```
+brew install docker/tap/sbx        # macOS
+# winget install -h Docker.sbx     # Windows
+```
+
+Output (8 lines):
+
+```
+==> Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==> Installing Cask sbx
+==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
+==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
+==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
+==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
+🍺  sbx was successfully installed!
+```
+
+## docker-sandboxes — docs/lab8/projects/cloud-sandboxes.md
+
+Command:
+
+```
+sbx version
+```
+
+Output (1 lines):
+
+```
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
+```
+
 ## sandboxes-raspberry-pi — docs/raspberry-pi/setup.md
 
 Command:
@@ -1121,6 +1192,77 @@ Removed sandbox pi-lab-3
 Removed sandbox pi-claude
 ```
 
+## cloud-sandboxes — docs/cloud-sandbox/getting-started.md
+
+Command:
+
+```
+brew install docker/tap/sbx        # macOS
+# winget install -h Docker.sbx     # Windows
+```
+
+Output (8 lines):
+
+```
+==> Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==> Installing Cask sbx
+==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
+==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
+==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
+==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
+🍺  sbx was successfully installed!
+```
+
+## cloud-sandboxes — docs/cloud-sandbox/getting-started.md
+
+Command:
+
+```
+sbx version
+```
+
+Output (1 lines):
+
+```
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
+```
+
+## ai-governance — docs/ai-governance/setup.md
+
+Command:
+
+```
+brew install docker/tap/sbx
+```
+
+Output (8 lines):
+
+```
+==> Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==> Installing Cask sbx
+==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
+==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
+==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
+==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
+🍺  sbx was successfully installed!
+```
+
+## ai-governance — docs/ai-governance/setup.md
+
+Command:
+
+```
+sbx version
+```
+
+Output (1 lines):
+
+```
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
+```
+
 ## ai-governance — docs/ai-governance/network-demo.md
 
 Command:
@@ -1189,6 +1331,20 @@ Output (3 lines):
 ERROR: failed to create sandbox: ... status 403: mount policy denied:
 /private/tmp/outside-workdemo: no applicable policies for
 op(action=fs:mount:write, resource=fs:path:/private/tmp/outside-workdemo)
+```
+
+## ai-governance — docs/ai-governance/mcp-hands-on.md
+
+Command:
+
+```
+sbx version
+```
+
+Output (1 lines):
+
+```
+sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
 ```
 
 ## ai-governance — docs/ai-governance/mcp-hands-on.md
