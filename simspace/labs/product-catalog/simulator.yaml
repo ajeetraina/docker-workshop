@@ -13,7 +13,7 @@ defaults:
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
-  - id: "c15"
+  - id: "c19"
     when:
       command:
         - "docker"
@@ -32,6 +32,38 @@ scenarios:
       state:
         page: 5
     completes: "page-05"
+  - id: "c13"
+    when:
+      command:
+        - "curl"
+      args:
+        "0": "localhost:3000/api/products"
+        "1": "\\\n"
+        --s: true
+        --X: "POST"
+        --H: "Content-Type: application/json"
+        --d: "{\"name\":\"New Product\",\"description\":\"A fancy description for an awesome product\",\"upc\":\"100000000004\",\"price\":100}"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+    completes: "page-03"
+  - id: "c14"
+    when:
+      command:
+        - "curl"
+      args:
+        "0": "localhost:3000/api/products"
+        --s: true
+        --X: "POST"
+        --H: "Content-Type: application/json"
+        --d: "{\"name\":\"New Product\",\"description\":\"A fancy description for an awesome product\",\"upc\":\"100000000004\",\"price\":100}"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
   - id: "c1"
     when:
       command:
@@ -53,7 +85,7 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
-  - id: "c16"
+  - id: "c20"
     when:
       command:
         - "docker"
@@ -67,7 +99,7 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 5
-  - id: "c17"
+  - id: "c21"
     when:
       command:
         - "docker"
@@ -95,7 +127,7 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
-  - id: "c19"
+  - id: "c23"
     when:
       command:
         - "docker"
@@ -108,7 +140,7 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 6
-  - id: "c20"
+  - id: "c24"
     when:
       command:
         - "docker"
@@ -134,7 +166,6 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
-    completes: "page-03"
   - id: "c9"
     when:
       command:
@@ -148,7 +179,7 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
-  - id: "c18"
+  - id: "c22"
     when:
       command:
         - "git"
@@ -194,7 +225,7 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
-  - id: "c13"
+  - id: "c17"
     when:
       command:
         - "npm"
@@ -205,7 +236,7 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 4
-  - id: "c14"
+  - id: "c18"
     when:
       command:
         - "npm"
@@ -266,3 +297,21 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
+  - id: "c15"
+    when:
+      command:
+        - "curl"
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1
+  - id: "c16"
+    when:
+      command:
+        - "-d"
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1

@@ -7423,7 +7423,9 @@ postgres=#
 <li>-W - forces psql to ask for the user password before connecting to the database</li>
 </ul>
 <h2 id="listing-all-the-databases-l">Listing all the databases - \l</h2>
-<div class="highlight"><pre><span></span><code>                                                    List of databases
+<p>At the <code>postgres=#</code> prompt, run <code>\l</code>:</p>
+<div class="highlight"><pre><span></span><code>postgres=# \l
+                                                    List of databases
    Name    |  Owner   | Encoding | Locale Provider |  Collate   |   Ctype    | Locale | ICU Rules |   Access privileges   
 -----------+----------+----------+-----------------+------------+------------+--------+-----------+-----------------------
  postgres  | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | 
@@ -7449,8 +7451,9 @@ res=CTc/postgres
 postgres=#
 </code></pre></div>
 <h2 id="run-the-following-command-to-show-the-database-activity">Run the following command to show the database activity:</h2>
-<div class="highlight"><pre><span></span><code>SELECT * from pg_stat_activity;  &lt;--- DONT FORGET &quot;;&quot;
+<div class="highlight"><pre><span></span><code>SELECT * from pg_stat_activity;
 </code></pre></div>
+<p>Don't forget the <code>;</code> at the end: <code>psql</code> only runs the query once it sees it.</p>
 <h2 id="result">Result:</h2>
 <div class="highlight"><pre><span></span><code>datid | datname  | pid | leader_pid | usesysid | usename  | application_name | client_addr | client_host
 name | client_port |         backend_start         |          xact_start           |          query_start
@@ -7475,6 +7478,7 @@ name | client_port |         backend_start         |          xact_start        
        |          |  65 |            |       10 | postgres |                  |             |            
 :
 </code></pre></div>
+<p>Press <code>q</code> to close the result, type <code>\q</code> to quit <code>psql</code>, and type <code>exit</code> to leave the container.</p>
 <h2 id="remove-the-container">Remove the container</h2>
 <p>Exit <code>psql</code> with <code>\q</code>, then stop and remove all three Postgres containers in a single step:</p>
 <div class="highlight"><pre><span></span><code>docker rm -f postgres1 postgres2 postgres3
