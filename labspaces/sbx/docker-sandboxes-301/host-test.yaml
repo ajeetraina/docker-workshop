@@ -1,0 +1,21 @@
+# Reviewed exceptions for labspaces/sbx/test_host.py (see that file).
+# This lab creates real (billed) cloud sandboxes; every one is removed by the
+# lessons themselves and again by cleanup below.
+substitute:
+  - run: sbx attach codex-demo --cloud
+    with: sbx ls --cloud | grep -E 'SANDBOX|codex-demo'
+    reason: attach opens an interactive agent session; the test checks the sandbox is up instead.
+  - run: sbx env run dhi-mixin
+    with: sbx env create --force dhi-mixin
+    reason: env run asks for approval and attaches the agent; env create --force applies the same file without attaching.
+  - run: sbx env plan dhi-mixin
+    with: export OPENAI_API_KEY=sk-test-not-real GITHUB_TOKEN=ghp-test-not-real; sbx env plan dhi-mixin
+    reason: "the lesson exports the learner's real keys first (a no-test block); the test exports dummy values, so the sandbox is created with sandbox-scoped dummy secrets and Codex is never called."
+cleanup:
+  - sbx rm --force my-project-cloud codex-demo codex-dhi-demo --cloud >/dev/null 2>&1 || true
+  - sbx env rm --force dhi-mixin >/dev/null 2>&1 || true
+  - sbx rm --force my-project codex-dhi-demo >/dev/null 2>&1 || true
+expect_fail:
+  - run: sbx policy init balanced --sandbox codex-dhi-demo --cloud
+    error: "network policy is in Docker governance"
+    reason: "the test account's network policy is managed by Docker governance; the lesson says this step is then refused and to skip to the deny rules (which still apply). Without governance it succeeds."

@@ -1,0 +1,34 @@
+title: Docker Sandboxes 201 — Kits
+description: |
+  Author your own Docker Sandbox kits — package a tool and its network rule,
+  put a language runtime in the box, give agents reusable skills, connect to
+  services without exposing credentials, make kits configurable, capture them
+  in sbxenv.yaml, and publish and sign them.
+
+# The terminal tabs are a real terminal on your machine (ttyd, started by
+# start-labspace.sh), because sbx's microVMs can't run inside a container.
+services:
+  - title: Terminal 1
+    id: term1
+    url: http://localhost:8085
+    icon: terminal
+  - title: Terminal 2
+    id: term2
+    url: http://localhost:8085
+    icon: terminal
+
+sections:
+  - title: Build your first kit
+    contentPath: 00-build-your-first-kit.md
+  - title: Add tools and runtimes
+    contentPath: 01-tools-and-runtimes.md
+  - title: Give your agents reusable skills
+    contentPath: 02-reusable-skills.md
+  - title: Connect to services without exposing credentials
+    contentPath: 03-connect-to-services.md
+  - title: Make your kits configurable
+    contentPath: 04-configurable-kits.md
+  - title: Publish and share your kits
+    contentPath: 05-publish-and-share.md
+  - title: Clean up and next steps
+    contentPath: 06-clean-up.md

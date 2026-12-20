@@ -8,9 +8,54 @@ hide:
 
 # 🛠️ Labspaces
 
-Real, hands-on Docker Workshop labs that run on **your own machine** (Mac, Windows or Linux).
-Each Labspace opens the workshop instructions next to VS Code with a real terminal in your
-browser, and every command runs for real against your Docker.
+Real, hands-on Docker Workshop labs that run on **your own machine**. Each Labspace opens the
+instructions in your browser next to a real terminal, and every command runs for real.
+
+## 🧪 Docker Sandboxes: 101 → 201 → 301
+
+A learning path for [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`), which run
+each AI agent in its own **microVM**. A microVM can't nest inside a container, so in these
+Labspaces the terminal tabs are **a real terminal on your machine** (via `ttyd`, listening
+on 127.0.0.1 only) and every `sbx` command runs there.
+
+**You need:** Docker Desktop, the `sbx` CLI (signed in), and `ttyd` — on macOS:
+`brew install docker/tap/sbx ttyd`. Start a Labspace with its commands, open
+[http://localhost:3030](http://localhost:3030), and press **Ctrl+C** to stop it.
+
+<div class="grid cards" markdown>
+
+-   __Docker Sandboxes 101__
+
+    ---
+
+    Get started with Docker Sandboxes. Learn the mental model (box, door guard, pretend key, kits), run your first AI agent in a real microVM sandbox, customize it with a kit and a network rule, and capture the whole environment in an `sbxenv.yaml` anyone can reproduce.
+
+    ```bash
+    git clone https://github.com/ajeetraina/labspace-docker-sandboxes-101
+    cd labspace-docker-sandboxes-101 && bash start-labspace.sh
+    ```
+
+    [Source](https://github.com/ajeetraina/labspace-docker-sandboxes-101) · [Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-101/blob/main/HOST-TEST-REPORT.md)
+
+-   __Docker Sandboxes 201 — Kits__
+
+    ---
+
+    Author your own Docker Sandbox kits — package a tool and its network rule, put a language runtime in the box, give agents reusable skills, connect to services without exposing credentials, make kits configurable, capture them in sbxenv.yaml, and publish and sign them.
+
+    ```bash
+    git clone https://github.com/ajeetraina/labspace-docker-sandboxes-201
+    cd labspace-docker-sandboxes-201 && bash start-labspace.sh
+    ```
+
+    [Source](https://github.com/ajeetraina/labspace-docker-sandboxes-201) · [Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-201/blob/main/HOST-TEST-REPORT.md)
+
+</div>
+
+## Docker Workshop Labspaces
+
+Each of these opens the workshop instructions next to VS Code with a real terminal in your
+browser (Mac, Windows or Linux), and every command runs for real against your Docker.
 
 **You need:** Docker Desktop (or Docker Engine with Compose v2.39+). To start a Labspace, run its
 command, then open [http://localhost:3030](http://localhost:3030). Stop it with

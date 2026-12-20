@@ -1,0 +1,37 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Acme deploy API
+description: Read access to the Acme deploy API, with a proxy-managed token
+
+args:
+  team:
+    required: true
+    pattern: "^[a-z][a-z0-9-]*$"
+    description: Team slug, as used in the Acme API (for example, payments)
+  environment:
+    default: staging
+    enum: [staging, production]
+    description: Which Acme API environment the agent may call
+    env: ACME_ENV
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@2
+    config:
+      runtime:
+        allow:
+          - hosts: [api.acme.example.com]
+            methods: [GET, HEAD]
+            paths: [/v1/**]
+  - type: com.docker.sandbox/credential@1
+    description: Acme deploy API token
+    config:
+      service: acme-deploy
+      phase: runtime
+      apiKey:
+        name: ACME_API_TOKEN
+        proxyManaged: true
+        inject:
+          - domain: api.acme.example.com
+            header: Authorization
+            format: "Bearer %s"

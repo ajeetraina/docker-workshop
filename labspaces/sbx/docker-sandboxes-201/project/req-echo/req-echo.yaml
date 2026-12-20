@@ -1,0 +1,19 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: req-echo
+description: Echo an HTTP request through httpbin.org to see what a client sent
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - httpbin.org
+
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      content: |
+        # req-echo
+        `req-echo <path> [curl options]` sends a request to
+        https://httpbin.org/anything/<path> and prints what the server received.

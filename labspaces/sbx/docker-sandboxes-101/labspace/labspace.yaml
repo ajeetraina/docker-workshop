@@ -1,0 +1,32 @@
+title: Docker Sandboxes 101
+description: |
+  Get started with Docker Sandboxes. Learn the mental model (box, door guard,
+  pretend key, kits), run your first AI agent in a real microVM sandbox,
+  customize it with a kit and a network rule, and capture the whole environment
+  in an `sbxenv.yaml` anyone can reproduce.
+
+# The terminal tabs are a real terminal on your machine (ttyd, started by
+# start-labspace.sh), because sbx's microVMs can't run inside a container.
+services:
+  - title: Terminal 1
+    id: term1
+    url: http://localhost:8085
+    icon: terminal
+  - title: Terminal 2
+    id: term2
+    url: http://localhost:8085
+    icon: terminal
+
+sections:
+  - title: What is a sandbox?
+    contentPath: 01-introduction.md
+  - title: Why agents need a new trust boundary
+    contentPath: 02-trust-boundary.md
+  - title: Run your first AI agent
+    contentPath: 03-first-agent.md
+  - title: Customize your sandbox with kits
+    contentPath: 04-kits.md
+  - title: Define and share your environment
+    contentPath: 05-share-environment.md
+  - title: Clean up and next steps
+    contentPath: 06-next-steps.md

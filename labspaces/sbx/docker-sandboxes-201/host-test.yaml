@@ -1,0 +1,35 @@
+# Reviewed exceptions for labspaces/sbx/test_host.py (see that file).
+substitute:
+  - run: sbx run sbx/shell:1.1.0 --name acme-auth
+    with: expect "$SBX_LABS/approve.exp" sbx create sbx/shell:1.1.0 . --name acme-auth --kit ./acme-api --kit-arg team=payments | perl -pe 's/\e\[[0-9;?]*[a-zA-Z]//g; s/\e\][^\a]*(\a|\e\\)//g'
+    reason: "the binding approval is an interactive prompt; the test answers it with 1 (Approve all), as the lesson says."
+  - run: sbx run sbx/shell:1.1.0 --name req-echo-test
+    with: sbx create sbx/shell:1.1.0 . --name req-echo-test --kit ./req-echo
+    reason: sbx run attaches an interactive shell; sbx create makes the same sandbox, and the in-sandbox steps run via sbx exec.
+  - run: sbx run sbx/shell:1.1.0 --name hello-go
+    with: sbx create sbx/shell:1.1.0 . --name hello-go --kit ./go-toolchain
+    reason: sbx run attaches an interactive shell; sbx create makes the same sandbox, and the in-sandbox steps run via sbx exec.
+  - run: sbx run sbx/shell:1.1.0 --name acme-skills-demo
+    with: sbx create sbx/shell:1.1.0 . --name acme-skills-demo --kit sbx/claude-mixin:2.1.329 --kit ./acme-skills
+    reason: sbx run attaches an interactive shell; sbx create makes the same sandbox, and the in-sandbox steps run via sbx exec.
+  - run: sbx secret set acme-deploy
+    with: echo acme-demo-token-not-real | sbx secret set acme-deploy -f
+    reason: the lesson asks the learner to type any demo value at the prompt.
+  - run: sbx env run
+    with: sbx env create --force
+    reason: sbx env run asks for approval and attaches; env create --force applies the same file without attaching.
+  - run: export DOCKERHUB_USER=your-dockerhub-username
+    with: export DOCKERHUB_USER=ajeetraina777
+    reason: the learner puts their own namespace here; the test pushes to the workshop's test namespace.
+  - run: ./kit-tck validate
+    with: '"$KIT_TCK" validate $DOCKERHUB_USER/acme-api:1.0.0'
+    reason: "kit-tck 3.0.0-m.14, downloaded from the sandbox-kit-spec releases as the lesson describes."
+expect_fail:
+  - run: sbx create sbx/shell:1.1.0 --name acme-payments --kit ./acme-api
+    error: "requires an argument: team"
+    reason: the lesson shows creation refusing when the required team argument is missing.
+cleanup:
+  - sbx env rm --force >/dev/null 2>&1 || true
+  - sbx rm --force req-echo-test hello-go acme-skills-demo acme-auth acme-payments >/dev/null 2>&1 || true
+  - sbx secret rm acme-deploy -f >/dev/null 2>&1 || true
+  - python3 -c "import os,yaml; p=os.path.expanduser('~/.config/sbx/credentials.yaml'); d=yaml.safe_load(open(p)); b=d.get('bindings',{}); b.pop('acme-deploy',None) is not None and yaml.safe_dump(d,open(p,'w'),sort_keys=False,indent=4)"

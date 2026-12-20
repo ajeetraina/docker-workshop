@@ -1,0 +1,26 @@
+# Sandbox environment definition for this project.
+#
+#   sbx env run     # create the sandbox exactly as described below and attach
+#   sbx env rm      # tear it down
+#
+# Checked into the repo, this is the single source of truth for the sandbox this
+# project expects. Anyone who clones it gets the same box with one command.
+schemaVersion: "1"
+
+# Its own sandbox name, so it doesn't collide with the ones you made by hand.
+name: claude-env
+
+# The AI coding agent to run in the box.
+agent: claude
+
+# Mount this project directory into the sandbox (without this, nothing is mounted).
+workspace: .
+
+# Kits layer tools + network rules into the sandbox without a Dockerfile.
+kits:
+  - docker.io/sbx/mise:latest
+
+# Publish sandbox port 8000 on host port 18000 (8000 is often taken on laptops).
+ports:
+  - sandbox: 8000
+    host: 18000

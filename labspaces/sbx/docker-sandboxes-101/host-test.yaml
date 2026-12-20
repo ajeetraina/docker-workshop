@@ -1,0 +1,19 @@
+# Reviewed exceptions for labspaces/sbx/test_host.py (see that file).
+substitute:
+  - run: sbx run claude --name claude-mise --kit sbx/mise
+    with: sbx create claude . --name claude-mise --kit sbx/mise
+    reason: sbx run attaches an interactive agent session; sbx create makes the same sandbox without attaching.
+  - run: sbx run claude
+    with: sbx create claude .
+    reason: sbx run attaches an interactive agent session; sbx create makes the same sandbox without attaching.
+  - run: sbx env run
+    with: sbx env create --force
+    reason: sbx env run asks for approval and attaches the agent; env create --force applies the same file without attaching.
+expect_fail:
+  - run: sbx run claude --name claude-mise --kit sbx/mise
+    error: already exists
+    reason: the lesson shows that re-using a name with --kit fails.
+cleanup:
+  - sbx env rm --force >/dev/null 2>&1 || true
+  - sbx rm --force claude-project claude-mise >/dev/null 2>&1 || true
+  - sbx policy rm network --resource api.internal.example.com --force >/dev/null 2>&1 || true
