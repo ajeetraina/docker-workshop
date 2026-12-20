@@ -35,6 +35,13 @@
   ]
  },
  {
+  "page": 3,
+  "text": "curl -s -X POST localhost:3000/api/products -H 'Content-Type: application/json' \\\n  -d '{\"name\":\"New Product\",\"description\":\"A fancy description for an awesome product\",\"upc\":\"100000000004\",\"price\":100}'",
+  "output": [
+   "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
   "page": 4,
   "text": "npm run unit-test",
   "output": [

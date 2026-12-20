@@ -111,9 +111,17 @@ npm run dev
 ```
 
 
-### Accessing the Web Client
+### Create a few products
 
-- Open the web client (http://localhost:5173) and create a few products.
+Keep `npm run dev` running. In a second terminal, create a few products through the API:
+
+```text no-run-button
+for i in 1 2 3; do
+  curl -s -X POST localhost:3000/api/products -H 'Content-Type: application/json' \
+    -d "{\"name\":\"New Product\",\"description\":\"A fancy description for an awesome product\",\"upc\":\"10000000000$i\",\"price\":100}"
+  echo
+done
+```
 
 ### Accessing the database visualizer 
 
@@ -162,7 +170,12 @@ In VS Code, open the `src/services/ProductService.js` file and add the following
 upc: product.upc,
 ```
 
-Save the file and create a new product using the web UI. 
+Save the file and create a new product through the API:
+
+```bash
+curl -s -X POST localhost:3000/api/products -H 'Content-Type: application/json' \
+  -d '{"name":"New Product","description":"A fancy description for an awesome product","upc":"100000000004","price":100}'
+```
 
 
 <img width="1191" alt="image" src="https://github.com/user-attachments/assets/32c5ba6c-60c1-403b-9962-50c501a5e996" />

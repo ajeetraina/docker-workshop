@@ -724,10 +724,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#accessing-the-web-client" class="md-nav__link">
+  <a href="#create-a-few-products" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Accessing the Web Client
+        Create a few products
       
     </span>
   </a>
@@ -7177,10 +7177,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#accessing-the-web-client" class="md-nav__link">
+  <a href="#create-a-few-products" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Accessing the Web Client
+        Create a few products
       
     </span>
   </a>
@@ -7344,10 +7344,14 @@ This enables security scanning capabilities for the workshop</p>
 <div class="highlight"><pre><span></span><code>npm install
 npm run dev
 </code></pre></div>
-<h3 id="accessing-the-web-client">Accessing the Web Client</h3>
-<ul>
-<li>Open the web client (http://localhost:5173) and create a few products.</li>
-</ul>
+<h3 id="create-a-few-products">Create a few products</h3>
+<p>Keep <code>npm run dev</code> running. In a second terminal, create a few products through the API:</p>
+<div class="highlight"><pre><span></span><code>for i in 1 2 3; do
+  curl -s -X POST localhost:3000/api/products -H &#39;Content-Type: application/json&#39; \
+    -d &quot;{\&quot;name\&quot;:\&quot;New Product\&quot;,\&quot;description\&quot;:\&quot;A fancy description for an awesome product\&quot;,\&quot;upc\&quot;:\&quot;10000000000$i\&quot;,\&quot;price\&quot;:100}&quot;
+  echo
+done
+</code></pre></div>
 <h3 id="accessing-the-database-visualizer">Accessing the database visualizer</h3>
 <ul>
 <li>
@@ -7381,7 +7385,10 @@ catalog=# SELECT * FROM products;
 <p>In VS Code, open the <code>src/services/ProductService.js</code> file and add the following to the publishEvent on line ~52:</p>
 <div class="highlight"><pre><span></span><code>upc: product.upc,
 </code></pre></div>
-<p>Save the file and create a new product using the web UI. </p>
+<p>Save the file and create a new product through the API:</p>
+<div class="highlight"><pre><span></span><code>curl -s -X POST localhost:3000/api/products -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&quot;name&quot;:&quot;New Product&quot;,&quot;description&quot;:&quot;A fancy description for an awesome product&quot;,&quot;upc&quot;:&quot;100000000004&quot;,&quot;price&quot;:100}&#39;
+</code></pre></div>
 <p><img width="1191" alt="image" src="https://github.com/user-attachments/assets/32c5ba6c-60c1-403b-9962-50c501a5e996" /></p>
 <p>Validate the message has the expected contents.</p>
 
