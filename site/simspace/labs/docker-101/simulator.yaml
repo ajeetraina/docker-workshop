@@ -61,7 +61,6 @@ scenarios:
         - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
-    completes: "page-03"
   - id: "c2"
     when:
       command:
@@ -112,6 +111,20 @@ scenarios:
         - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
+  - id: "c9"
+    when:
+      command:
+        - "docker"
+        - "exec"
+      args:
+        "0": "bash"
+        --it: "postgres1"
+    then:
+      output:
+        - "(simulated) ✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+    completes: "page-03"
   - id: "c3"
     when:
       command:

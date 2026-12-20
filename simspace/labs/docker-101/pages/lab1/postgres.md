@@ -32,7 +32,13 @@ docker run -d --name postgres3 -e POSTGRES_PASSWORD=dev -p 5434:5432 postgres:12
 ```
 
 
-Open Docker Dashboard and run the following commands:
+Open a shell inside the `postgres1` container. In Docker Desktop, go to **Containers**, select `postgres1` and open the **Exec** tab. Or, from a terminal, run:
+
+```bash
+docker exec -it postgres1 bash
+```
+
+At the container's `#` prompt, connect with `psql`. When asked for the password, enter `dev` (the `POSTGRES_PASSWORD` value from the `docker run` command):
 
 ```text no-run-button
 # psql -d postgres -U postgres -W
@@ -51,8 +57,10 @@ The above command includes three flags:
 
 ## Listing all the databases - \l
 
-```text no-run-button
+At the `postgres=#` prompt, run `\l`:
 
+```text no-run-button
+postgres=# \l
                                                     List of databases
    Name    |  Owner   | Encoding | Locale Provider |  Collate   |   Ctype    | Locale | ICU Rules |   Access privileges   
 -----------+----------+----------+-----------------+------------+------------+--------+-----------+-----------------------
@@ -86,8 +94,10 @@ postgres=#
 ## Run the following command to show the database activity:
 
 ```text no-run-button
-SELECT * from pg_stat_activity;  <--- DONT FORGET ";"
+SELECT * from pg_stat_activity;
 ```
+
+Don't forget the `;` at the end: `psql` only runs the query once it sees it.
 
 ## Result:
 
@@ -117,6 +127,7 @@ name | client_port |         backend_start         |          xact_start        
 ```
 
 
+Press `q` to close the result, type `\q` to quit `psql`, and type `exit` to leave the container.
 
 ## Remove the container
 

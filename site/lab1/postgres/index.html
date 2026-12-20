@@ -7181,7 +7181,10 @@ service, all the way to local AI with Docker Model Runner and the MCP Gateway:</
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>docker run -d --name postgres3 -e POSTGRES_PASSWORD=dev -p 5434:5432 postgres:12
 </code></pre></div>
-<p>Open Docker Dashboard and run the following commands:</p>
+<p>Open a shell inside the <code>postgres1</code> container. In Docker Desktop, go to <strong>Containers</strong>, select <code>postgres1</code> and open the <strong>Exec</strong> tab. Or, from a terminal, run:</p>
+<div class="highlight"><pre><span></span><code>docker exec -it postgres1 bash
+</code></pre></div>
+<p>At the container's <code>#</code> prompt, connect with <code>psql</code>. When asked for the password, enter <code>dev</code> (the <code>POSTGRES_PASSWORD</code> value from the <code>docker run</code> command):</p>
 <div class="highlight"><pre><span></span><code># psql -d postgres -U postgres -W
 Password: 
 psql (17.2 (Debian 17.2-1.pgdg120+1))
@@ -7196,7 +7199,9 @@ postgres=#
 <li>-W - forces psql to ask for the user password before connecting to the database</li>
 </ul>
 <h2 id="listing-all-the-databases-l">Listing all the databases - \l</h2>
-<div class="highlight"><pre><span></span><code>                                                    List of databases
+<p>At the <code>postgres=#</code> prompt, run <code>\l</code>:</p>
+<div class="highlight"><pre><span></span><code>postgres=# \l
+                                                    List of databases
    Name    |  Owner   | Encoding | Locale Provider |  Collate   |   Ctype    | Locale | ICU Rules |   Access privileges   
 -----------+----------+----------+-----------------+------------+------------+--------+-----------+-----------------------
  postgres  | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | 
@@ -7222,8 +7227,9 @@ res=CTc/postgres
 postgres=#
 </code></pre></div>
 <h2 id="run-the-following-command-to-show-the-database-activity">Run the following command to show the database activity:</h2>
-<div class="highlight"><pre><span></span><code>SELECT * from pg_stat_activity;  &lt;--- DONT FORGET &quot;;&quot;
+<div class="highlight"><pre><span></span><code>SELECT * from pg_stat_activity;
 </code></pre></div>
+<p>Don't forget the <code>;</code> at the end: <code>psql</code> only runs the query once it sees it.</p>
 <h2 id="result">Result:</h2>
 <div class="highlight"><pre><span></span><code>datid | datname  | pid | leader_pid | usesysid | usename  | application_name | client_addr | client_host
 name | client_port |         backend_start         |          xact_start           |          query_start
@@ -7248,6 +7254,7 @@ name | client_port |         backend_start         |          xact_start        
        |          |  65 |            |       10 | postgres |                  |             |            
 :
 </code></pre></div>
+<p>Press <code>q</code> to close the result, type <code>\q</code> to quit <code>psql</code>, and type <code>exit</code> to leave the container.</p>
 <h2 id="remove-the-container">Remove the container</h2>
 <p>Open Docker Dashboard &gt; Selecting all the running Postgres containsrs and delete them in a single step.</p>
 
