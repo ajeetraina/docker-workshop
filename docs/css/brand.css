@@ -1,24 +1,40 @@
 /* ============================================================
    Docker brand colors for the header and logo
    Source: https://www.docker.com/company/newsroom/media-resources/
-   Approved colorway used here: Ether logo (#101010) on Base (#6172FF)
+   Approved colorway used here: Ether logo (#101010) on Zero (#FFFDFA)
    ============================================================ */
 
 :root,
-[data-md-color-scheme="default"],
-[data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #6172FF;        /* Base 400 */
-  --md-primary-fg-color--light: #8592FF; /* Base 300 */
-  --md-primary-fg-color--dark: #3649E7;  /* Base 600 */
-  --md-primary-bg-color: #FFFDFA;        /* Zero */
-  --md-primary-bg-color--light: rgba(255, 253, 250, 0.7);
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #FFFDFA;        /* Zero */
+  --md-primary-fg-color--light: #F5F2EE; /* Canvas */
+  --md-primary-fg-color--dark: #DDD4C9;  /* Neutral */
+  --md-primary-bg-color: #101010;        /* Ether */
+  --md-primary-bg-color--light: rgba(16, 16, 16, 0.7);
+  --md-accent-fg-color: #6172FF;         /* Base, for hovers and accents */
+  --md-typeset-a-color: #3649E7;         /* Base 600, readable link color */
 }
 
-/* Header and tabs bar use Base */
+/* Header and tabs bar use Zero */
 .md-header,
 .md-tabs {
-  background-color: #6172FF;
-  color: #FFFDFA;
+  background-color: #FFFDFA;
+  color: #101010;
+}
+
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid #DDD4C9;      /* Neutral */
+}
+
+.md-search__input {
+  background-color: #F5F2EE;             /* Canvas */
+  color: #101010;
+}
+
+.md-search__input::placeholder,
+.md-search__icon {
+  color: #101010;
 }
 
 /* Give the logo clear space on the left and right */

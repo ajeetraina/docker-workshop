@@ -255,7 +255,7 @@ theme:
     text: Roboto
     code: Roboto Mono
   favicon: assets/images/favicon.png
-  logo: 'images/docker-logo-blue.svg'  # Ether (#101010) mark, approved on Base
+  logo: 'images/docker-logo-blue.svg'  # Ether (#101010) mark, approved on Zero
 
 extra_css:
   - css/styles.css
