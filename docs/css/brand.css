@@ -1,0 +1,28 @@
+/* ============================================================
+   Docker brand colors for the header and logo
+   Source: https://www.docker.com/company/newsroom/media-resources/
+   Approved colorway used here: Ether logo (#101010) on Base (#6172FF)
+   ============================================================ */
+
+:root,
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #6172FF;        /* Base 400 */
+  --md-primary-fg-color--light: #8592FF; /* Base 300 */
+  --md-primary-fg-color--dark: #3649E7;  /* Base 600 */
+  --md-primary-bg-color: #FFFDFA;        /* Zero */
+  --md-primary-bg-color--light: rgba(255, 253, 250, 0.7);
+}
+
+/* Header and tabs bar use Base */
+.md-header,
+.md-tabs {
+  background-color: #6172FF;
+  color: #FFFDFA;
+}
+
+/* Give the logo clear space on the left and right */
+.md-header__button.md-logo {
+  margin-left: 0.6rem;
+  margin-right: 0.6rem;
+}

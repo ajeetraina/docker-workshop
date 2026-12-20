@@ -255,13 +255,14 @@ theme:
     text: Roboto
     code: Roboto Mono
   favicon: assets/images/favicon.png
-  logo: 'images/docker-logo-white.svg'
+  logo: 'images/docker-logo-blue.svg'  # Ether (#101010) mark, approved on Base
 
 extra_css:
   - css/styles.css
   - css/dark-mode.css
   - css/sidebar.css
   - css/learning-modes.css
+  - css/brand.css
 
 # Copies the prebuilt Simspace app (simspace/) into site/simspace/ on every build.
 hooks:
