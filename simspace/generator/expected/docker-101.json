@@ -33,5 +33,19 @@
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
+ },
+ {
+  "page": 3,
+  "text": "docker exec -it postgres1 psql -d postgres -U postgres -W",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "docker rm -f postgres1 postgres2 postgres3",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
  }
 ]

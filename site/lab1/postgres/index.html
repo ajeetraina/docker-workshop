@@ -7406,9 +7406,11 @@ service, all the way to local AI with Docker Model Runner and the MCP Gateway:</
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>docker run -d --name postgres3 -e POSTGRES_PASSWORD=dev -p 5434:5432 postgres:12
 </code></pre></div>
-<p>Open Docker Dashboard and run the following commands:</p>
-<div class="highlight"><pre><span></span><code># psql -d postgres -U postgres -W
-Password: 
+<p>Exec into the first container and open a <code>psql</code> session:</p>
+<div class="highlight"><pre><span></span><code>docker exec -it postgres1 psql -d postgres -U postgres -W
+</code></pre></div>
+<p>When prompted, enter the password <code>dev</code>:</p>
+<div class="highlight"><pre><span></span><code>Password: 
 psql (17.2 (Debian 17.2-1.pgdg120+1))
 Type &quot;help&quot; for help.
 
@@ -7474,7 +7476,9 @@ name | client_port |         backend_start         |          xact_start        
 :
 </code></pre></div>
 <h2 id="remove-the-container">Remove the container</h2>
-<p>Open Docker Dashboard &gt; Selecting all the running Postgres containsrs and delete them in a single step.</p>
+<p>Exit <code>psql</code> with <code>\q</code>, then stop and remove all three Postgres containers in a single step:</p>
+<div class="highlight"><pre><span></span><code>docker rm -f postgres1 postgres2 postgres3
+</code></pre></div>
 
 
 

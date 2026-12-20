@@ -61,7 +61,22 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 3
-    completes: "page-03"
+  - id: "c9"
+    when:
+      command:
+        - "docker"
+        - "exec"
+      args:
+        "0": "psql"
+        --it: "postgres1"
+        --d: "postgres"
+        --U: "postgres"
+        --W: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
   - id: "c2"
     when:
       command:
@@ -98,6 +113,21 @@ scenarios:
       state:
         page: 2
     completes: "page-02"
+  - id: "c10"
+    when:
+      command:
+        - "docker"
+        - "rm"
+      args:
+        "0": "postgres2"
+        "1": "postgres3"
+        --f: "postgres1"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+    completes: "page-03"
   - id: "c5"
     when:
       command:
