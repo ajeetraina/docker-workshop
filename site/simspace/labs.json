@@ -1,42 +1,252 @@
 {
   "labs": [
     {
-      "id": "docker-101-first-commands",
-      "path": "labs/docker-101-first-commands/labspace.yaml",
+      "id": "docker-101",
+      "path": "labs/docker-101/labspace.yaml",
       "kind": "lab",
-      "title": "Docker 101: First Docker Commands",
-      "description": "Talk to the Docker daemon, run hello-world, and list running and stopped containers — in a simulated terminal.",
+      "title": "Docker 101",
+      "description": "Core container concepts and a real-world sample app - inner vs outer loop, running Postgres, and the Product Catalog develop → test → build → secure flow.",
+      "icon": "deployed_code",
+      "tags": [
+        "Docker Fundamentals",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "product-catalog",
+      "path": "labs/product-catalog/labspace.yaml",
+      "kind": "lab",
+      "title": "Product Catalog - A Sample Demo App",
+      "description": "This repo is a demo project that demonstrates all of Docker's services in a single project.",
+      "icon": "storefront",
+      "tags": [
+        "Docker Fundamentals",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "kubernetes-101",
+      "path": "labs/kubernetes-101/labspace.yaml",
+      "kind": "lab",
+      "title": "Kubernetes 101",
+      "description": "Deploy a real app to a live cluster and learn the building blocks hands-on - Pods, Deployments, Services, scaling, rolling updates, and Ingress.",
+      "icon": "hub",
+      "tags": [
+        "Docker Fundamentals",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "docker-agent",
+      "path": "labs/docker-agent/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Agent",
+      "description": "Build, run, and share AI agents with Docker's declarative multi-agent runtime - concepts, built-in tools, MCP/DMR/RAG integrations, and projects.",
+      "icon": "smart_toy",
+      "tags": [
+        "Docker & AI",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "docker-model-runner",
+      "path": "labs/docker-model-runner/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Model Runner",
+      "description": "Run LLMs locally inside Docker - no cloud required, GPU-accelerated inference out of the box.",
       "icon": "rocket_launch",
       "tags": [
-        "Beginner",
+        "Docker & AI",
         "Simulated"
       ],
       "estimatedMinutes": null,
       "tracking": null
     },
     {
-      "id": "images-and-containers",
-      "path": "labs/images-and-containers/labspace.yaml",
+      "id": "mcp-catalog-toolkit",
+      "path": "labs/mcp-catalog-toolkit/labspace.yaml",
       "kind": "lab",
-      "title": "Understanding Images and Containers",
-      "description": "Pull a tagged image, inspect its read-only layers, and run two independent containers from the same image — in a simulated terminal.",
-      "icon": "layers",
+      "title": "MCP Catalog & Toolkit",
+      "description": "Connect AI models to real tools and services via the Model Context Protocol, managed securely through Docker.",
+      "icon": "power",
       "tags": [
-        "Beginner",
+        "Docker & AI",
         "Simulated"
       ],
       "estimatedMinutes": null,
       "tracking": null
     },
     {
-      "id": "container-lifecycle",
-      "path": "labs/container-lifecycle/labspace.yaml",
+      "id": "agentic-compose",
+      "path": "labs/agentic-compose/labspace.yaml",
       "kind": "lab",
-      "title": "Docker Container Lifecycle",
-      "description": "Walk a container through created → running → exited → removed, read its logs, and see why docker run is create + start — in a simulated terminal.",
-      "icon": "autorenew",
+      "title": "Agentic Compose",
+      "description": "Multi-agent workflows orchestrated with Docker Compose - DevDuck, agentic Product Catalog, and an A2A fact checker.",
+      "icon": "extension",
       "tags": [
-        "Beginner",
+        "Docker & AI",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "docker-sandboxes",
+      "path": "labs/docker-sandboxes/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Sandboxes",
+      "description": "Run AI coding agents in isolated microVMs with the `sbx` CLI - credential proxying, network policy, and governance at scale.",
+      "icon": "science",
+      "tags": [
+        "Docker & AI",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "sandboxes-raspberry-pi",
+      "path": "labs/sandboxes-raspberry-pi/labspace.yaml",
+      "kind": "lab",
+      "title": "Sandboxes on Raspberry Pi",
+      "description": "Run agents in microVMs on a Raspberry Pi 5 - isolation, network policy, and fitting it all on 8 GB of RAM.",
+      "icon": "memory",
+      "tags": [
+        "Docker & AI",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "cloud-sandboxes",
+      "path": "labs/cloud-sandboxes/labspace.yaml",
+      "kind": "lab",
+      "title": "Cloud Sandboxes",
+      "description": "Scale `sbx` agents onto Docker-managed infrastructure - the same CLI with a `--cloud` flag.",
+      "icon": "cloud",
+      "tags": [
+        "Docker & AI",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "ai-governance",
+      "path": "labs/ai-governance/labspace.yaml",
+      "kind": "lab",
+      "title": "AI Governance",
+      "description": "Enforce policy on agents - network and filesystem controls, MCP guardrails, observability, and sandbox kits.",
+      "icon": "policy",
+      "tags": [
+        "Docker & AI",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "container-security",
+      "path": "labs/container-security/labspace.yaml",
+      "kind": "lab",
+      "title": "Container Security",
+      "description": "Harden images with best practices - minimal base images, multi-stage builds, non-root users, read-only filesystems, and secrets handling.",
+      "icon": "lock",
+      "tags": [
+        "Docker & Security",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "docker-scout",
+      "path": "labs/docker-scout/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Scout",
+      "description": "A reactive approach - continuous scanning, CI integration, and recommendations to fix vulnerabilities.",
+      "icon": "search",
+      "tags": [
+        "Docker & Security",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "dhi-proactive",
+      "path": "labs/dhi-proactive/labspace.yaml",
+      "kind": "lab",
+      "title": "DHI (Pro-active Approach)",
+      "description": "Start Secure. Docker Hardened Images are purpose-built from the ground up to be extremely minimal - not stripped-down versions of something bloated.",
+      "icon": "verified_user",
+      "tags": [
+        "Docker & Security",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "docker-hardened-images",
+      "path": "labs/docker-hardened-images/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Hardened Images",
+      "description": "A proactive approach - migrate to DHI, image scanning, compliance, and attestations.",
+      "icon": "shield",
+      "tags": [
+        "Docker & Security",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "dhictl-supply-chain",
+      "path": "labs/dhictl-supply-chain/labspace.yaml",
+      "kind": "lab",
+      "title": "Supply Chain with dhictl",
+      "description": "Secure the supply chain end-to-end - browse the DHI catalog and migrate to hardened images with `dhictl`.",
+      "icon": "link",
+      "tags": [
+        "Docker & Security",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "docker-offload",
+      "path": "labs/docker-offload/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Offload",
+      "description": "Enable Docker Offload, start a session, and run GPU workloads on cloud infrastructure.",
+      "icon": "bolt",
+      "tags": [
+        "Docker Offload",
+        "Simulated"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "offload-cloud-sandboxes",
+      "path": "labs/offload-cloud-sandboxes/labspace.yaml",
+      "kind": "lab",
+      "title": "Cloud Sandboxes Workshop",
+      "description": "Master the cloud sandbox lifecycle hands-on - sizing, idle timeout, TTL, stop/resume/delete, multi-machine workflows, and cost control.",
+      "icon": "cloud_sync",
+      "tags": [
+        "Docker Offload",
         "Simulated"
       ],
       "estimatedMinutes": null,
