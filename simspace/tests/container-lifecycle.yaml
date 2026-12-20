@@ -1,0 +1,59 @@
+runs:
+  - name: happy path (completes the lab, including restart)
+    completesLab: true
+    steps:
+      - { run: "help", matched: help, contains: "SIMULATED" }
+      - { run: "docker images", matched: images-unused, contains: "postgres:13" }
+      - { run: "docker logs db", matched: no-such-container-db, exit: 1, contains: "No such container: db" }
+      - { run: "docker create --name db -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:13", matched: create-db, contains: "3f9a6c2e8d14", completes: create-container }
+      - { run: "docker images", matched: images-in-use, contains: "160MB   U" }
+      - { run: "docker ps", matched: ps-empty }
+      - { run: "docker ps -a", matched: ps-all-created, contains: "Created", completes: list-created }
+      - { run: "docker ps --all", matched: ps-all-long-created, contains: "3f9a6c2e8d14", completes: list-created }
+      - { run: "docker logs db", matched: logs-never-started }
+      - { run: "docker stop db", matched: stop-not-running-created, contains: "db" }
+      - { run: "docker create --name db -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:13", matched: create-conflict, exit: 1, contains: "already in use by container \"3f9a6c2e8d14\"" }
+      - { run: "docker start db", matched: start-created, contains: "db", completes: start-container }
+      - { run: "docker start db", matched: start-running, contains: "db" }
+      - { run: "docker ps", matched: ps-running, contains: "0.0.0.0:5432->5432/tcp" }
+      - { run: "docker ps -a", matched: ps-running, contains: "Up 5 seconds" }
+      - { run: "docker logs db", matched: logs-started, contains: "database system is ready to accept connections", completes: read-logs }
+      - { run: "docker rm db", matched: rm-running, exit: 1, contains: "container is running", completes: blocked-remove }
+      - { run: "docker stop db", matched: stop-first, contains: "db", completes: stop-container }
+      - { run: "docker stop db", matched: stop-not-running-exited }
+      - { run: "docker ps -a", matched: ps-all-exited, contains: "Exited (0)" }
+      - { run: "docker ps --all", matched: ps-all-long-exited, contains: "Exited (0)" }
+      - { run: "docker logs db", matched: logs-stopped, contains: "received fast shutdown request", completes: read-logs }
+      - { run: "docker start db", matched: start-after-stop, completes: start-container }
+      - { run: "docker logs db", matched: logs-restarted, contains: "Skipping initialization", completes: read-logs }
+      - { run: "docker stop db", matched: stop-again, completes: stop-container }
+      - { run: "docker logs db", matched: logs-restopped, contains: "Skipping initialization", completes: read-logs }
+      - { run: "docker rm db", matched: rm-exited, contains: "db", completes: remove-container }
+      - { run: "docker ps -a", matched: ps-empty }
+      - { run: "docker images", matched: images-unused }
+      - { run: "docker rm db", matched: no-such-container-db, exit: 1 }
+      - { run: "docker run -d --name db -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:13", matched: run-db, contains: "8e2d5b1a7c39", completes: run-container }
+      - { run: "docker ps", matched: ps-running, contains: "8e2d5b1a7c39" }
+      - { run: "docker run -d --name db -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:13", matched: run-conflict, exit: 125, contains: "already in use by container \"8e2d5b1a7c39\"" }
+
+  - name: remove a created-but-never-started container
+    steps:
+      - { run: "docker create --name db -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:13", completes: create-container }
+      - { run: "docker rm db", matched: rm-created, completes: remove-container }
+
+  - name: unsupported commands fail loudly
+    steps:
+      - { run: "docker create --name web nginx", matched: create-unsupported-none, exit: 125 }
+      - { run: "docker run -d --name web nginx", matched: run-unsupported-none, exit: 125 }
+      - { run: "docker start web", matched: no-such-container-other, exit: 1, contains: "No such container: web" }
+      - { run: "docker start", matched: container-arg-missing, exit: 1, contains: "requires at least 1 argument" }
+      - { run: "docker create --name db -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:13", completes: create-container }
+      - { run: "docker create --name other postgres:13", matched: create-unsupported, exit: 125 }
+      - { run: "docker run -d --name other postgres:13", matched: run-unsupported, exit: 125 }
+      - { run: "docker start db", completes: start-container }
+      - { run: "docker rm -f db", matched: rm-force-unsupported, exit: 1, contains: "force remove is not simulated" }
+      - { run: "docker rm --force db", matched: rm-force-long-unsupported, exit: 1 }
+      - { run: "docker restart db", matched: docker-other, exit: 1, contains: "'docker restart' is not simulated" }
+      - { run: "docker exec -it db psql", matched: docker-other, exit: 1 }
+      - { run: "docker", matched: docker-bare, exit: 1 }
+      - { run: "sudo docker ps", matched: "", exit: 127 }

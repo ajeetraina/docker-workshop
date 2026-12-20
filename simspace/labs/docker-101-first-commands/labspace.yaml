@@ -1,0 +1,40 @@
+title: "Docker 101: First Docker Commands (Simulated)"
+description: "A simulated, in-browser terminal — no Docker install needed. Talk to the Docker daemon, run your first container, and list containers."
+version: "1.0.0"
+
+catalog:
+  title: "Docker 101: First Docker Commands"
+  description: "Talk to the Docker daemon, run hello-world, and list running and stopped containers — in a simulated terminal."
+  icon: rocket_launch
+  tags: ["Beginner", "Simulated"]
+  order: 1
+
+simulator: simulator.yaml
+
+terminals:
+  - id: host
+    title: Simulated terminal
+    icon: terminal
+
+sections:
+  - title: Welcome
+    contentPath: 00-welcome.md
+  - title: Talk to the Docker daemon
+    contentPath: 01-version.md
+    steps:
+      - id: check-version
+        title: "Check the client and the daemon with docker version"
+  - title: Run your first container
+    contentPath: 02-hello-world.md
+    steps:
+      - id: run-hello-world
+        title: "Run the hello-world container"
+  - title: List containers
+    contentPath: 03-list-containers.md
+    steps:
+      - id: list-running
+        title: "List running containers with docker ps"
+      - id: list-all
+        title: "List all containers with docker ps -a"
+  - title: Wrap-up
+    contentPath: 04-wrap-up.md

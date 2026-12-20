@@ -1,0 +1,54 @@
+title: "Docker Container Lifecycle (Simulated)"
+description: "A simulated, in-browser terminal — no Docker install needed. Create, start, stop and remove a container, step by step."
+version: "1.0.0"
+
+catalog:
+  title: "Docker Container Lifecycle"
+  description: "Walk a container through created → running → exited → removed, read its logs, and see why docker run is create + start — in a simulated terminal."
+  icon: autorenew
+  tags: ["Beginner", "Simulated"]
+  order: 3
+
+simulator: simulator.yaml
+
+terminals:
+  - id: host
+    title: Simulated terminal
+    icon: terminal
+
+sections:
+  - title: Welcome
+    contentPath: 00-welcome.md
+  - title: Create a container
+    contentPath: 01-create.md
+    steps:
+      - id: create-container
+        title: "Create the db container"
+      - id: list-created
+        title: "See it in the Created state"
+  - title: Start it and read its logs
+    contentPath: 02-start.md
+    steps:
+      - id: start-container
+        title: "Start the container"
+      - id: read-logs
+        title: "Read the container's logs"
+  - title: Stop it
+    contentPath: 03-stop.md
+    steps:
+      - id: blocked-remove
+        title: "Try to remove a running container"
+      - id: stop-container
+        title: "Stop the container"
+  - title: Remove it
+    contentPath: 04-remove.md
+    steps:
+      - id: remove-container
+        title: "Remove the container"
+  - title: Create and start in one step
+    contentPath: 05-run.md
+    steps:
+      - id: run-container
+        title: "Create and start a container with docker run"
+  - title: Wrap-up
+    contentPath: 06-wrap-up.md

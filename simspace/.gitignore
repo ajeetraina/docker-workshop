@@ -1,0 +1,5 @@
+# Build output of build.sh (the published copy lives in ../site/simspace/)
+dist/
+
+# Generated from labs/*/labspace.yaml by validate — never commit it.
+labs.json

@@ -1,0 +1,49 @@
+runs:
+  - name: happy path (completes the lab)
+    completesLab: true
+    steps:
+      - { run: "help", matched: help, contains: "SIMULATED" }
+      - { run: "docker images", matched: images-empty }
+      - { run: "docker image ls", matched: image-ls-empty }
+      - { run: "docker image history postgres:13", matched: history-missing, exit: 1, contains: "No such image: postgres:13" }
+      - { run: "docker pull postgres:13", matched: pull-postgres13, contains: "Downloaded newer image for postgres:13", completes: pull-image }
+      - { run: "docker pull postgres:13", matched: pull-postgres13-cached, contains: "Image is up to date", completes: pull-image }
+      - { run: "docker images", matched: images-pulled, contains: "postgres:13   4689940c6838", completes: list-images }
+      - { run: "docker image ls", matched: image-ls-pulled, contains: "postgres:13", completes: list-images }
+      - { run: "docker image history postgres:13", matched: history-postgres13, contains: "debuerreotype", completes: image-history }
+      - { run: "docker ps", matched: ps-none }
+      - { run: "docker run -d --name postgres1 -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:13", matched: run-postgres1, completes: run-first }
+      - { run: "docker ps", matched: ps-pg1, contains: "postgres1" }
+      - { run: "docker images", matched: images-in-use-pg1, contains: "160MB   U", completes: list-images }
+      - { run: "docker image ls", matched: image-ls-in-use-pg1, contains: "U", completes: list-images }
+      - { run: "docker run -d --name postgres2 -e POSTGRES_PASSWORD=dev -p 5433:5432 postgres:13", matched: run-postgres2, completes: run-second }
+      - { run: "docker ps", matched: ps-both, contains: "0.0.0.0:5433->5432/tcp", completes: list-containers }
+      - { run: "docker ps -a", matched: ps-both, completes: list-containers }
+      - { run: "docker run -d --name postgres1 -e POSTGRES_PASSWORD=dev -p 5434:5432 postgres:13", matched: run-postgres1-conflict, exit: 125, contains: "Conflict. The container name \"/postgres1\"" }
+      - { run: "docker run -d --name postgres2 -e POSTGRES_PASSWORD=dev -p 5433:5432 postgres:13", matched: run-postgres2-conflict, exit: 125, contains: "\"/postgres2\" is already in use" }
+
+  - name: run before pull pulls implicitly (postgres1 first)
+    steps:
+      - { run: "docker run -d --name postgres1 -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:13", matched: run-postgres1-pull, contains: "Unable to find image 'postgres:13' locally", completes: run-first }
+      - { run: "docker images", matched: images-in-use-pg1, completes: list-images }
+
+  - name: run before pull pulls implicitly (postgres2 first)
+    steps:
+      - { run: "docker run -d --name postgres2 -e POSTGRES_PASSWORD=dev -p 5433:5432 postgres:13", matched: run-postgres2-pull, contains: "Unable to find image", completes: run-second }
+      - { run: "docker ps", matched: ps-pg2, contains: "postgres2" }
+      - { run: "docker images", matched: images-in-use-pg2, contains: "U", completes: list-images }
+      - { run: "docker image ls", matched: image-ls-in-use-pg2, contains: "U", completes: list-images }
+
+  - name: unsupported commands fail loudly
+    steps:
+      - { run: "docker pull postgres", matched: pull-other, exit: 1, contains: "'postgres' is not available" }
+      - { run: "docker pull nginx:latest", matched: pull-other, exit: 1 }
+      - { run: "docker pull", matched: pull-no-arg, exit: 1, contains: "requires 1 argument" }
+      - { run: "docker image history", matched: history-no-arg, exit: 1 }
+      - { run: "docker image history nginx", matched: history-missing, exit: 1, contains: "No such image: nginx" }
+      - { run: "docker run -d --name postgres3 -e POSTGRES_PASSWORD=dev -p 5434:5432 postgres:13", matched: run-unsupported, exit: 125 }
+      - { run: "docker run -d --name postgres1 -p 5432:5432 postgres:13", matched: run-unsupported, exit: 125 }
+      - { run: "docker run -d postgres:13", matched: run-unsupported, exit: 125 }
+      - { run: "docker rm postgres1", matched: docker-other, exit: 1, contains: "'docker rm' is not simulated" }
+      - { run: "docker", matched: docker-bare, exit: 1 }
+      - { run: "psql -U postgres", matched: "", exit: 127 }

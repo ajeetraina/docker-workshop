@@ -1,0 +1,42 @@
+name: Validate Simspace labs
+
+# Validates the simulated labs under simspace/labs (the official Simspace
+# validator) and plays every supported command through the real simulator
+# engine (simspace/tests). Based on dockersamples/simspace-starter's
+# validate.yml. Publishing is NOT done here: simspace/build.sh writes the app
+# into site/simspace/, which Vercel serves with the rest of the committed site.
+on:
+  push:
+    branches: [main]
+    paths: ["simspace/**", ".github/workflows/simspace.yml"]
+  pull_request:
+    paths: ["simspace/**", ".github/workflows/simspace.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      # Keep in sync with AUTHORING_IMAGE in simspace/build.sh.
+      AUTHORING_IMAGE: dockersamples/simspace-authoring@sha256:1c6b637a287474ef64142fe3757186692743b96ffc0a58cda0a490f50b89f91a
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate labs
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE/simspace/labs:/labs:ro" \
+            "$AUTHORING_IMAGE" npm run validate-lab -- /labs
+
+      - name: Play through every supported command
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/simspace/labs:/labs:ro" \
+            -v "$GITHUB_WORKSPACE/simspace/tests:/tests:ro" \
+            "$AUTHORING_IMAGE" node scripts/run-ts.mjs /tests/playthrough.ts /labs
+
+      - name: Published copy is up to date
+        # site/simspace/labs must match simspace/labs, i.e. build.sh was re-run.
+        run: diff -r simspace/labs site/simspace/labs

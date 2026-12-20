@@ -1,0 +1,12 @@
+{#-
+  Minimal theme override: adds the "Labspace | Simspace" learning-mode bar
+  below the header on every page. Only the `tabs` block is extended; the
+  header, sidebar, search, footer and all SEO/meta blocks are inherited
+  unchanged from Material's base.html.
+-#}
+{% extends "base.html" %}
+
+{% block tabs %}
+  {{ super() }}
+  {% include "partials/learning-modes.html" %}
+{% endblock %}

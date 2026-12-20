@@ -41,6 +41,13 @@ A hands-on workshop covering modern Docker development — from inner-loop workf
 ### Kubernetes 101
 - Your cluster, Pods, Deployments, Services, scaling & rolling updates, Ingress, plus bonus tracks on Compose Bridge and running GenAI on Kubernetes.
 
+## Labspace and Simspace
+
+The site offers two ways to learn:
+
+- **Labspace**: the hands-on workshop chapters in `docs/`, run on your own Docker installation.
+- **Simspace**: short browser-based labs with a simulated terminal, served at [`/simspace/`](https://www.dockerworkshop.com/simspace/). See [`simspace/README.md`](simspace/README.md) to author new simulated labs.
+
 ## Running the Lab locally
 
 This site is built with [MkDocs](https://www.mkdocs.org/) + the Material theme.

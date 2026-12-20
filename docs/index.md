@@ -2,6 +2,28 @@
 
 A hands-on, workshop covering the full Docker developer experience - from inner-loop workflows and containerization basics all the way to AI agents, MCP servers, security hardening, and Sandboxing.
 
+## 🧭 Choose How You Learn
+
+<div class="grid cards" markdown>
+
+-   🛠️ __Labspace__
+
+    ---
+
+    Real hands-on workshops using Docker, containers and development tools.
+
+    [Explore Labspace →](#whats-covered)
+
+-   🖥️ __Simspace__
+
+    ---
+
+    Learn Docker concepts through interactive browser-based simulations.
+
+    [Explore Simspace →](simspace/)
+
+</div>
+
 
 ## 🗺️ What's Covered
 

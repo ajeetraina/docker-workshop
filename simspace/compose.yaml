@@ -1,0 +1,40 @@
+# Simspace authoring environment (from dockersamples/simspace-starter).
+# Uses the prebuilt Simspace images and mounts only ./labs — no Node needed.
+#
+#   cd simspace
+#   docker compose up dev                 # live preview at http://localhost:5173
+#   docker compose run --rm validate      # validate labs (ALWAYS before committing)
+#   docker compose run --rm test          # play every supported command through the engine
+#
+# The starter's optional `pulse` analytics backend is intentionally omitted:
+# the published site runs with tracking disabled (fully static, no backend).
+
+name: dockerworkshop-simspace
+
+services:
+  # Live preview. Edits to ./labs show on browser refresh.
+  dev:
+    image: ${SIMSPACE_AUTHORING_IMAGE:-dockersamples/simspace-authoring:latest}
+    command: npm run dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./labs:/usr/local/app/public/labs
+
+  # One-shot validator: checks every lab under labs/ and regenerates labs.json.
+  validate:
+    image: ${SIMSPACE_AUTHORING_IMAGE:-dockersamples/simspace-authoring:latest}
+    profiles: ["tools"]
+    command: npm run validate-lab -- /labs
+    volumes:
+      - ./labs:/labs
+
+  # Scripted playthrough: runs tests/playthrough.ts against the real simulator
+  # engine shipped in the authoring image, exercising every supported command.
+  test:
+    image: ${SIMSPACE_AUTHORING_IMAGE:-dockersamples/simspace-authoring:latest}
+    profiles: ["tools"]
+    command: node scripts/run-ts.mjs /tests/playthrough.ts /labs
+    volumes:
+      - ./labs:/labs:ro
+      - ./tests:/tests:ro
