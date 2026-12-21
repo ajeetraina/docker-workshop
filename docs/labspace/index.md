@@ -15,7 +15,6 @@ hide:
 <p class="ls-lead"><strong>Learn Docker by doing.</strong> Short lessons in your browser, with a real terminal right next to them. Everything runs on your own machine.</p>
 
 [:material-flask-outline: Docker Sandboxes](#docker-sandboxes){ .md-button .md-button--primary }
-[:fontawesome-brands-docker: Docker Workshop](#docker-workshop){ .md-button }
 
 </div>
 
@@ -155,70 +154,6 @@ Read a step, run it in the terminal, see it work.
     - Docker Desktop with Model Runner and Docker Agent (last lesson).
 
 [:fontawesome-brands-github: Source](https://github.com/ajeetraina/labspace-docker-sandboxes-301) · [:material-check-decagram: Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-301/blob/main/HOST-TEST-REPORT.md){ .ls-meta }
-
-## :fontawesome-brands-docker: Docker Workshop { #docker-workshop }
-
-<p class="ls-track-intro">Core Docker skills, from your first container to a hardened image.</p>
-
-<div class="grid cards ls-cards" markdown>
-
--   :fontawesome-brands-docker:{ .lg .middle } __Docker 101__ <span class="ls-badge">Beginner</span>
-
-    ---
-
-    Learn containers with a real sample app, from code to secure image.
-
-    <span class="ls-chips"><span class="ls-chip">Inner loop</span><span class="ls-chip">Postgres</span><span class="ls-chip">Build</span><span class="ls-chip">Test</span></span>
-
-    [:material-play-circle: Start this lab](#start-docker-101){ .md-button .md-button--primary }
-
--   :material-shield-lock-outline:{ .lg .middle } __Container Security__ <span class="ls-badge">Intermediate</span>
-
-    ---
-
-    Harden your images with proven best practices.
-
-    <span class="ls-chips"><span class="ls-chip">Minimal bases</span><span class="ls-chip">Multi-stage</span><span class="ls-chip">Non-root</span><span class="ls-chip">Secrets</span></span>
-
-    [:material-play-circle: Start this lab](#start-container-security){ .md-button .md-button--primary }
-
-</div>
-
-### :material-play-circle-outline: Start a Workshop lab
-
-#### :fontawesome-brands-docker: Docker 101 { #start-docker-101 }
-
-=== ":material-console: Run it"
-
-    ```bash
-    docker compose -f oci://ajeetraina777/labspace-dockerworkshop-docker-101 up -d
-    # stop: docker compose -f oci://ajeetraina777/labspace-dockerworkshop-docker-101 down
-    ```
-
-    Then open [localhost:3030](http://localhost:3030).
-
-=== ":material-clipboard-check-outline: You will need"
-
-    - Docker Desktop (or Docker Engine with Compose v2.39+)
-
-[:material-book-open-variant: Workshop track](../lab1/overview/) · [:fontawesome-brands-github: Source](https://github.com/ajeetraina/labspace-dockerworkshop-docker-101) · [:material-check-decagram: Test report](https://github.com/ajeetraina/labspace-dockerworkshop-docker-101/blob/main/TEST-REPORT-published.md){ .ls-meta }
-
-#### :material-shield-lock-outline: Container Security { #start-container-security }
-
-=== ":material-console: Run it"
-
-    ```bash
-    docker compose -f oci://ajeetraina777/labspace-dockerworkshop-container-security up -d
-    # stop: docker compose -f oci://ajeetraina777/labspace-dockerworkshop-container-security down
-    ```
-
-    Then open [localhost:3030](http://localhost:3030).
-
-=== ":material-clipboard-check-outline: You will need"
-
-    - Docker Desktop (or Docker Engine with Compose v2.39+)
-
-[:material-book-open-variant: Workshop track](../security/container-security/overview/) · [:fontawesome-brands-github: Source](https://github.com/ajeetraina/labspace-dockerworkshop-container-security) · [:material-check-decagram: Test report](https://github.com/ajeetraina/labspace-dockerworkshop-container-security/blob/main/TEST-REPORT-published.md){ .ls-meta }
 
 !!! tip "Nothing to install?"
 

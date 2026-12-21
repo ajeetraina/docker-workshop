@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Write docs/labspace/index.md: the Labspace catalog page (/labspace/).
 
-Lists ONLY Labspaces recorded in labspaces/published.yaml, which publish.sh
-adds after a Labspace passes labspaces/test.py locally AND as the published
-artifact. Card text comes from the track's Labspace homepage card
-(simspace/tracks.yaml), so nothing is invented.
+Lists ONLY the Docker Sandboxes Labspaces recorded in labspaces/sbx/published.yaml,
+which labspaces/sbx/publish.sh adds after a Labspace passes its host test.
+Docker Workshop labs (labspaces/published.yaml) are not listed here.
 """
 import os
 import re
@@ -167,7 +166,6 @@ out = [
     "with a real terminal right next to them. Everything runs on your own machine.</p>",
     "",
     "[:material-flask-outline: Docker Sandboxes](#docker-sandboxes){ .md-button .md-button--primary }",
-    "[:fontawesome-brands-docker: Docker Workshop](#docker-workshop){ .md-button }",
     "",
     "</div>",
     "",
@@ -193,31 +191,10 @@ out = [
 ]), []) + [
     "</div>",
     "",
-] + sbx_section() + [
-    "## :fontawesome-brands-docker: Docker Workshop { #docker-workshop }",
-    "",
-    '<p class="ls-track-intro">Core Docker skills, from your first container to a hardened image.</p>',
-    "",
-    '<div class="grid cards ls-cards" markdown>',
-    "",
-]
-for p in published:
-    t = tracks[p["track"]]
-    out += card(p["track"], t["title"], t["description"])
-out += ["</div>", "", "### :material-play-circle-outline: Start a Workshop lab", ""]
-for p in published:
-    t = tracks[p["track"]]
-    url = f"https://github.com/{p['repo']}"
-    out += start_block(
-        t["title"], CARD.get(p["track"], {}).get("icon", ""),
-        [f"docker compose -f oci://{p['artifact']} up -d",
-         f"# stop: docker compose -f oci://{p['artifact']} down"],
-        WORKSHOP_PREREQS,
-        [(":material-book-open-variant:", "Workshop track", p["docs"]),
-         (":fontawesome-brands-github:", "Source", url),
-         (":material-check-decagram:", "Test report", f"{url}/blob/main/TEST-REPORT-published.md")],
-        note="Then open [localhost:3030](http://localhost:3030).",
-    )
+] + sbx_section()
+
+# Docker Workshop labs (labspaces/published.yaml) are no longer listed on this page;
+# it shows only the Docker Sandboxes Labspaces.
 out += [
     '!!! tip "Nothing to install?"',
     "",
@@ -225,8 +202,8 @@ out += [
     "",
 ]
 
-if not published:
+if not sbx_published:
     out.append("_No Labspaces are published yet._\n")
 os.makedirs(os.path.join(ROOT, "docs", "labspace"), exist_ok=True)
 open(os.path.join(ROOT, "docs", "labspace", "index.md"), "w").write("\n".join(out))
-print(f"docs/labspace/index.md: {len(published)} Labspace(s) + {len(sbx_published)} Docker Sandboxes Labspace(s)")
+print(f"docs/labspace/index.md: {len(sbx_published)} Docker Sandboxes Labspace(s)")
