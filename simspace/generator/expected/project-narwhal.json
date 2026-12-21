@@ -154,7 +154,7 @@
   "page": 5,
   "text": "narwhal sandboxes",
   "output": [
-   "✓ Command accepted. The workshop instructions describe what to expect."
+   "narwhal-lab-demo\tShell\trunning\tno-prompt"
   ]
  },
  {

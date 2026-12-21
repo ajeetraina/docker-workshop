@@ -7375,6 +7375,10 @@
 
 <h1 id="drive-narwhal-from-terminal">Drive Narwhal from Terminal</h1>
 <p>The <code>narwhal</code> command lets scripts and terminals start sessions and open pages in the app.</p>
+<div class="admonition note">
+<p class="admonition-title">Requires Narwhal.app running on macOS</p>
+<p><code>narwhal</code> is not a standalone CLI. It is a small shell script shipped inside the app (<code>/Applications/Narwhal.app/Contents/Resources/bin/narwhal</code>) that passes your arguments to Narwhal over AppleScript. It only works on a Mac with Narwhal installed, and it opens the app if it isn't already running.</p>
+</div>
 <hr />
 <h2 id="step-1-install-the-command">Step 1: Install the command</h2>
 <p>In Narwhal, open <strong>Settings → Keyboard → Command-line tool</strong> and choose <strong>Install</strong>. It goes to <code>/usr/local/bin</code>, or to <code>~/.local/bin</code> if that is not writable - make sure the folder is on your <code>PATH</code>.</p>
@@ -7399,13 +7403,14 @@
 <h2 id="step-2-list-sandboxes">Step 2: List sandboxes</h2>
 <div class="highlight"><pre><span></span><code>narwhal<span class="w"> </span>sandboxes
 </code></pre></div>
-<p>This lists sandboxes with their agent and running state.</p>
-<!-- TODO: capture real output of `narwhal sandboxes` -->
-
+<p>This lists your sandboxes, one per line. The four tab-separated columns are the name, the agent, the state (<code>running</code> or <code>stopped</code>), and <code>prompt</code> or <code>no-prompt</code>. Here is the output with the <code>narwhal-lab-demo</code> sandbox from <a href="../sbxenv/">Sandboxes as Code</a> running:</p>
+<div class="highlight"><pre><span></span><code>narwhal-lab-demo    Shell   running no-prompt
+</code></pre></div>
+<p>The list also shows any other sandboxes you have, running or stopped. If you removed <code>narwhal-lab-demo</code> with <code>sbx env rm</code> at the end of that lab, it no longer appears.</p>
 <hr />
 <h2 id="step-3-start-a-session">Step 3: Start a session</h2>
 <p>Sessions can only start in a sandbox that is <strong>already running</strong>. Use a sandbox name from the list above:</p>
-<div class="highlight"><pre><span></span><code>narwhal<span class="w"> </span>start<span class="w"> </span>--sandbox<span class="w"> </span>web<span class="w"> </span>--prompt<span class="w"> </span><span class="s2">"Find why the import is slow"</span>
+<div class="highlight"><pre><span></span><code>narwhal<span class="w"> </span>start<span class="w"> </span>--sandbox<span class="w"> </span>web<span class="w"> </span>--prompt<span class="w"> </span><span class="s2">&quot;Find why the import is slow&quot;</span>
 </code></pre></div>
 <p><code>start</code> asks for confirmation first (<code>-y</code> skips it) and prints the session ID. <code>--folder</code> takes a path on your Mac to start in one of the sandbox's folders.</p>
 <!-- TODO: capture real output of `narwhal start` -->

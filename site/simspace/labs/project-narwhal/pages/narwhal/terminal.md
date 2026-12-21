@@ -4,6 +4,12 @@
 
 The `narwhal` command lets scripts and terminals start sessions and open pages in the app.
 
+> [!NOTE]
+> **Requires Narwhal.app running on macOS**
+>
+> `narwhal` is not a standalone CLI. It is a small shell script shipped inside the app (`/Applications/Narwhal.app/Contents/Resources/bin/narwhal`) that passes your arguments to Narwhal over AppleScript. It only works on a Mac with Narwhal installed, and it opens the app if it isn't already running.
+
+
 ---
 
 ## Step 1: Install the command
@@ -41,9 +47,13 @@ usage: narwhal new [--prompt TEXT] [--sandbox NAME] [--file PATH ...]
 narwhal sandboxes
 ```
 
-This lists sandboxes with their agent and running state.
+This lists your sandboxes, one per line. The four tab-separated columns are the name, the agent, the state (`running` or `stopped`), and `prompt` or `no-prompt`. Here is the output with the `narwhal-lab-demo` sandbox from [Sandboxes as Code](https://www.dockerworkshop.com/narwhal/sbxenv/) running:
 
-<!-- TODO: capture real output of `narwhal sandboxes` -->
+```text no-run-button
+narwhal-lab-demo	Shell	running	no-prompt
+```
+
+The list also shows any other sandboxes you have, running or stopped. If you removed `narwhal-lab-demo` with `sbx env rm` at the end of that lab, it no longer appears.
 
 ---
 
