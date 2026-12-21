@@ -7,6 +7,7 @@ artifact. Card text comes from the track's Labspace homepage card
 (simspace/tracks.yaml), so nothing is invented.
 """
 import os
+import re
 
 import yaml
 
@@ -30,6 +31,25 @@ SBX_SUMMARY = {
 }
 WORKSHOP_PREREQS = ["Docker Desktop (or Docker Engine with Compose v2.39+)"]
 
+# Card details per Labspace: short one-liner, icon, level badge, topic chips.
+CARD = {
+    "docker-sandboxes-101": dict(short="Run your first AI agent safely inside a microVM sandbox.",
+                                 icon=":material-rocket-launch:", level="101 · Beginner",
+                                 chips=["microVMs", "Kits", "Network rules", "sbxenv.yaml"]),
+    "docker-sandboxes-201": dict(short="Build, publish and sign your own sandbox kits.",
+                                 icon=":material-package-variant-closed:", level="201 · Intermediate",
+                                 chips=["Tools & runtimes", "Agent skills", "Credentials", "Signing"]),
+    "docker-sandboxes-301": dict(short="Run agents in Docker's cloud with policy and MCP tools.",
+                                 icon=":material-cloud-outline:", level="301 · Advanced", cloud=True,
+                                 chips=["Cloud sandboxes", "Codex", "Edge policy", "MCP"]),
+    "docker-101": dict(short="Learn containers with a real sample app, from code to secure image.",
+                       icon=":fontawesome-brands-docker:", level="Beginner",
+                       chips=["Inner loop", "Postgres", "Build", "Test"]),
+    "container-security": dict(short="Harden your images with proven best practices.",
+                               icon=":material-shield-lock-outline:", level="Intermediate",
+                               chips=["Minimal bases", "Multi-stage", "Non-root", "Secrets"]),
+}
+
 
 def readme_prereqs(path):
     """The bullets under '## Prerequisites' in a Labspace README (single source of truth)."""
@@ -43,23 +63,51 @@ def readme_prereqs(path):
     return items
 
 
-def card(title, summary, cmd, prereqs, links):
+def slug(title):
+    return "start-" + re.sub(r"[^a-z0-9]+", "-", title.split(" — ")[0].lower()).strip("-")
+
+
+def card(lab_id, title, fallback):
+    c = CARD.get(lab_id, {})
+    badge = "ls-badge ls-badge--cloud" if c.get("cloud") else "ls-badge"
+    chips = "".join(f'<span class="ls-chip">{x.replace('&', '&amp;')}</span>' for x in c.get("chips", []))
     return [
-        f"### {title}",
+        f"-   {c.get('icon', ':material-flask-outline:')}{{ .lg .middle }} "
+        f"__{title.split(' — ')[0]}__ <span class=\"{badge}\">{c.get('level', 'Lab')}</span>",
         "",
-        summary,
+        "    ---",
         "",
-        "```bash",
-        *cmd,
-        "```",
+        f"    {c.get('short', fallback)}",
         "",
-        '??? info "Prerequisites"',
+        f'    <span class="ls-chips">{chips}</span>',
+        "",
+        f"    [:material-play-circle: Start this lab](#{slug(title)}){{ .md-button .md-button--primary }}",
+        "",
+    ]
+
+
+def start_block(title, icon, cmd, prereqs, links, note=None):
+    out = [
+        f"#### {icon} {title} {{ #{slug(title)} }}",
+        "",
+        '=== ":material-console: Run it"',
+        "",
+        "    ```bash",
+        *[f"    {line}" for line in cmd],
+        "    ```",
+    ]
+    if note:
+        out += ["", f"    {note}"]
+    out += [
+        "",
+        '=== ":material-clipboard-check-outline: You will need"',
         "",
         *[f"    - {p}" for p in prereqs],
         "",
-        " · ".join(f"[{t}]({u})" for t, u in links),
+        " · ".join(f"[{i} {t}]({u})" for i, t, u in links) + "{ .ls-meta }",
         "",
     ]
+    return out
 
 
 def sbx_section():
@@ -67,23 +115,35 @@ def sbx_section():
     recorded a passing HOST-TEST-REPORT.md."""
     if not sbx_published:
         return []
-    sec = [
-        "## 🧪 Docker Sandboxes",
-        "",
-        "A 101 → 201 → 301 path. The terminal runs on your own machine, because sandboxes are microVMs.",
-        "Open [localhost:3030](http://localhost:3030) after starting; press **Ctrl+C** to stop.",
-        "",
-    ]
+    labs = []
     for p in sbx_published:
         spec = yaml.safe_load(open(os.path.join(SBX, p["id"], "labspace", "labspace.yaml")))
+        labs.append((p, spec))
+    sec = [
+        "## :material-flask-outline: Docker Sandboxes { #docker-sandboxes }",
+        "",
+        '<p class="ls-track-intro">Run AI coding agents safely in microVMs. Take the path in order.</p>',
+        "",
+        '<div class="ls-path"><span class="ls-pill">101 Basics</span> → '
+        '<span class="ls-pill">201 Kits</span> → '
+        '<span class="ls-pill">301 Cloud</span></div>',
+        "",
+        '<div class="grid cards ls-cards" markdown>',
+        "",
+    ]
+    for p, spec in labs:
+        sec += card(p["id"], spec["title"], SBX_SUMMARY.get(p["id"], " ".join(spec["description"].split())))
+    sec += ["</div>", "", "### :material-play-circle-outline: Start a Sandboxes lab", ""]
+    for p, spec in labs:
         name = p["repo"].split("/")[1]
         url = f"https://github.com/{p['repo']}"
-        sec += card(
-            spec["title"],
-            SBX_SUMMARY.get(p["id"], " ".join(spec["description"].split())),
+        sec += start_block(
+            spec["title"], CARD.get(p["id"], {}).get("icon", ""),
             [f"git clone {url}", f"cd {name} && bash start-labspace.sh"],
             readme_prereqs(os.path.join(SBX, p["id"], "README.md")),
-            [("Source", url), ("Test report", f"{url}/blob/main/HOST-TEST-REPORT.md")],
+            [(":fontawesome-brands-github:", "Source", url),
+             (":material-check-decagram:", "Test report", f"{url}/blob/main/HOST-TEST-REPORT.md")],
+            note="Then open [localhost:3030](http://localhost:3030). Press **Ctrl+C** to stop.",
         )
     return sec
 
@@ -93,32 +153,77 @@ out = [
     "title: Labspaces",
     "hide:",
     "  - navigation",
+    "  - toc",
     "---",
     "",
     "<!-- Generated by labspaces/catalog.py from labspaces/published.yaml. Do not edit by hand. -->",
     "",
-    "# 🛠️ Labspaces",
+    '<div class="ls-hero" markdown>',
+    '<div markdown>',
     "",
-    "Hands-on labs that run on your own machine: instructions in your browser, next to a real terminal.",
+    "# Labspaces",
+    "",
+    '<p class="ls-lead"><strong>Learn Docker by doing.</strong> Short lessons in your browser, '
+    "with a real terminal right next to them. Everything runs on your own machine.</p>",
+    "",
+    "[:material-flask-outline: Docker Sandboxes](#docker-sandboxes){ .md-button .md-button--primary }",
+    "[:fontawesome-brands-docker: Docker Workshop](#docker-workshop){ .md-button }",
+    "",
+    "</div>",
+    "",
+    "![Lesson in the browser next to a live terminal](../images/labspace-hero.svg)",
+    "",
+    "</div>",
+    "",
+    '<div class="ls-steps" markdown>',
+    "",
+] + sum(([
+    '<div class="ls-step" markdown>',
+    "",
+    f"{icon} **{head}**",
+    "",
+    body,
+    "",
+    "</div>",
+    "",
+] for icon, head, body in [
+    (":material-download-circle-outline:", "1. Start a lab", "Run one command from the lab below."),
+    (":material-web:", "2. Open localhost:3030", "The lesson opens in your browser."),
+    (":material-console-line:", "3. Learn side by side", "Read a step, run it in the terminal, see it work."),
+]), []) + [
+    "</div>",
     "",
 ] + sbx_section() + [
-    "## 🐳 Docker Workshop",
+    "## :fontawesome-brands-docker: Docker Workshop { #docker-workshop }",
     "",
-    "Open [localhost:3030](http://localhost:3030) after starting. No install? Try the [Simspace](../simspace/) versions.",
+    '<p class="ls-track-intro">Core Docker skills, from your first container to a hardened image.</p>',
+    "",
+    '<div class="grid cards ls-cards" markdown>',
     "",
 ]
 for p in published:
     t = tracks[p["track"]]
+    out += card(p["track"], t["title"], t["description"])
+out += ["</div>", "", "### :material-play-circle-outline: Start a Workshop lab", ""]
+for p in published:
+    t = tracks[p["track"]]
     url = f"https://github.com/{p['repo']}"
-    out += card(
-        t["title"],
-        t["description"],
+    out += start_block(
+        t["title"], CARD.get(p["track"], {}).get("icon", ""),
         [f"docker compose -f oci://{p['artifact']} up -d",
          f"# stop: docker compose -f oci://{p['artifact']} down"],
         WORKSHOP_PREREQS,
-        [("Workshop track", p["docs"]), ("Source", url),
-         ("Test report", f"{url}/blob/main/TEST-REPORT-published.md")],
+        [(":material-book-open-variant:", "Workshop track", p["docs"]),
+         (":fontawesome-brands-github:", "Source", url),
+         (":material-check-decagram:", "Test report", f"{url}/blob/main/TEST-REPORT-published.md")],
+        note="Then open [localhost:3030](http://localhost:3030).",
     )
+out += [
+    '!!! tip "Nothing to install?"',
+    "",
+    "    Try the same lessons in your browser with [Simspace](../simspace/).",
+    "",
+]
 
 if not published:
     out.append("_No Labspaces are published yet._\n")
