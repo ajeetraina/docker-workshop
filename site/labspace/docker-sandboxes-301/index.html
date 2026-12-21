@@ -7264,7 +7264,7 @@
 <p>Then open <a href="http://localhost:3030">localhost:3030</a>. Press <strong>Ctrl+C</strong> to stop.</p>
 <h2 id="you-will-need"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1s-2.4.84-2.82 2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m-7 0a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1M7 7h10V5h2v14H5V5h2zm.5 6.5L9 12l2 2 4.5-4.5L17 11l-6 6z"/></svg></span> You will need</h2>
 <ul>
-<li>Docker Desktop (or Docker Engine with Compose v2.39+)</li>
+<li>Any Docker Engine with Compose v2.39+, used only by <code>start-labspace.sh</code> to serve the instructions panel. Docker Desktop is <strong>not</strong> required: <code>sbx</code> runs its own microVMs.</li>
 <li>The <code>sbx</code> CLI, signed in (<code>sbx login</code>). macOS: <code>brew install docker/tap/sbx</code></li>
 <li><code>ttyd</code>. macOS: <code>brew install ttyd</code> · Ubuntu/Debian: <code>sudo apt install ttyd</code></li>
 <li><strong>Docker Cloud Sandboxes access</strong> (Docker Agentic Platform). Cloud sandboxes <strong>bill while running</strong>; every lesson tears down what it creates.</li>

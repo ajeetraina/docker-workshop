@@ -54,7 +54,7 @@ Then open [localhost:3030](http://localhost:3030). Press **Ctrl+C** to stop.
 
 ## :material-clipboard-check-outline: You will need
 
-- Docker Desktop (or Docker Engine with Compose v2.39+)
+- Any Docker Engine with Compose v2.39+, used only by `start-labspace.sh` to serve the instructions panel. Docker Desktop is **not** required: `sbx` runs its own microVMs.
 - The `sbx` CLI, signed in (`sbx login`). macOS: `brew install docker/tap/sbx`
 - `ttyd`. macOS: `brew install ttyd` · Ubuntu/Debian: `sudo apt install ttyd`
 - **Docker Cloud Sandboxes access** (Docker Agentic Platform). Cloud sandboxes **bill while running**; every lesson tears down what it creates.

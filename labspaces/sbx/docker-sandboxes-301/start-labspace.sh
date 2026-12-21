@@ -10,7 +10,8 @@
 #
 # The terminal listens on 127.0.0.1 only, so nobody else on your network can use it.
 #
-# Needs: Docker Desktop (or Docker Engine + Compose v2.39+), sbx, and ttyd.
+# Needs: sbx, ttyd, and any Docker Engine with Compose v2.39+ (only to serve the
+# instructions panel). Docker Desktop is not required.
 #   macOS:  brew install docker/tap/sbx ttyd
 #   Linux:  see https://docs.docker.com/ai/sandboxes/ for sbx;  sudo apt install ttyd
 set -euo pipefail
@@ -20,10 +21,10 @@ TTYD_PORT=8085
 die() { printf '\033[0;31mERROR:\033[0m %s\n' "$*" >&2; exit 1; }
 info() { printf '\033[0;32m==>\033[0m %s\n' "$*"; }
 
-command -v docker >/dev/null || die "docker not found. Install Docker Desktop first."
+command -v docker >/dev/null || die "docker not found. Install any Docker Engine with Compose v2.39+ (it only serves the instructions panel; Docker Desktop is not required)."
 command -v sbx    >/dev/null || die "sbx not found. macOS: brew install docker/tap/sbx  (others: https://docs.docker.com/ai/sandboxes/)"
 command -v ttyd   >/dev/null || die "ttyd not found. macOS: brew install ttyd  ·  Ubuntu/Debian: sudo apt install ttyd"
-docker info >/dev/null 2>&1 || die "Docker isn't running. Start Docker Desktop and try again."
+docker info >/dev/null 2>&1 || die "The Docker engine isn't running. Start it and try again."
 
 info "$(sbx version 2>/dev/null | head -1)"
 
