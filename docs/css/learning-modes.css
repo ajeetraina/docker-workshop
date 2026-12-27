@@ -61,3 +61,42 @@
     font-size: 0.75rem;
   }
 }
+
+/* Home page: highlighted Labspace and Simspace cards. Both share one style. */
+.md-typeset .grid.cards.dw-choose > ul > li {
+  border: 2px solid #6172FF;
+  border-radius: 0.5rem;
+  background-color: rgba(97, 114, 255, 0.1);
+  box-shadow: 0 4px 14px rgba(97, 114, 255, 0.22);
+  transition: box-shadow 125ms, background-color 125ms;
+}
+
+.md-typeset .grid.cards.dw-choose > ul > li:hover,
+.md-typeset .grid.cards.dw-choose > ul > li:focus-within {
+  border-color: #6172FF;
+  background-color: rgba(97, 114, 255, 0.16);
+  box-shadow: 0 6px 20px rgba(97, 114, 255, 0.36);
+}
+
+.md-typeset .grid.cards.dw-choose > ul > li > p:first-child {
+  font-size: 1rem;
+}
+
+.md-typeset .grid.cards.dw-choose > ul > li > hr {
+  border-bottom-color: rgba(97, 114, 255, 0.4);
+}
+
+.md-typeset .grid.cards.dw-choose > ul > li > p:last-child a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.3rem;
+  background-color: #3649E7;
+  color: #fff;
+  font-weight: 700;
+}
+
+.md-typeset .grid.cards.dw-choose > ul > li > p:last-child a:hover,
+.md-typeset .grid.cards.dw-choose > ul > li > p:last-child a:focus-visible {
+  background-color: #2536B8;
+  color: #fff;
+}

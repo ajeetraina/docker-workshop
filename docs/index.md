@@ -4,7 +4,7 @@ A hands-on, workshop covering the full Docker developer experience - from inner-
 
 ## 🧭 Choose How You Learn
 
-<div class="grid cards" markdown>
+<div class="grid cards dw-choose" markdown>
 
 -   🛠️ __Labspace__
 
