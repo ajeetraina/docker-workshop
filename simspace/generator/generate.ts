@@ -49,6 +49,8 @@ function findGroup(items: any[], path: string[]): any[] {
     if (!hit) throw new Error(`nav group not found: ${path.join(" > ")}`);
     cur = hit[name];
   }
+  // A track can also be a single page (a leaf in the nav).
+  if (typeof cur === "string") return [{ [path[path.length - 1]]: cur }];
   return cur;
 }
 

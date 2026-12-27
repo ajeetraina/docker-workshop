@@ -105,7 +105,7 @@ Run models locally, wire them to tools via MCP, build agents, and safely sandbox
 
     Run AI coding agents in isolated microVMs with the `sbx` CLI - credential proxying, network policy, and governance at scale.
 
-    [Start →](lab8/overview/)
+    [Start →](lab8/overview/) · [Visual guide →](lab8/slides/101/)
 
 -   🍓 __Sandboxes on Raspberry Pi__
 

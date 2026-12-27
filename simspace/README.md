@@ -25,7 +25,7 @@ layout).
 
 ```
 simspace/
-  tracks.yaml            the 18 tracks: id, mkdocs nav group, card text, icon
+  tracks.yaml            the tracks: id, mkdocs nav group, card text, icon
                          (+ 3 reviewed command→output pairings)
   generator/
     generate.ts          docs → labs/ (runs in the Simspace authoring image)
@@ -86,7 +86,7 @@ done.
 
 ## Tests (`docker compose run --rm test`)
 
-For each of the 18 labs, page by page, using the same markdown parser as the app:
+For each lab, page by page, using the same markdown parser as the app:
 
 1. **Every Run button:** the block must match a scenario, exit 0, and print
    exactly its expected output. That output must be either the simulated notice

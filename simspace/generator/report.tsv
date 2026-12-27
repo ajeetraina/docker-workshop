@@ -65,6 +65,9 @@ agentic-compose	lab6/projects/hackathon-recommender.md	5 commands	0 with documen
 agentic-compose	lab6/projects/a2a-multi-agent-fact-checker.md	1 commands	0 with documented output
 docker-sandboxes	lab8/overview.md	0 commands	0 with documented output
 docker-sandboxes	lab8/getting-started.md	19 commands	5 with documented output
+docker-sandboxes	lab8/slides/101.md	22 commands	4 with documented output
+docker-sandboxes	lab8/slides/201.md	9 commands	0 with documented output
+docker-sandboxes	lab8/slides/301.md	15 commands	0 with documented output
 docker-sandboxes	lab8/windows/overview.md	1 commands	0 with documented output
 docker-sandboxes	lab8/windows/how-sandboxes-work.md	0 commands	0 with documented output
 docker-sandboxes	lab8/windows/windows-setup.md	8 commands	0 with documented output
@@ -91,6 +94,9 @@ docker-sandboxes	lab8/projects/declarative-environments.md	8 commands	5 with doc
 docker-sandboxes	lab8/projects/cloud-sandboxes.md	12 commands	2 with documented output
 docker-sandboxes	lab8/projects/governance-summary.md	1 commands	0 with documented output
 docker-sandboxes	lab8/projects/devboard.md	13 commands	0 with documented output
+docker-sandboxes-101	lab8/slides/101.md	22 commands	4 with documented output
+docker-sandboxes-201	lab8/slides/201.md	9 commands	0 with documented output
+docker-sandboxes-301	lab8/slides/301.md	15 commands	0 with documented output
 sandboxes-raspberry-pi	raspberry-pi/overview.md	0 commands	0 with documented output
 sandboxes-raspberry-pi	raspberry-pi/setup.md	7 commands	2 with documented output
 sandboxes-raspberry-pi	raspberry-pi/first-sandbox.md	4 commands	4 with documented output
@@ -109,7 +115,7 @@ project-narwhal	narwhal/overview.md	0 commands	0 with documented output
 project-narwhal	narwhal/install.md	3 commands	1 with documented output
 project-narwhal	narwhal/first-session.md	0 commands	0 with documented output
 project-narwhal	narwhal/sbxenv.md	7 commands	6 with documented output
-project-narwhal	narwhal/terminal.md	3 commands	1 with documented output
+project-narwhal	narwhal/terminal.md	3 commands	2 with documented output
 project-narwhal	narwhal/going-further.md	1 commands	0 with documented output
 ai-governance	ai-governance/setup.md	11 commands	2 with documented output
 ai-governance	ai-governance/introduction.md	0 commands	0 with documented output

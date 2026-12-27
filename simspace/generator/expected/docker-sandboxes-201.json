@@ -1,0 +1,65 @@
+[
+ {
+  "page": 1,
+  "text": "sbx run claude --name claude-playwright --kit sbx/playwright",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx exec claude-playwright playwright --version",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx secret set test-reports",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "docker buildx build -f my-playwright/my-playwright.yaml -t my-playwright:dev my-playwright/",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx create claude . --name web-test --kit ./my-playwright --kit-arg site=example.com",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx exec web-test bash -lc \"playwright --version\"",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx exec web-test bash -lc \"playwright screenshot https://example.com page.png\"",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "docker buildx build -f my-playwright/my-playwright.yaml \\\n  --platform linux/amd64,linux/arm64 \\\n  -t YOUR_NAME/my-playwright:1.0.0 --push my-playwright",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx rm --force claude-playwright web-test\nsbx env rm --force\nsbx secret rm test-reports -f\nsbx ls",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ }
+]

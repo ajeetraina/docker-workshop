@@ -6,6 +6,10 @@ A local Docker Sandbox is bounded by one thing: your laptop. The microVM is only
 
 > If you have not used local sandboxes yet, work through **Docker Sandboxes → Getting Started** first. Cloud sandboxes reuse the same mental model: a microVM, a credential proxy, and a network policy.
 
+!!! tip "Prefer pictures?"
+
+    See the same ideas step by step in the visual guide: [301: Share It and Run It in the Cloud](../lab8/slides/301.md).
+
 ---
 
 ## Why run a sandbox in the cloud?

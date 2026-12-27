@@ -421,6 +421,81 @@ Workspace: /your/project/path
 …
 ```
 
+## docker-sandboxes — docs/lab8/slides/101.md
+
+Command:
+
+```
+brew install docker/tap/sbx
+```
+
+Output (8 lines):
+
+```
+==> Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==> Installing Cask sbx
+==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
+==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
+==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
+==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
+🍺  sbx was successfully installed!
+```
+
+## docker-sandboxes — docs/lab8/slides/101.md
+
+Command:
+
+```
+sbx run claude
+```
+
+Output (14 lines):
+
+```
+Choose the network policy for sandboxes
+  1. Open         all network traffic allowed, no restrictions
+  2. Balanced     default deny, with common dev sites allowed
+  3. Locked Down  all network traffic blocked unless you allow it
+Choice [1-3, default 2]: 2
+
+Set network policy Balanced
+
+…
+```
+
+## docker-sandboxes — docs/lab8/slides/101.md
+
+Command:
+
+```
+sbx ls
+```
+
+Output (2 lines):
+
+```
+SANDBOX          AGENT    STATUS     PORTS   WORKSPACE            CREATED
+claude-project   claude   ● running          /Users/you/project   32m
+```
+
+## docker-sandboxes — docs/lab8/slides/101.md
+
+Command:
+
+```
+sbx ls --format json
+```
+
+Output (4 lines):
+
+```
+"mounts": [
+  "/Users/you/project:/Users/you/project",
+  "/Users/you/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills:/home/agent/.claude/skills:ro"
+]
+```
+
 ## docker-sandboxes — docs/lab8/projects/first-sandbox.md
 
 Command:
@@ -811,6 +886,81 @@ Output (1 lines):
 
 ```
 sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
+```
+
+## docker-sandboxes-101 — docs/lab8/slides/101.md
+
+Command:
+
+```
+brew install docker/tap/sbx
+```
+
+Output (8 lines):
+
+```
+==> Fetching downloads for: docker/tap/sbx
+✔︎ Cask sbx (0.57.0)
+==> Installing Cask sbx
+==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
+==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
+==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
+==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
+🍺  sbx was successfully installed!
+```
+
+## docker-sandboxes-101 — docs/lab8/slides/101.md
+
+Command:
+
+```
+sbx run claude
+```
+
+Output (14 lines):
+
+```
+Choose the network policy for sandboxes
+  1. Open         all network traffic allowed, no restrictions
+  2. Balanced     default deny, with common dev sites allowed
+  3. Locked Down  all network traffic blocked unless you allow it
+Choice [1-3, default 2]: 2
+
+Set network policy Balanced
+
+…
+```
+
+## docker-sandboxes-101 — docs/lab8/slides/101.md
+
+Command:
+
+```
+sbx ls
+```
+
+Output (2 lines):
+
+```
+SANDBOX          AGENT    STATUS     PORTS   WORKSPACE            CREATED
+claude-project   claude   ● running          /Users/you/project   32m
+```
+
+## docker-sandboxes-101 — docs/lab8/slides/101.md
+
+Command:
+
+```
+sbx ls --format json
+```
+
+Output (4 lines):
+
+```
+"mounts": [
+  "/Users/you/project:/Users/you/project",
+  "/Users/you/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills:/home/agent/.claude/skills:ro"
+]
 ```
 
 ## sandboxes-raspberry-pi — docs/raspberry-pi/setup.md
@@ -1380,6 +1530,20 @@ usage: narwhal new [--prompt TEXT] [--sandbox NAME] [--file PATH ...]
        narwhal quick-panel
        narwhal sandboxes
 …
+```
+
+## project-narwhal — docs/narwhal/terminal.md
+
+Command:
+
+```
+narwhal sandboxes
+```
+
+Output (1 lines):
+
+```
+narwhal-lab-demo	Shell	running	no-prompt
 ```
 
 ## ai-governance — docs/ai-governance/setup.md
