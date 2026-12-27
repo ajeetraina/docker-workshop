@@ -8,7 +8,7 @@ catalog:
   icon: "cloud_sync"
   tags:
     - "Docker Offload"
-  order: 19
+  order: 22
 simulator: "simulator.yaml"
 terminals:
   - id: "host"

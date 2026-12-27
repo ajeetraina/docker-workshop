@@ -3,7 +3,13 @@
 
 [Docker Sandboxes (sbx)](https://github.com/docker/sbx-releases) is a microVM-based runtime for running AI coding agents safely. Instead of letting agents like Claude Code, Codex, or Gemini CLI run as a regular user process on your laptop - with full access to your home directory, SSH keys, AWS credentials, and Docker daemon - sbx runs each agent inside a lightweight virtual machine with its own kernel. Only the workspace directory you explicitly mount is shared. Everything else stays on the host.
 
+![A container shares the kernel of your machine. A sandbox is a microVM with its own kernel](slides/images/slide-03.webp)
+
 The boundary is **structural**, enforced by the hypervisor - not by a permission dialog, a system prompt, or a policy document the agent has agreed to follow.
+
+!!! tip "New to sandboxes? Start with the visual guide"
+
+    Learn with pictures, one step at a time: [101: Run an Agent Safely](slides/101.md), [201: Write Your Own Kit](slides/201.md), [301: Share It and Run It in the Cloud](slides/301.md).
 
 ## What problem it solves?
 
@@ -28,10 +34,33 @@ The current "solutions" don't hold up:
 
 Docker Sandboxes wraps each agent in a microVM with four layers of governance built in:
 
-- **Structural Isolation**: The agent runs inside a VM with its own Linux kernel. Host credentials, SSH keys, and the host Docker socket are simply not present inside the VM. There is nothing to exfiltrate.
-- **Credential Proxy Injection**: API keys live in your OS keychain. When the agent makes an outbound request, a host-side proxy intercepts it and injects the auth header. The raw key never enters the VM.
-- **Network Policy Enforcement**: Every outbound connection passes through a policy layer (Open / Balanced / Locked Down). Allowed and blocked attempts are logged in real time.
-- **Branch Mode and Parallel Execution**: Agents work on isolated Git worktrees so you can review diffs before merging - and run multiple agents on the same repo simultaneously without conflicts.
+![Five isolation layers around the agent: hypervisor, network, Docker Engine, workspace and credentials](slides/images/slide-04.webp)
+
+### Structural Isolation
+
+The agent runs inside a VM with its own Linux kernel. Host credentials, SSH keys, and the host Docker socket are simply not present inside the VM. There is nothing to exfiltrate.
+
+![The agent uses its own Docker Engine inside the microVM and has no path to your Docker daemon](slides/images/slide-14.webp)
+
+### Credential Proxy Injection
+
+API keys live in your OS keychain. When the agent makes an outbound request, a host-side proxy intercepts it and injects the auth header. The raw key never enters the VM.
+
+![The agent holds a placeholder. The host proxy swaps it for the real key](slides/images/credential-proxy.webp)
+
+### Network Policy Enforcement
+
+Every outbound connection passes through a policy layer (Open / Balanced / Locked Down). Allowed and blocked attempts are logged in real time.
+
+![Your rules decide if a request is allowed or blocked](slides/images/network-policy.webp)
+
+### Branch Mode and Parallel Execution
+
+Agents work on isolated Git worktrees so you can review diffs before merging - and run multiple agents on the same repo simultaneously without conflicts.
+
+### How it fits together
+
+![Two microVMs on one host. All traffic goes through the network proxy, which checks every request and adds the real key](slides/images/slide-30.webp)
 
 This is the infrastructure that makes semi-autonomous and autonomous agent workflows safe to operate.
 

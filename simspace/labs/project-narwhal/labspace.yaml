@@ -8,7 +8,7 @@ catalog:
   icon: "sailing"
   tags:
     - "Docker & AI"
-  order: 11
+  order: 14
 simulator: "simulator.yaml"
 terminals:
   - id: "host"

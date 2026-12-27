@@ -32,13 +32,13 @@ WORKSHOP_PREREQS = ["Docker Desktop (or Docker Engine with Compose v2.39+)"]
 
 # Card details per Labspace: short one-liner, icon, level badge, topic chips.
 CARD = {
-    "docker-sandboxes-101": dict(short="Run your first AI agent safely inside a microVM sandbox.",
+    "docker-sandboxes-101": dict(guide="../lab8/slides/101.md", short="Run your first AI agent safely inside a microVM sandbox.",
                                  icon=":material-rocket-launch:", level="101 · Beginner",
                                  chips=["microVMs", "Network rules", "SSH", "sbxenv.yaml"]),
-    "docker-sandboxes-201": dict(short="Build, publish and sign your own sandbox kits.",
+    "docker-sandboxes-201": dict(guide="../lab8/slides/201.md", short="Build, publish and sign your own sandbox kits.",
                                  icon=":material-package-variant-closed:", level="201 · Intermediate",
                                  chips=["Tools & runtimes", "Agent skills", "Credentials", "Signing"]),
-    "docker-sandboxes-301": dict(short="Run agents in Docker's cloud with policy and MCP tools.",
+    "docker-sandboxes-301": dict(guide="../lab8/slides/301.md", short="Run agents in Docker's cloud with policy and MCP tools.",
                                  icon=":material-cloud-outline:", level="301 · Advanced", cloud=True,
                                  chips=["Cloud sandboxes", "Codex", "Edge policy", "MCP"]),
     "docker-101": dict(short="Learn containers with a real sample app, from code to secure image.",
@@ -77,7 +77,8 @@ def card(lab_id, title, fallback):
         "",
         f'    <span class="ls-chips">{chips}</span>',
         "",
-        f"    [:material-play-circle: Get started]({lab_id}/index.md){{ .md-button .md-button--primary }}",
+        f"    [:material-play-circle: Get started]({lab_id}/index.md){{ .md-button .md-button--primary }}"
+        + (f" [:material-image-multiple-outline: Visual guide]({c['guide']}){{ .md-button }}" if c.get("guide") else ""),
         "",
     ]
 
@@ -142,6 +143,8 @@ def lab_page(p, spec):
         "",
         *[f"{i}. {s['title']}" for i, s in enumerate(sections, 1)],
         "",
+        *([f"[:material-image-multiple-outline: See the visual guide](../{c['guide']}){{ .md-button }}", ""]
+          if c.get("guide") else []),
         "## :material-console: Run it",
         "",
         "```bash",
@@ -160,7 +163,8 @@ def lab_page(p, spec):
         "",
         '!!! tip "Nothing to install?"',
         "",
-        "    Try the same lessons in your browser with [Simspace](../../simspace/).",
+        f"    Try {title.split(' — ')[0]} in your browser with [Simspace](../../simspace/#/labs/{lab_id}/)."
+        if lab_id in tracks else "    Try the same lessons in your browser with [Simspace](../../simspace/).",
         "",
     ]
     return out

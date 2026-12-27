@@ -1,0 +1,107 @@
+[
+ {
+  "page": 1,
+  "text": "sbx --cloud ls",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx diagnose --cloud",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx move web-test --to cloud --name web-test-cloud --ttl 30m",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx secret set anthropic --cloud\nsbx secret ls --cloud",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx --cloud run -d claude --name web-demo --ttl 4h --kit sbx/playwright",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx attach web-demo --cloud\nsbx --cloud exec web-demo playwright --version",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx --cloud cp ./hello.html web-demo:/home/agent/workspace/hello.html\nsbx --cloud exec web-demo bash -lc \"playwright screenshot file:///home/agent/workspace/hello.html /home/agent/workspace/hello.png\"\nsbx --cloud cp web-demo:/home/agent/workspace/hello.png ./hello.png",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx --cloud policy deny network --sandbox web-demo shop.example.com",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "export DOCKERHUB_USER=your-name\n\ndocker buildx build my-playwright -f my-playwright/my-playwright.yaml \\\n  --platform linux/amd64,linux/arm64 \\\n  -t $DOCKERHUB_USER/my-playwright:1.0.0 --push",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "docker buildx build web-tester -f web-tester/web-tester.yaml \\\n  --platform linux/amd64,linux/arm64 \\\n  --build-arg namespace=$DOCKERHUB_USER \\\n  -t $DOCKERHUB_USER/web-tester:1.0.0 --push",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx run $DOCKERHUB_USER/web-tester:1.0.0 --kit-arg site=example.com",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx --cloud env plan --env-arg namespace=$DOCKERHUB_USER cloud/sbxenv.yaml\n\nsbx --cloud env create --env-arg namespace=$DOCKERHUB_USER \\\n  --ttl 1h --on-timeout delete cloud/sbxenv.yaml",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx --cloud policy ls web-cloud",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx --cloud exec web-cloud bash -lc \"playwright screenshot https://example.com /tmp/page.png\"\nsbx --cloud cp web-cloud:/tmp/page.png ./page.png",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx rm --force web-test-cloud web-demo web-cloud --cloud\nsbx ls --cloud",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ }
+]

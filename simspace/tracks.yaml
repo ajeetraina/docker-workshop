@@ -66,6 +66,28 @@ tracks:
     icon: science
     tag: "Docker & AI"
 
+  # Same three labs, same names and ids as the Labspace catalog (/labspace/).
+  - id: docker-sandboxes-101
+    title: "Docker Sandboxes 101"
+    nav: ["Docker and AI", "Docker Sandboxes", "Visual Guide (101, 201, 301)", "101: Run an Agent Safely"]
+    description: "Run your first AI agent safely inside a microVM sandbox."
+    icon: rocket_launch
+    tag: "Docker & AI"
+
+  - id: docker-sandboxes-201
+    title: "Docker Sandboxes 201"
+    nav: ["Docker and AI", "Docker Sandboxes", "Visual Guide (101, 201, 301)", "201: Write Your Own Kit"]
+    description: "Build, publish and sign your own sandbox kits."
+    icon: inventory_2
+    tag: "Docker & AI"
+
+  - id: docker-sandboxes-301
+    title: "Docker Sandboxes 301"
+    nav: ["Docker and AI", "Docker Sandboxes", "Visual Guide (101, 201, 301)", "301: Share It and Run It in the Cloud"]
+    description: "Share your kit with your team and run it in Docker's cloud."
+    icon: cloud_upload
+    tag: "Docker & AI"
+
   - id: sandboxes-raspberry-pi
     title: "Sandboxes on Raspberry Pi"
     nav: ["Docker and AI", "Docker Sandboxes on Raspberry Pi"]
@@ -148,6 +170,7 @@ tracks:
 # starting with `first_line` is the documented output of the command block
 # right before it (the prose between them introduces it as output).
 outputs:
+  - { doc: lab8/slides/101.md, first_line: "Choose the network policy for sandboxes" }
   - { doc: lab8/getting-started.md, first_line: "INFO: Starting Docker daemon" }
   - { doc: lab8/projects/declarative-environments.md, first_line: "── LOAD ENVIRONMENT" }
   - { doc: lab8/projects/local-models.md, first_line: "agent@dmr-test:dmr-test$" }

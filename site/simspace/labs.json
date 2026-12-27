@@ -105,6 +105,45 @@
       "tracking": null
     },
     {
+      "id": "docker-sandboxes-101",
+      "path": "labs/docker-sandboxes-101/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Sandboxes 101",
+      "description": "Run your first AI agent safely inside a microVM sandbox.",
+      "icon": "rocket_launch",
+      "tags": [
+        "Docker & AI"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "docker-sandboxes-201",
+      "path": "labs/docker-sandboxes-201/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Sandboxes 201",
+      "description": "Build, publish and sign your own sandbox kits.",
+      "icon": "inventory_2",
+      "tags": [
+        "Docker & AI"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
+      "id": "docker-sandboxes-301",
+      "path": "labs/docker-sandboxes-301/labspace.yaml",
+      "kind": "lab",
+      "title": "Docker Sandboxes 301",
+      "description": "Share your kit with your team and run it in Docker's cloud.",
+      "icon": "cloud_upload",
+      "tags": [
+        "Docker & AI"
+      ],
+      "estimatedMinutes": null,
+      "tracking": null
+    },
+    {
       "id": "sandboxes-raspberry-pi",
       "path": "labs/sandboxes-raspberry-pi/labspace.yaml",
       "kind": "lab",

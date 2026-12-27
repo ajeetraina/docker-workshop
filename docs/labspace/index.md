@@ -21,7 +21,7 @@ hide:
 
     <span class="ls-chips"><span class="ls-chip">microVMs</span><span class="ls-chip">Network rules</span><span class="ls-chip">SSH</span><span class="ls-chip">sbxenv.yaml</span></span>
 
-    [:material-play-circle: Get started](docker-sandboxes-101/index.md){ .md-button .md-button--primary }
+    [:material-play-circle: Get started](docker-sandboxes-101/index.md){ .md-button .md-button--primary } [:material-image-multiple-outline: Visual guide](../lab8/slides/101.md){ .md-button }
 
 -   :material-package-variant-closed:{ .lg .middle } __Docker Sandboxes 201__ <span class="ls-badge">201 · Intermediate</span>
 
@@ -31,7 +31,7 @@ hide:
 
     <span class="ls-chips"><span class="ls-chip">Tools &amp; runtimes</span><span class="ls-chip">Agent skills</span><span class="ls-chip">Credentials</span><span class="ls-chip">Signing</span></span>
 
-    [:material-play-circle: Get started](docker-sandboxes-201/index.md){ .md-button .md-button--primary }
+    [:material-play-circle: Get started](docker-sandboxes-201/index.md){ .md-button .md-button--primary } [:material-image-multiple-outline: Visual guide](../lab8/slides/201.md){ .md-button }
 
 -   :material-cloud-outline:{ .lg .middle } __Docker Sandboxes 301__ <span class="ls-badge ls-badge--cloud">301 · Advanced</span>
 
@@ -41,6 +41,6 @@ hide:
 
     <span class="ls-chips"><span class="ls-chip">Cloud sandboxes</span><span class="ls-chip">Codex</span><span class="ls-chip">Edge policy</span><span class="ls-chip">MCP</span></span>
 
-    [:material-play-circle: Get started](docker-sandboxes-301/index.md){ .md-button .md-button--primary }
+    [:material-play-circle: Get started](docker-sandboxes-301/index.md){ .md-button .md-button--primary } [:material-image-multiple-outline: Visual guide](../lab8/slides/301.md){ .md-button }
 
 </div>

@@ -56,6 +56,8 @@ Read a step, run it in the terminal, see it work.
 9. The v3 kit file on one page
 10. Clean up and next steps
 
+[:material-image-multiple-outline: See the visual guide](../../lab8/slides/201.md){ .md-button }
+
 ## :material-console: Run it
 
 ```bash
@@ -77,4 +79,4 @@ Then open [localhost:3030](http://localhost:3030). Press **Ctrl+C** to stop.
 
 !!! tip "Nothing to install?"
 
-    Try the same lessons in your browser with [Simspace](../../simspace/).
+    Try Docker Sandboxes 201 in your browser with [Simspace](../../simspace/#/labs/docker-sandboxes-201/).
