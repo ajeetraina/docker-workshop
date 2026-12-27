@@ -47,19 +47,21 @@
 
 /* Lab cards */
 .md-typeset .grid.cards.ls-cards > ul > li {
+  --ls-accent: #1D63ED;
   border-radius: 14px;
-  border-top: 4px solid #1D63ED;
+  border: 2px solid var(--ls-accent);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .md-typeset .grid.cards.ls-cards > ul > li:hover {
+  border-color: var(--ls-accent);
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(29, 42, 107, 0.14);
 }
 .md-typeset .grid.cards.ls-cards .lg { color: #1D63ED; }
 .md-typeset .grid.cards.ls-cards .lg svg { width: 2.2rem; height: 2.2rem; max-height: none; }
 .md-typeset .grid.cards.ls-cards li.ls-201,
-.md-typeset .grid.cards.ls-cards > ul > li:nth-child(2) { border-top-color: #6172FF; }
-.md-typeset .grid.cards.ls-cards > ul > li:nth-child(3) { border-top-color: #8B3DFF; }
+.md-typeset .grid.cards.ls-cards > ul > li:nth-child(2) { --ls-accent: #6172FF; }
+.md-typeset .grid.cards.ls-cards > ul > li:nth-child(3) { --ls-accent: #8B3DFF; }
 
 /* Level badge and topic chips */
 .ls-badge {
