@@ -1,6 +1,6 @@
 # Docker Sandboxes 101
 
-Get started with Docker Sandboxes. Learn the mental model (box, door guard, pretend key, kits), run your first AI agent in a real microVM sandbox, customize it with a kit and a network rule, and capture the whole environment in an `sbxenv.yaml` anyone can reproduce.
+Get started with Docker Sandboxes. Learn the mental model (box, door guard, pretend key), run your first AI agent in a real microVM sandbox, connect two sandboxes, control the network, and capture the whole environment in an `sbxenv.yaml` anyone can reproduce.
 
 A hands-on [Labspace](https://github.com/dockersamples/labspace-starter) for
 [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) (`sbx`). Part of the
@@ -37,9 +37,13 @@ Only one Labspace can run at a time (they share ports 3030 and 8085).
 1. What is a sandbox?
 2. Why agents need a new trust boundary
 3. Run your first AI agent
-4. Customize your sandbox with kits
-5. Define and share your environment
-6. Clean up and next steps
+4. Connect two sandboxes
+5. Control what your sandbox can reach
+6. See the network proxy at work
+7. Network proxy: how it goes out
+8. Define and share your environment
+9. Connect with SSH
+10. Clean up and next steps
 
 ## Tested
 

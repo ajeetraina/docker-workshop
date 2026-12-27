@@ -1,0 +1,23 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: set
+displayName: Claude Code with Playwright
+version: "1.0.0"
+
+args:
+  namespace:
+    required: true
+    pattern: '^[a-z0-9][a-z0-9_-]*$'
+    description: Docker Hub name that holds my-playwright
+    buildArg: KIT_NAMESPACE
+  site:
+    required: true
+    pattern: '^[a-z0-9][a-z0-9.-]*$'
+    description: The website the agent may test
+
+kits:
+  - ref: docker.io/sbx/claude:2.1.267
+  - ref: docker.io/${{ kit.args.namespace }}/my-playwright:1.0.0
+    args:
+      site: ${{ kit.args.site }}
+      screen: desktop

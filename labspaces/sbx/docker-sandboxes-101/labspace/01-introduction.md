@@ -2,9 +2,9 @@
 
 👋 Welcome to **Docker Sandboxes 101**. By the end of this lab you'll be able to:
 
-- Explain the Docker Sandbox mental model — **box, door guard, pretend key, kits**
+- Explain the Docker Sandbox mental model — **box, door guard, pretend key**
 - Run a real AI coding agent inside a sandbox with the `sbx` CLI
-- Customize a sandbox with a **kit** and a **network rule** — no Dockerfile
+- Run two sandboxes and control what they can reach with **network rules**
 - Capture a whole environment in **`sbxenv.yaml`** and reproduce it with one command
 
 > **How this lab works.** The **Terminal 1** and **Terminal 2** tabs are a real
@@ -41,7 +41,7 @@ install packages, call APIs. That's also what makes it risky on your laptop. A
 **Docker Sandbox** is a box you put around the agent so a mistake — or a prompt
 injection — can't reach the rest of your machine.
 
-Four ideas, one picture:
+Three ideas, one picture:
 
 1. **The box — an isolated environment.** A separate microVM with its own kernel,
    its own Docker daemon, and its own network. Only what you choose goes in —
@@ -55,9 +55,8 @@ Four ideas, one picture:
    box in your OS keychain. The guard swaps in the real key on the way out, so
    the agent uses your accounts without ever holding the key.
 
-4. **Kits — what's in the box.** A reusable bundle of an agent, its tools, and the
-   network rules they need. Kits change what's in the box without building an
-   image by hand.
+> **What about kits?** Kits add tools to the box. They get their own course:
+> [Docker Sandboxes 201](https://github.com/ajeetraina/labspace-docker-sandboxes-201).
 
 ## Explore the sample project
 

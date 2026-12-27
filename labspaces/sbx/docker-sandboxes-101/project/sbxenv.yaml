@@ -16,10 +16,6 @@ agent: claude
 # Mount this project directory into the sandbox (without this, nothing is mounted).
 workspace: .
 
-# Kits layer tools + network rules into the sandbox without a Dockerfile.
-kits:
-  - docker.io/sbx/mise:latest
-
 # Publish sandbox port 8000 on host port 18000 (8000 is often taken on laptops).
 ports:
   - sandbox: 8000

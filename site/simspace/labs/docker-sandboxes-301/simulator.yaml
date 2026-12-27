@@ -13,89 +13,7 @@ defaults:
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
-  - id: "c27"
-    when:
-      command:
-        - "sbx"
-      args:
-        "0": "plan"
-        "1": "cloud/sbxenv.yaml\n\nsbx"
-        "2": "create"
-        "3": "\\\n"
-        "4": "cloud/sbxenv.yaml"
-        --cloud: "env"
-        --env-arg: "namespace=$DOCKERHUB_USER"
-        --ttl: "1h"
-        --on-timeout: "delete"
-    then:
-      output:
-        - "✓ Command accepted. The workshop instructions describe what to expect."
-      state:
-        page: 1
-  - id: "c22"
-    when:
-      command:
-        - "docker"
-        - "buildx"
-        - "build"
-        - "web-tester"
-      args:
-        "0": "\\\n"
-        "1": "\\\n"
-        "2": "\\\n"
-        --f: "web-tester/web-tester.yaml"
-        --platform: "linux/amd64,linux/arm64"
-        --build-arg: "namespace=$DOCKERHUB_USER"
-        --t: "$DOCKERHUB_USER/web-tester:1.0.0"
-        --push: true
-    then:
-      output:
-        - "✓ Command accepted. The workshop instructions describe what to expect."
-      state:
-        page: 1
-  - id: "c11"
-    when:
-      command:
-        - "sbx"
-      args:
-        "0": "./hello.html"
-        "1": "web-demo:/home/agent/workspace/hello.html
-
-          sbx"
-        "2": "web-demo"
-        "3": "bash"
-        "4": "web-demo:/home/agent/workspace/hello.png"
-        "5": "./hello.png"
-        --cloud: "cp"
-        --lc: "playwright screenshot file:///home/agent/workspace/hello.html /home/agent/workspace/hello.png
-
-          sbx"
-    then:
-      output:
-        - "✓ Command accepted. The workshop instructions describe what to expect."
-      state:
-        page: 1
-  - id: "c16"
-    when:
-      command:
-        - "export"
-        - "DOCKERHUB_USER=your-name\n\ndocker"
-        - "buildx"
-        - "build"
-        - "my-playwright"
-      args:
-        "0": "\\\n"
-        "1": "\\\n"
-        --f: "my-playwright/my-playwright.yaml"
-        --platform: "linux/amd64,linux/arm64"
-        --t: "$DOCKERHUB_USER/my-playwright:1.0.0"
-        --push: true
-    then:
-      output:
-        - "✓ Command accepted. The workshop instructions describe what to expect."
-      state:
-        page: 1
-  - id: "c23"
+  - id: "c35"
     when:
       command:
         - "docker"
@@ -112,8 +30,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c18"
+        page: 5
+  - id: "c33"
     when:
       command:
         - "docker"
@@ -129,8 +47,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c29"
+        page: 5
+  - id: "c40"
     when:
       command:
         - "sbx"
@@ -145,26 +63,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c33"
-    when:
-      command:
-        - "sbx"
-      args:
-        "0": "web-cloud"
-        "1": "bash"
-        "2": "web-cloud:/tmp/page.png"
-        "3": "./page.png"
-        --cloud: "cp"
-        --lc: "playwright screenshot https://example.com /tmp/page.png
-
-          sbx"
-    then:
-      output:
-        - "✓ Command accepted. The workshop instructions describe what to expect."
-      state:
-        page: 1
-  - id: "c7"
+        page: 6
+  - id: "c13"
     when:
       command:
         - "sbx"
@@ -178,25 +78,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c8"
-    when:
-      command:
-        - "sbx"
-        - "attach"
-        - "web-demo"
-      args:
-        "0": "web-demo"
-        "1": "playwright"
-        "--cloud\nsbx": true
-        --cloud: "exec"
-        --version: true
-    then:
-      output:
-        - "✓ Command accepted. The workshop instructions describe what to expect."
-      state:
-        page: 1
-  - id: "c3"
+        page: 2
+  - id: "c5"
     when:
       command:
         - "sbx"
@@ -206,12 +89,29 @@ scenarios:
         --to: "cloud"
         --name: "web-test-cloud"
         --ttl: "30m"
+        --f: true
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
-  - id: "c36"
+  - id: "c2"
+    when:
+      command:
+        - "cd"
+        - "project\nsbx"
+        - "create"
+        - "claude"
+        - "."
+      args:
+        --name: "web-test"
+        --kit: "sbx/playwright"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+  - id: "c50"
     when:
       command:
         - "sbx"
@@ -219,32 +119,105 @@ scenarios:
       args:
         "0": "web-demo"
         "1": "web-cloud"
+        "2": "true"
         --force: "web-test-cloud"
-        "--cloud\nsbx": "ls"
-        --cloud: true
+        --cloud: "||"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c24"
+    when:
+      command:
+        - "sbx"
+      args:
+        "0": "web-demo"
+        "1": "bash"
+        "2": "||"
+        "3": "true"
+        --cloud: "exec"
+        --lc: "playwright screenshot --timeout 15000 https://example.com /tmp/page.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c4"
+    when:
+      command:
+        - "sbx"
+        - "create"
+        - "claude"
+        - "."
+      args:
+        --name: "web-test"
+        --kit: "sbx/playwright"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+  - id: "c49"
+    when:
+      command:
+        - "docker"
+        - "agent"
+        - "run"
+        - "agentcatalog/pirate"
+      args:
+        --model: "dmr/ai/smollm2"
+        --exec: "Say hi in one short sentence."
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c8"
+    when:
+      command:
+        - "sbx"
+        - "rm"
+      args:
+        --force: "web-test"
+        "--cloud\nsbx": "rm"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
     completes: "page-01"
-  - id: "c4"
+  - id: "c21"
     when:
       command:
         - "sbx"
-        - "secret"
-        - "set"
-        - "anthropic"
       args:
-        "0": "ls"
-        "--cloud\nsbx": "secret"
-        --cloud: true
+        "0": "allow"
+        "1": "network"
+        "2": "example.com"
+        --cloud: "policy"
+        --sandbox: "web-demo"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c15"
+        page: 3
+  - id: "c23"
+    when:
+      command:
+        - "sbx"
+      args:
+        "0": "deny"
+        "1": "network"
+        "2": "example.com"
+        --cloud: "policy"
+        --sandbox: "web-demo"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c25"
     when:
       command:
         - "sbx"
@@ -258,23 +231,23 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
+        page: 3
   - id: "c37"
     when:
       command:
         - "sbx"
-        - "rm"
+        - "run"
+        - "$DOCKERHUB_USER/web-tester:1.0.0"
       args:
-        "0": "web-demo"
-        "1": "web-cloud"
-        --force: "web-test-cloud"
-        --cloud: true
+        --name: "team-test"
+        --kit-arg: "site=example.com"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c13"
+        page: 5
+    completes: "page-05"
+  - id: "c16"
     when:
       command:
         - "sbx"
@@ -287,8 +260,36 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c28"
+        page: 2
+  - id: "c17"
+    when:
+      command:
+        - "sbx"
+      args:
+        "0": "web-demo:/home/agent/workspace/hello.png"
+        "1": "./hello.png\nls"
+        --cloud: "cp"
+        --l: "hello.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 2
+  - id: "c22"
+    when:
+      command:
+        - "sbx"
+      args:
+        "0": "web-demo"
+        "1": "bash"
+        --cloud: "exec"
+        --lc: "playwright screenshot https://example.com /tmp/page.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c39"
     when:
       command:
         - "sbx"
@@ -301,8 +302,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c34"
+        page: 6
+  - id: "c42"
     when:
       command:
         - "sbx"
@@ -315,8 +316,51 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
+        page: 6
+  - id: "c43"
+    when:
+      command:
+        - "sbx"
+      args:
+        "0": "web-cloud:/tmp/page.png"
+        "1": "./page.png\nls"
+        --cloud: "cp"
+        --l: "page.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c47"
+    when:
+      command:
+        - "sbx"
+      args:
+        "0": "rm"
+        "1": "cloud/sbxenv.yaml"
+        --cloud: "env"
+        --env-arg: "namespace=$DOCKERHUB_USER"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+    completes: "page-06"
+  - id: "c7"
+    when:
+      command:
+        - "sbx"
+      args:
+        "0": "web-test-cloud"
+        "1": "playwright"
+        --cloud: "exec"
+        --version: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
         page: 1
-  - id: "c10"
+  - id: "c14"
     when:
       command:
         - "sbx"
@@ -329,8 +373,21 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c5"
+        page: 2
+  - id: "c48"
+    when:
+      command:
+        - "docker"
+        - "model"
+        - "run"
+        - "ai/smollm2"
+        - "Hi"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c12"
     when:
       command:
         - "sbx"
@@ -343,21 +400,63 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
+        page: 2
   - id: "c26"
     when:
       command:
         - "sbx"
-        - "run"
-        - "$DOCKERHUB_USER/web-tester:1.0.0"
+        - "policy"
+        - "ls"
+        - "web-demo"
       args:
-        --kit-arg: "site=example.com"
+        --cloud: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c41"
+    when:
+      command:
+        - "sbx"
+        - "policy"
+        - "ls"
+        - "web-cloud"
+      args:
+        --cloud: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c9"
+    when:
+      command:
+        - "sbx"
+        - "rm"
+      args:
+        --force: "web-test-cloud"
+        --cloud: true
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
-  - id: "c12"
+  - id: "c28"
+    when:
+      command:
+        - "sbx"
+        - "rm"
+      args:
+        --force: "web-demo"
+        --cloud: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+    completes: "page-03"
+  - id: "c15"
     when:
       command:
         - "sbx"
@@ -369,8 +468,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c14"
+        page: 2
+  - id: "c18"
     when:
       command:
         - "sbx"
@@ -382,21 +481,21 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c32"
+        page: 2
+  - id: "c27"
     when:
       command:
         - "sbx"
       args:
-        "0": "ls"
-        "1": "web-cloud"
+        "0": "log"
+        "1": "web-demo"
         --cloud: "policy"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c35"
+        page: 3
+  - id: "c44"
     when:
       command:
         - "sbx"
@@ -408,8 +507,33 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c6"
+        page: 6
+  - id: "c46"
+    when:
+      command:
+        - "sbx"
+      args:
+        "0": "log"
+        "1": "web-cloud"
+        --cloud: "policy"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c36"
+    when:
+      command:
+        - "sbx"
+        - "kit"
+        - "inspect"
+        - "docker.io/$DOCKERHUB_USER/web-tester:1.0.0"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+  - id: "c11"
     when:
       command:
         - "sbx"
@@ -421,8 +545,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c9"
+        page: 2
+  - id: "c20"
     when:
       command:
         - "sbx"
@@ -434,8 +558,46 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
+        page: 2
+    completes: "page-02"
+  - id: "c10"
+    when:
+      command:
+        - "sbx"
+        - "rm"
+      args:
+        --force: "web-test"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
         page: 1
-  - id: "c2"
+  - id: "c51"
+    when:
+      command:
+        - "rm"
+      args:
+        "0": "page.png"
+        --f: "hello.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c30"
+    when:
+      command:
+        - "export"
+        - "DOCKERHUB_USER=your-dockerhub-username
+
+          docker"
+        - "login"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+  - id: "c1"
     when:
       command:
         - "sbx"
@@ -447,105 +609,214 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
-  - id: "c38"
+  - id: "c6-p1"
     when:
       command:
         - "sbx"
         - "ls"
       args:
         --cloud: true
+      state:
+        page: 1
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
-  - id: "c1"
+        seq.c6: "1:0"
+  - id: "c6-p2"
     when:
       command:
         - "sbx"
+        - "ls"
       args:
-        --cloud: "ls"
+        --cloud: true
+      state:
+        page: 2
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c17"
+        page: 2
+        seq.c6: "2:0"
+  - id: "c6-p7"
     when:
       command:
-        - "export"
-        - "DOCKERHUB_USER=your-name"
+        - "sbx"
+        - "ls"
+      args:
+        --cloud: true
+      state:
+        page: 7
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+        seq.c6: "7:0"
+    completes: "page-07"
+  - id: "c6-at0-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      args:
+        --cloud: true
+      state:
+        page: 0
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
+        seq.c6: "1:0"
+  - id: "c6-at3-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      args:
+        --cloud: true
+      state:
+        page: 3
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+        seq.c6: "7:0"
+    completes: "page-07"
+  - id: "c6-at4-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      args:
+        --cloud: true
+      state:
+        page: 4
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+        seq.c6: "7:0"
+    completes: "page-07"
+  - id: "c6-at5-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      args:
+        --cloud: true
+      state:
+        page: 5
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+        seq.c6: "7:0"
+    completes: "page-07"
+  - id: "c6-at6-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      args:
+        --cloud: true
+      state:
+        page: 6
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+        seq.c6: "7:0"
+    completes: "page-07"
   - id: "c19"
     when:
       command:
-        - "docker"
-        - "buildx"
-        - "build"
-        - "my-playwright"
+        - "ls"
+      args:
+        --l: "hello.png"
     then:
-      stderr:
-        - "simspace: this line is only part of a multi-line command in the instructions."
-        - "Use the Run button on its code block to run the whole command."
-      exit: 1
-  - id: "c24"
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 2
+  - id: "c29"
     when:
       command:
-        - "docker"
-        - "buildx"
-        - "build"
-        - "web-tester"
+        - "cat"
+      args:
+        --n: "my-playwright/my-playwright.yaml"
     then:
-      stderr:
-        - "simspace: this line is only part of a multi-line command in the instructions."
-        - "Use the Run button on its code block to run the whole command."
-      exit: 1
-  - id: "c20"
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+    completes: "page-04"
+  - id: "c34"
     when:
       command:
-        - "--platform"
+        - "cat"
+      args:
+        --n: "web-tester/web-tester.yaml"
     then:
-      stderr:
-        - "simspace: this line is only part of a multi-line command in the instructions."
-        - "Use the Run button on its code block to run the whole command."
-      exit: 1
-  - id: "c21"
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+  - id: "c38"
     when:
       command:
-        - "-t"
+        - "cat"
+      args:
+        --n: "cloud/sbxenv.yaml"
     then:
-      stderr:
-        - "simspace: this line is only part of a multi-line command in the instructions."
-        - "Use the Run button on its code block to run the whole command."
-      exit: 1
-  - id: "c25"
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c45"
     when:
       command:
-        - "--build-arg"
+        - "ls"
+      args:
+        --l: "page.png"
     then:
-      stderr:
-        - "simspace: this line is only part of a multi-line command in the instructions."
-        - "Use the Run button on its code block to run the whole command."
-      exit: 1
-  - id: "c30"
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c3"
     when:
       command:
-        - "sbx"
+        - "cd"
+        - "project"
     then:
-      stderr:
-        - "simspace: this line is only part of a multi-line command in the instructions."
-        - "Use the Run button on its code block to run the whole command."
-      exit: 1
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
   - id: "c31"
     when:
       command:
-        - "--ttl"
+        - "export"
+        - "DOCKERHUB_USER=your-dockerhub-username"
     then:
-      stderr:
-        - "simspace: this line is only part of a multi-line command in the instructions."
-        - "Use the Run button on its code block to run the whole command."
-      exit: 1
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+  - id: "c32"
+    when:
+      command:
+        - "docker"
+        - "login"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5

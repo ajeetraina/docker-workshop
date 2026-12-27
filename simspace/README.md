@@ -50,6 +50,12 @@ mkdocs build -d site     # as usual for Labspace
 Commit `docs/`, `simspace/` and `site/` together. CI fails if `simspace/labs`
 is out of date with `docs/`.
 
+**Docker Sandboxes 101, 201 and 301** are built from the lab lessons in
+`labspaces/sbx/<id>/labspace/`, so Simspace and Labspace have the same lessons.
+If you edit a lab in its own GitHub repo, copy the change to `labspaces/sbx/<id>/`
+too, then run `simspace/build.sh`. The lessons are unchanged except for the few
+sentences about the real terminal on your machine (`forSimulator` in `generate.ts`). `labspaces/catalog.py` warns when they differ.
+
 **Adding a track:** add it to `mkdocs.yml` `nav` as usual, then add an entry to
 `tracks.yaml` (its `nav` path and the card text from its Labspace homepage
 card).

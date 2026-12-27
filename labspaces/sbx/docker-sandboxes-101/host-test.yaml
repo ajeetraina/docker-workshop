@@ -1,19 +1,21 @@
 # Reviewed exceptions for labspaces/sbx/test_host.py (see that file).
 substitute:
-  - run: sbx run claude --name claude-mise --kit sbx/mise
-    with: sbx create claude . --name claude-mise --kit sbx/mise
-    reason: sbx run attaches an interactive agent session; sbx create makes the same sandbox without attaching.
+  - run: STORE="$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills"
+    with: STORE="$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills"; if [ -n "$(ls -A "$STORE" 2>/dev/null)" ]; then sbx create claude . --skills off; else sbx create claude .; fi
+    reason: sbx run attaches an interactive agent session; sbx create makes the same sandbox (skills off when the store has skills) without attaching.
   - run: sbx run claude
     with: sbx create claude .
     reason: sbx run attaches an interactive agent session; sbx create makes the same sandbox without attaching.
   - run: sbx env run
     with: sbx env create --force
     reason: sbx env run asks for approval and attaches the agent; env create --force applies the same file without attaching.
-expect_fail:
-  - run: sbx run claude --name claude-mise --kit sbx/mise
-    error: already exists
-    reason: the lesson shows that re-using a name with --kit fails.
 cleanup:
+  - sbx secret rm --sandbox claude-project --placeholder demo-placeholder --force >/dev/null 2>&1 || true
+  - sbx policy rm network --force --sandbox claude-project --resource httpbin.org >/dev/null 2>&1 || true
   - sbx env rm --force >/dev/null 2>&1 || true
-  - sbx rm --force claude-project claude-mise >/dev/null 2>&1 || true
+  - sbx port unpublish codex-project 8080:3000 >/dev/null 2>&1 || true
+  - sbx policy rm network --force --sandbox claude-project --resource localhost:8080 >/dev/null 2>&1 || true
+  - sbx settings unset proxy.sandbox >/dev/null 2>&1 || true
+  - kill "$(cat /tmp/upstream-proxy.pid 2>/dev/null)" >/dev/null 2>&1 || true
+  - sbx rm --force claude-project codex-project proxy-demo >/dev/null 2>&1 || true
   - sbx policy rm network --resource api.internal.example.com --force >/dev/null 2>&1 || true

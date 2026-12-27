@@ -13,74 +13,486 @@ defaults:
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
-  - id: "c13"
+  - id: "c67"
     when:
       command:
         - "sbx"
-        - "port"
-        - "publish"
-        - "codex-project"
-        - "8080:3000\nsbx"
-        - "policy"
-        - "allow"
-        - "network"
-      args:
-        "0": "localhost:8080"
-        --sandbox: "claude-project"
+        - "settings"
+        - "set"
+        - "proxy"
+        - "http://user:pass@proxy.corp:3128"
+        - "#"
+        - "auth"
+        - "goes"
+        - "in"
+        - "the"
+        - "URL\nsbx"
+        - "settings"
+        - "set"
+        - "no_proxy"
+        - "*.internal.corp,10.0.0.0/8"
+        - "#"
+        - "skip"
+        - "the"
+        - "proxy"
+        - "for"
+        - "these\nsbx"
+        - "daemon"
+        - "restart"
+        - "#"
+        - "apply"
+        - "to"
+        - "existing"
+        - "sandboxes"
+        - "and"
+        - "sbx"
+        - "itself"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
+        page: 7
+  - id: "c45"
+    when:
+      command:
+        - "printf"
+        - "%s"
+        - "my-fake-key-123"
+        - "|"
+        - "sbx"
+        - "secret"
+        - "set-custom"
+      args:
+        --sandbox: "claude-project"
+        --host: "httpbin.org"
+        --placeholder: "demo-placeholder"
+        --header: "Authorization"
+        --value-stdin: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c50"
+    when:
+      command:
+        - "sbx"
+        - "secret"
+        - "rm"
+      args:
+        "0": "rm"
+        "1": "network"
+        --sandbox: "claude-project"
+        --placeholder: "demo-placeholder"
+        "--force\nsbx": "policy"
+        --force: true
+        --resource: "httpbin.org"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+    completes: "page-06"
   - id: "c11"
+    when:
+      command:
+        - "STORE=$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills
+
+          if"
+        - "["
+      args:
+        "0": "];"
+        "1": "then"
+        "2": "sbx"
+        "3": "run"
+        "4": "claude"
+        "5": "else"
+        "6": "sbx"
+        "7": "run"
+        "8": "claude;"
+        "9": "fi"
+        --n: "$(ls -A $STORE 2>/dev/null)"
+        --skills: "off;"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c64"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-project"
+        - "curl"
+      args:
+        "0": "https://pypi.org/\ngrep"
+        "1": "/tmp/upstream-proxy.log"
+        "2": "||"
+        "3": "true"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
+        --c: "pypi.org"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c54"
+    when:
+      command:
+        - "nohup"
+        - "python3"
+        - "../tools/upstream-proxy.py"
+        - "3128"
+        - ">"
+        - "/tmp/upstream-proxy.log"
+        - "2>&1"
+        - "&\necho"
+        - "$!"
+        - ">"
+        - "/tmp/upstream-proxy.pid\nsleep"
+        - "1;"
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c38"
+    when:
+      command:
+        - "sbx"
+        - "port"
+        - "unpublish"
+        - "codex-project"
+        - "8080:3000\nsbx"
+        - "policy"
+        - "rm"
+        - "network"
+      args:
+        --force: true
+        --sandbox: "claude-project"
+        --resource: "localhost:8080"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+    completes: "page-04"
+  - id: "c35"
+    when:
+      command:
+        - "sbx"
+        - "port"
+        - "ls"
+        - "codex-project\nsbx"
+        - "policy"
+        - "ls"
+        - "claude-project"
+      args:
+        "0": "grep"
+        --wide: "|"
+        --E: "RESOURCES|localhost:8080"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c46"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-project"
+        - "curl"
+      args:
+        "0": "https://httpbin.org/headers"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
+        --H: "Authorization: Bearer demo-placeholder"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c68"
+    when:
+      command:
+        - "sbx"
+        - "settings"
+        - "set"
+        - "proxy"
+        - "http://user:pass@proxy.corp:3128"
+        - "#"
+        - "auth"
+        - "goes"
+        - "in"
+        - "the"
+        - "URL"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c69"
+    when:
+      command:
+        - "sbx"
+        - "settings"
+        - "set"
+        - "no_proxy"
+        - "*.internal.corp,10.0.0.0/8"
+        - "#"
+        - "skip"
+        - "the"
+        - "proxy"
+        - "for"
+        - "these"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c70"
+    when:
+      command:
+        - "sbx"
+        - "daemon"
+        - "restart"
+        - "#"
+        - "apply"
+        - "to"
+        - "existing"
+        - "sandboxes"
+        - "and"
+        - "sbx"
+        - "itself"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c19"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-project"
+        - "curl"
+      args:
+        "0": "https://example.org"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c28"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-project"
+        - "curl"
+      args:
+        "0": "http://172.17.0.3:3000/"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c29"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-project"
+        - "curl"
+      args:
+        "0": "http://host.docker.internal:8080/"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c34"
     when:
       command:
         - "sbx"
         - "exec"
         - "codex-project"
-        - "python3"
+        - "curl"
       args:
-        "0": "3000"
-        --m: "http.server"
-        --bind: "0.0.0.0"
+        "0": "http://host.docker.internal:8080/"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c26"
+        page: 4
+  - id: "c60"
     when:
       command:
         - "sbx"
-        - "env"
-        - "rm"
+        - "exec"
+        - "proxy-demo"
+        - "curl"
       args:
-        "0": "codex-project\nsbx"
-        "1": "ls"
-        "--force\nsbx": "rm"
-        --force: "claude-project"
+        "0": "https://api.anthropic.com/"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-    completes: "page-01"
-  - id: "c15"
+        page: 7
+  - id: "c62"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "proxy-demo"
+        - "curl"
+      args:
+        "0": "https://example.org/"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c65"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-project"
+        - "curl"
+      args:
+        "0": "https://pypi.org/"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c37"
     when:
       command:
         - "sbx"
         - "policy"
-        - "allow"
-        - "network"
+        - "ls"
+        - "claude-project"
       args:
-        "0": "localhost:8080"
-        --sandbox: "claude-project"
+        "0": "grep"
+        --wide: "|"
+        --E: "RESOURCES|localhost:8080"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c19"
+        page: 4
+  - id: "c40"
+    when:
+      command:
+        - "sbx"
+        - "policy"
+        - "rm"
+        - "network"
+      args:
+        --force: true
+        --sandbox: "claude-project"
+        --resource: "localhost:8080"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c52"
+    when:
+      command:
+        - "sbx"
+        - "policy"
+        - "rm"
+        - "network"
+      args:
+        --force: true
+        --sandbox: "claude-project"
+        --resource: "httpbin.org"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c55"
+    when:
+      command:
+        - "nohup"
+        - "python3"
+        - "../tools/upstream-proxy.py"
+        - "3128"
+        - ">"
+        - "/tmp/upstream-proxy.log"
+        - "2>&1"
+        - "&"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c49"
+    when:
+      command:
+        - "sbx"
+        - "policy"
+        - "log"
+        - "claude-project"
+        - "|"
+        - "grep"
+      args:
+        --E: "PROXY|httpbin.org"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c71"
+    when:
+      command:
+        - "sbx"
+        - "settings"
+        - "unset"
+        - "proxy.sandbox\nsbx"
+        - "rm"
+      args:
+        "0": "$(cat /tmp/upstream-proxy.pid)"
+        --force: "proxy-demo\nkill"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+    completes: "page-07"
+  - id: "c18"
     when:
       command:
         - "sbx"
@@ -88,12 +500,180 @@ scenarios:
         - "claude-project"
         - "sh"
       args:
+        "0": "||"
+        "1": "true"
         --c: "cat ~/.ssh/id_rsa"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
+        page: 3
+  - id: "c48"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-project"
+        - "curl"
+      args:
+        "0": "https://httpbin.org/headers"
+        --sS: true
+        --H: "Authorization: Bearer demo-placeholder"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c51"
+    when:
+      command:
+        - "sbx"
+        - "secret"
+        - "rm"
+      args:
+        --sandbox: "claude-project"
+        --placeholder: "demo-placeholder"
+        --force: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c75"
+    when:
+      command:
+        - "grep"
+      args:
+        "0": "sbxenv.yaml"
+        "1": "|"
+        "2": "grep"
+        --v: "^$"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+  - id: "c9"
+    when:
+      command:
+        - "sbx"
+        - "secret"
+        - "ls"
+        - "|"
+        - "grep"
+      args:
+        --E: "SCOPE|anthropic"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c14"
+    when:
+      command:
+        - "sbx"
+        - "rm"
+        - "claude-project\nsbx"
+        - "run"
+        - "claude"
+      args:
+        --skills: "off"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c21"
+    when:
+      command:
+        - "sbx"
+        - "secret"
+        - "ls"
+        - "|"
+        - "grep"
+      args:
+        --E: "PLACEHOLDER|anthropic"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c53"
+    when:
+      command:
+        - "sbx"
+        - "settings"
+        - "ls"
+        - "|"
+        - "grep"
+      args:
+        --E: "^(KEY|proxy|no_proxy)"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c32"
+    when:
+      command:
+        - "sbx"
+        - "policy"
+        - "allow"
+        - "network"
+      args:
+        "0": "localhost:8080"
+        --sandbox: "claude-project"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c43"
+    when:
+      command:
+        - "sbx"
+        - "policy"
+        - "rm"
+        - "network"
+      args:
+        --resource: "api.internal.example.com"
+        --force: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+    completes: "page-05"
+  - id: "c47"
+    when:
+      command:
+        - "sbx"
+        - "policy"
+        - "allow"
+        - "network"
+      args:
+        "0": "httpbin.org"
+        --sandbox: "claude-project"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c10"
+    when:
+      command:
+        - "ls"
+      args:
+        "0": "2>/dev/null"
+        "1": "||"
+        "2": "echo"
+        "3": "no shared skills"
+        --A: "$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
   - id: "c20"
     when:
       command:
@@ -107,8 +687,106 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c10"
+        page: 3
+  - id: "c22"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-project"
+        - "sh"
+      args:
+        --c: "ls ~/.claude/skills 2>/dev/null || echo \"no shared skills\""
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c25"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "codex-project"
+        - "sh"
+      args:
+        --c: "mkdir -p /tmp/hello && echo \"hello from codex-project\" > /tmp/hello/index.html && (nohup python3 -m http.server 3000 --directory /tmp/hello >/tmp/hello.log 2>&1 &)"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c26"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "codex-project"
+        - "sh"
+      args:
+        --c: "sleep 1; curl -sS http://localhost:3000/"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c27"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "codex-project"
+        - "sh"
+      args:
+        --c: "ip -4 addr show eth0 | grep inet"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c33"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-project"
+        - "curl"
+      args:
+        --sS: "http://host.docker.internal:8080/"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c44"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-project"
+        - "sh"
+      args:
+        --c: "env | grep -i _proxy"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c59"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "shell"
+      args:
+        --d: true
+        --name: "proxy-demo"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c24"
     when:
       command:
         - "sbx"
@@ -121,47 +799,35 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c14"
+        page: 4
+  - id: "c82"
     when:
       command:
-        - "sbx"
-        - "port"
-        - "publish"
-        - "codex-project"
-        - "8080:3000"
+        - "ssh"
+        - "claude-project.sbx"
+      args:
+        --: "ls"
+        --l: "/tmp/app.py"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c16"
+        page: 9
+  - id: "c66"
     when:
       command:
-        - "sbx"
-        - "exec"
-        - "claude-project"
-        - "curl"
-        - "host.docker.internal:8080/hello.html"
+        - "grep"
+      args:
+        "0": "/tmp/upstream-proxy.log"
+        "1": "||"
+        "2": "true"
+        --c: "pypi.org"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c17"
-    when:
-      command:
-        - "sbx"
-        - "settings"
-        - "set"
-        - "proxy"
-        - "http://proxy.corp:3128"
-    then:
-      output:
-        - "✓ Command accepted. The workshop instructions describe what to expect."
-      state:
-        page: 1
-  - id: "c18"
+        page: 7
+  - id: "c23"
     when:
       command:
         - "sbx"
@@ -173,8 +839,100 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c28"
+        page: 3
+    completes: "page-03"
+  - id: "c30"
+    when:
+      command:
+        - "sbx"
+        - "port"
+        - "publish"
+        - "codex-project"
+        - "8080:3000"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c39"
+    when:
+      command:
+        - "sbx"
+        - "port"
+        - "unpublish"
+        - "codex-project"
+        - "8080:3000"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c41"
+    when:
+      command:
+        - "sbx"
+        - "policy"
+        - "allow"
+        - "network"
+        - "api.internal.example.com"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+  - id: "c42"
+    when:
+      command:
+        - "sbx"
+        - "policy"
+        - "check"
+        - "network"
+        - "api.internal.example.com"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+  - id: "c58"
+    when:
+      command:
+        - "sbx"
+        - "settings"
+        - "set"
+        - "proxy.sandbox"
+        - "http://127.0.0.1:3128"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c16"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+      args:
+        --skills: "off"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c79"
+    when:
+      command:
+        - "ssh"
+        - "claude-project.sbx"
+      args:
+        --: "uname"
+        --s: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 9
+  - id: "c85"
     when:
       command:
         - "sbx"
@@ -186,20 +944,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c3"
-    when:
-      command:
-        - "sudo"
-        - "apt"
-        - "install"
-        - "docker-sbx"
-    then:
-      output:
-        - "✓ Command accepted. The workshop instructions describe what to expect."
-      state:
-        page: 1
-  - id: "c5"
+        page: 10
+  - id: "c8"
     when:
       command:
         - "sbx"
@@ -210,44 +956,81 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c7"
+        page: 3
+  - id: "c36"
     when:
       command:
         - "sbx"
-        - "policy"
-        - "init"
-        - "balanced"
+        - "port"
+        - "ls"
+        - "codex-project"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c12"
+        page: 4
+  - id: "c56"
+    when:
+      command:
+        - "echo"
+        - "$!"
+        - ">"
+        - "/tmp/upstream-proxy.pid"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c57"
+    when:
+      command:
+        - "sleep"
+        - "1;"
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c63"
     when:
       command:
         - "sbx"
         - "policy"
         - "log"
-        - "claude-project"
+        - "proxy-demo"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c23"
+        page: 7
+  - id: "c72"
+    when:
+      command:
+        - "sbx"
+        - "settings"
+        - "unset"
+        - "proxy.sandbox"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c83"
     when:
       command:
         - "sbx"
         - "setup"
-        - "ssh\nssh"
-        - "claude-project.sbx"
+        - "ssh"
+        - "remove"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c27"
+        page: 9
+    completes: "page-09"
+  - id: "c84"
     when:
       command:
         - "sbx"
@@ -259,77 +1042,31 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c2"
+        page: 10
+  - id: "c73"
     when:
       command:
-        - "winget"
-        - "install"
+        - "sbx"
+        - "rm"
       args:
-        --h: "Docker.sbx"
+        --force: "proxy-demo"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c9"
+        page: 7
+  - id: "c15"
     when:
       command:
         - "sbx"
-        - "ls"
-      args:
-        --format: "json"
+        - "rm"
+        - "claude-project"
     then:
       output:
-        - "\"mounts\": ["
-        - "  \"/Users/you/project:/Users/you/project\","
-        - "  \"/Users/you/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills:/home/agent/.claude/skills:ro\""
-        - "]"
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c1"
-    when:
-      command:
-        - "brew"
-        - "install"
-        - "docker/tap/sbx"
-    then:
-      output:
-        - "==> Fetching downloads for: docker/tap/sbx"
-        - "✔︎ Cask sbx (0.57.0)"
-        - "==> Installing Cask sbx"
-        - "==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'"
-        - "==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'"
-        - "==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'"
-        - "==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'"
-        - "🍺  sbx was successfully installed!"
-      state:
-        page: 1
-  - id: "c6"
-    when:
-      command:
-        - "sbx"
-        - "run"
-        - "claude"
-    then:
-      output:
-        - "Choose the network policy for sandboxes"
-        - "  1. Open         all network traffic allowed, no restrictions"
-        - "  2. Balanced     default deny, with common dev sites allowed"
-        - "  3. Locked Down  all network traffic blocked unless you allow it"
-        - "Choice [1-3, default 2]: 2"
-        - ""
-        - "Set network policy Balanced"
-        - ""
-        - "SANDBOX"
-        - "  Name:       claude-project"
-        - "  Agent:      claude"
-        - "  Workspace:  ~/project (rw)"
-        - ""
-        - "  ✓ Created sandbox claude-project"
-      state:
-        page: 1
-  - id: "c21"
+        page: 3
+  - id: "c76"
     when:
       command:
         - "sbx"
@@ -339,8 +1076,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c22"
+        page: 8
+  - id: "c77"
     when:
       command:
         - "sbx"
@@ -350,8 +1087,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c24"
+        page: 8
+  - id: "c78"
     when:
       command:
         - "sbx"
@@ -361,8 +1098,52 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
+        page: 9
+  - id: "c81"
+    when:
+      command:
+        - "scp"
+        - "app.py"
+        - "claude-project.sbx:/tmp/app.py"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 9
+  - id: "c3"
+    when:
+      command:
+        - "cd"
+        - "project\nls"
+      args:
+        --a: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
         page: 1
-  - id: "c4"
+  - id: "c31"
+    when:
+      command:
+        - "curl"
+      args:
+        --sS: "http://localhost:8080/"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c1"
+    when:
+      command:
+        - "sbx"
+        - "version"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+  - id: "c2"
     when:
       command:
         - "sbx"
@@ -372,35 +1153,92 @@ scenarios:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
-  - id: "c8-p1-2"
+  - id: "c4"
     when:
       command:
-        - "sbx"
-        - "ls"
-      state:
-        page: 1
-        seq.c8: "1:1"
+        - "cd"
+        - "project"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
-        seq.c8: "1:1"
-  - id: "c8-p1"
+  - id: "c6"
+    when:
+      command:
+        - "cat"
+        - "app.py"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+  - id: "c7"
+    when:
+      command:
+        - "cat"
+        - "sbxenv.yaml"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+    completes: "page-01"
+  - id: "c17-p3"
     when:
       command:
         - "sbx"
         - "ls"
       state:
-        page: 1
+        page: 3
     then:
       output:
-        - "SANDBOX          AGENT    STATUS     PORTS   WORKSPACE            CREATED"
-        - "claude-project   claude   ● running          /Users/you/project   32m"
+        - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-        seq.c8: "1:1"
-  - id: "c8-at0-any"
+        page: 3
+        seq.c17: "3:0"
+  - id: "c17-p4"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      state:
+        page: 4
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+        seq.c17: "4:0"
+  - id: "c17-p8"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      state:
+        page: 8
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+        seq.c17: "8:0"
+    completes: "page-08"
+  - id: "c17-p10"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      state:
+        page: 10
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 10
+        seq.c17: "10:0"
+    completes: "page-10"
+  - id: "c17-at0-any"
     when:
       command:
         - "sbx"
@@ -409,12 +1247,260 @@ scenarios:
         page: 0
     then:
       output:
-        - "SANDBOX          AGENT    STATUS     PORTS   WORKSPACE            CREATED"
-        - "claude-project   claude   ● running          /Users/you/project   32m"
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+        seq.c17: "3:0"
+  - id: "c17-at1-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
       state:
         page: 1
-        seq.c8: "1:1"
-  - id: "c25"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+        seq.c17: "3:0"
+  - id: "c17-at2-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      state:
+        page: 2
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+        seq.c17: "3:0"
+  - id: "c17-at5-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      state:
+        page: 5
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+        seq.c17: "8:0"
+    completes: "page-08"
+  - id: "c17-at6-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      state:
+        page: 6
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+        seq.c17: "8:0"
+    completes: "page-08"
+  - id: "c17-at7-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      state:
+        page: 7
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+        seq.c17: "8:0"
+    completes: "page-08"
+  - id: "c17-at9-any"
+    when:
+      command:
+        - "sbx"
+        - "ls"
+      state:
+        page: 9
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 10
+        seq.c17: "10:0"
+    completes: "page-10"
+  - id: "c61-p7-2"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 7
+        seq.c61: "7:1"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-p7"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 7
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-at0-any"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 0
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-at1-any"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 1
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-at2-any"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 2
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-at3-any"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 3
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-at4-any"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 4
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-at5-any"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 5
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-at6-any"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 6
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-at8-any"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 8
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-at9-any"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 9
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c61-at10-any"
+    when:
+      command:
+        - "cat"
+        - "/tmp/upstream-proxy.log"
+      state:
+        page: 10
+    then:
+      output:
+        - "18:00:28 CONNECT api.anthropic.com:443"
+      state:
+        page: 7
+        seq.c61: "7:1"
+  - id: "c74"
+    when:
+      command:
+        - "kill"
+        - "$(cat /tmp/upstream-proxy.pid)"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c80"
     when:
       command:
         - "ssh"
@@ -423,4 +1509,34 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
+        page: 9
+  - id: "c5"
+    when:
+      command:
+        - "ls"
+      args:
+        --a: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
         page: 1
+  - id: "c12"
+    when:
+      command:
+        - "STORE=$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c13"
+    when:
+      command:
+        - "if"
+        - "["
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1

@@ -21,20 +21,58 @@ sbx secret ls | grep -E 'SCOPE|anthropic'
 
 ## 2. Run your first agent
 
-In **Terminal 1**, from the `project` folder, one command creates the sandbox and
-attaches you to the agent:
+`sbx` links a **shared skills store** into every new sandbox's agent skills
+directory (`/home/agent/.claude/skills`). It's one folder on your machine, separate
+from your project and from your host's `~/.claude/skills`. Whatever you've
+collected there would follow the agent into the box, so first check whether yours
+has anything in it:
 
 ```bash no-run-button
-sbx run claude
+ls -A "$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills" 2>/dev/null || echo "no shared skills"
 ```
 
-First run pulls the sandbox image (slow, once), boots a microVM, mounts **only**
-the current directory, and drops you into Claude Code running inside. To the
-agent, your project is the entire world. The sandbox is named after the agent and
-the folder: `claude-project`.
+`--skills` only works when a sandbox is **created**, so decide now. In
+**Terminal 1**, from the `project` folder, this creates the sandbox (with
+`--skills off` if your store has skills) and attaches you to the agent:
+
+```bash no-run-button
+STORE="$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills"
+if [ -n "$(ls -A "$STORE" 2>/dev/null)" ]; then sbx run claude --skills off; else sbx run claude; fi
+```
+
+On an empty store that's just `sbx run claude`. First run pulls the sandbox image
+(slow, once), boots a microVM, mounts **only** the current directory, and drops you
+into Claude Code running inside. To the agent, your project is the entire world.
+The sandbox is named after the agent and the folder: `claude-project`.
 
 > Using a different agent? `sbx run codex`, `sbx run copilot`, or `sbx run opencode`
 > work the same way (each needs its own credential — e.g. `openai`, `github`).
+
+Already ran plain `sbx run claude` with skills in your store? `--skills` can't be
+added later, so remove the box and run it again. Your project files are mounted,
+not copied, so they stay on your host:
+
+```bash no-run-button no-test
+sbx rm claude-project
+sbx run claude --skills off
+```
+
+To make "off" the default for every new sandbox: `sbx settings set skills.defaultMode off`.
+
+### What's in the banner
+
+Before attaching, `sbx` prints what it built: the sandbox **Name**, the **Kit**
+image (pinned by digest), the **Workspace** it mounted, CPU and memory. When shared
+skills are linked in, it also shows a **Skills** line, for example:
+
+```text
+    Skills:     9 entries · read-only
+      Source:   ~/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills
+      Target:   /home/agent/.claude/skills
+```
+
+By default (`skills.defaultMode=readonly`) the agent can *use* those skills but
+can't change the store on your host.
 
 ## 3. See it running
 
@@ -74,6 +112,13 @@ Compare that value with the **PLACEHOLDER** column on your machine:
 sbx secret ls | grep -E 'PLACEHOLDER|anthropic'
 ```
 
+Your shared skills store stayed outside, too. If you created the box with
+`--skills off`, this lists nothing from it:
+
+```bash no-run-button
+sbx exec claude-project sh -c 'ls ~/.claude/skills 2>/dev/null || echo "no shared skills"'
+```
+
 ## The project, from inside the box
 
 The box sees your project — and only your project — at the same path:
@@ -84,4 +129,4 @@ sbx exec claude-project python3 app.py
 
 ----
 
-You've got an agent in a box. Next: change what's *in* the box with kits. →
+You've got an agent in a box. Next: run a second one, and see if they can talk. →

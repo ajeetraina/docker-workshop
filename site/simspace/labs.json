@@ -122,7 +122,7 @@
       "path": "labs/docker-sandboxes-201/labspace.yaml",
       "kind": "lab",
       "title": "Docker Sandboxes 201",
-      "description": "Build, publish and sign your own sandbox kits.",
+      "description": "Give the agent a browser, then build and publish your own Playwright kit.",
       "icon": "inventory_2",
       "tags": [
         "Docker & AI"
@@ -135,7 +135,7 @@
       "path": "labs/docker-sandboxes-301/labspace.yaml",
       "kind": "lab",
       "title": "Docker Sandboxes 301",
-      "description": "Share your kit with your team and run it in Docker's cloud.",
+      "description": "Run Claude Code with Playwright in Docker's cloud, from one file.",
       "icon": "cloud_upload",
       "tags": [
         "Docker & AI"

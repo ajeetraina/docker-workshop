@@ -888,79 +888,18 @@ Output (1 lines):
 sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)
 ```
 
-## docker-sandboxes-101 — docs/lab8/slides/101.md
+## docker-sandboxes-101 — labspaces/sbx/docker-sandboxes-101/labspace/07-upstream-proxy.md
 
 Command:
 
 ```
-brew install docker/tap/sbx
+cat /tmp/upstream-proxy.log
 ```
 
-Output (8 lines):
+Output (1 lines):
 
 ```
-==> Fetching downloads for: docker/tap/sbx
-✔︎ Cask sbx (0.57.0)
-==> Installing Cask sbx
-==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'
-==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'
-==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'
-==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'
-🍺  sbx was successfully installed!
-```
-
-## docker-sandboxes-101 — docs/lab8/slides/101.md
-
-Command:
-
-```
-sbx run claude
-```
-
-Output (14 lines):
-
-```
-Choose the network policy for sandboxes
-  1. Open         all network traffic allowed, no restrictions
-  2. Balanced     default deny, with common dev sites allowed
-  3. Locked Down  all network traffic blocked unless you allow it
-Choice [1-3, default 2]: 2
-
-Set network policy Balanced
-
-…
-```
-
-## docker-sandboxes-101 — docs/lab8/slides/101.md
-
-Command:
-
-```
-sbx ls
-```
-
-Output (2 lines):
-
-```
-SANDBOX          AGENT    STATUS     PORTS   WORKSPACE            CREATED
-claude-project   claude   ● running          /Users/you/project   32m
-```
-
-## docker-sandboxes-101 — docs/lab8/slides/101.md
-
-Command:
-
-```
-sbx ls --format json
-```
-
-Output (4 lines):
-
-```
-"mounts": [
-  "/Users/you/project:/Users/you/project",
-  "/Users/you/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills:/home/agent/.claude/skills:ro"
-]
+18:00:28 CONNECT api.anthropic.com:443
 ```
 
 ## sandboxes-raspberry-pi — docs/raspberry-pi/setup.md

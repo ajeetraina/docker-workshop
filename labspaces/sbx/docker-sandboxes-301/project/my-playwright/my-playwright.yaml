@@ -1,0 +1,77 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: My Playwright
+description: Gives the agent a browser for testing web pages
+version: "1.0.0"
+provides: ["playwright@1.61.1"]
+
+args:
+  site:
+    required: true
+    pattern: '^[a-z0-9][a-z0-9.-]*$'
+    description: The website the agent may test
+  screen:
+    default: desktop
+    enum: [desktop, mobile]
+    description: Screen size for screenshots
+    env: SCREEN
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@2
+    config:
+      install:
+        allow:
+          - deb.debian.org
+          - dhi.io
+          - download.docker.com
+          - cli.github.com
+      runtime:
+        allow:
+          - ${{ kit.args.site }}
+          - hosts: [reports.example.com]
+            methods: [POST]
+            paths: [/v1/reports]
+
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - command: |
+            set -eu
+            apt-get update
+            command -v node || apt-get install -y nodejs-24
+            playwright install-deps chromium
+          user: "0"
+          env: [HTTP_PROXY, HTTPS_PROXY]
+          description: Install what Chromium needs
+      files:
+        - path: /home/agent/.web-test/settings.json
+          overwrite: false
+          description: Settings for the test scripts
+          content: |
+            {"site": "https://${{ kit.args.site }}",
+             "screen": "${{ kit.args.screen }}"}
+
+  - type: com.docker.sandbox/credential@1
+    optional: true
+    description: Token for sending test reports
+    config:
+      service: test-reports
+      phase: runtime
+      apiKey:
+        name: REPORT_TOKEN
+        proxyManaged: true
+        inject:
+          - domain: reports.example.com
+            header: Authorization
+            format: "Bearer %s"
+
+  - type: com.docker.sandbox/agent-skill@1
+    optional: true
+    name: Take a screenshot
+    config:
+      path: /usr/share/my-playwright/take-screenshot
+
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./context.md

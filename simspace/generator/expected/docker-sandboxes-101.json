@@ -1,28 +1,7 @@
 [
  {
   "page": 1,
-  "text": "brew install docker/tap/sbx",
-  "output": [
-   "==> Fetching downloads for: docker/tap/sbx",
-   "✔︎ Cask sbx (0.57.0)",
-   "==> Installing Cask sbx",
-   "==> Linking Binary 'sbx' to '/opt/homebrew/bin/sbx'",
-   "==> Linking Bash Completion 'sbx' to '/opt/homebrew/etc/bash_completion.d/sbx'",
-   "==> Linking Zsh Completion '_sbx' to '/opt/homebrew/share/zsh/site-functions/_sbx'",
-   "==> Linking Fish Completion 'sbx.fish' to '/opt/homebrew/share/fish/vendor_completions.d/sbx.fish'",
-   "🍺  sbx was successfully installed!"
-  ]
- },
- {
-  "page": 1,
-  "text": "winget install -h Docker.sbx",
-  "output": [
-   "✓ Command accepted. The workshop instructions describe what to expect."
-  ]
- },
- {
-  "page": 1,
-  "text": "sudo apt install docker-sbx",
+  "text": "sbx version",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
@@ -36,143 +15,455 @@
  },
  {
   "page": 1,
+  "text": "cd project\nls -a",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "cat app.py",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "cat sbxenv.yaml",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
   "text": "sbx secret set anthropic",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
-  "text": "sbx run claude",
-  "output": [
-   "Choose the network policy for sandboxes",
-   "  1. Open         all network traffic allowed, no restrictions",
-   "  2. Balanced     default deny, with common dev sites allowed",
-   "  3. Locked Down  all network traffic blocked unless you allow it",
-   "Choice [1-3, default 2]: 2",
-   "",
-   "Set network policy Balanced",
-   "",
-   "SANDBOX",
-   "  Name:       claude-project",
-   "  Agent:      claude",
-   "  Workspace:  ~/project (rw)",
-   "",
-   "  ✓ Created sandbox claude-project"
-  ]
- },
- {
-  "page": 1,
-  "text": "sbx policy init balanced",
+  "page": 3,
+  "text": "sbx secret ls | grep -E 'SCOPE|anthropic'",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
+  "page": 3,
+  "text": "ls -A \"$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills\" 2>/dev/null || echo \"no shared skills\"",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "STORE=\"$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills\"\nif [ -n \"$(ls -A \"$STORE\" 2>/dev/null)\" ]; then sbx run claude --skills off; else sbx run claude; fi",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx rm claude-project\nsbx run claude --skills off",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
   "text": "sbx ls",
   "output": [
-   "SANDBOX          AGENT    STATUS     PORTS   WORKSPACE            CREATED",
-   "claude-project   claude   ● running          /Users/you/project   32m"
+   "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
-  "text": "sbx ls --format json",
-  "output": [
-   "\"mounts\": [",
-   "  \"/Users/you/project:/Users/you/project\",",
-   "  \"/Users/you/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills:/home/agent/.claude/skills:ro\"",
-   "]"
-  ]
- },
- {
-  "page": 1,
-  "text": "sbx run -d --name codex-project codex",
+  "page": 3,
+  "text": "sbx exec claude-project sh -c 'cat ~/.ssh/id_rsa' || true",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
-  "text": "sbx exec codex-project python3 -m http.server 3000 --bind 0.0.0.0",
+  "page": 3,
+  "text": "sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\\n' https://example.org",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
-  "text": "sbx policy log claude-project",
-  "output": [
-   "✓ Command accepted. The workshop instructions describe what to expect."
-  ]
- },
- {
-  "page": 1,
-  "text": "sbx port publish codex-project 8080:3000\nsbx policy allow network --sandbox claude-project localhost:8080",
-  "output": [
-   "✓ Command accepted. The workshop instructions describe what to expect."
-  ]
- },
- {
-  "page": 1,
-  "text": "sbx exec claude-project curl host.docker.internal:8080/hello.html",
-  "output": [
-   "✓ Command accepted. The workshop instructions describe what to expect."
-  ]
- },
- {
-  "page": 1,
-  "text": "sbx settings set proxy http://proxy.corp:3128",
-  "output": [
-   "✓ Command accepted. The workshop instructions describe what to expect."
-  ]
- },
- {
-  "page": 1,
-  "text": "sbx exec claude-project python3 app.py",
-  "output": [
-   "✓ Command accepted. The workshop instructions describe what to expect."
-  ]
- },
- {
-  "page": 1,
-  "text": "sbx exec claude-project sh -c 'cat ~/.ssh/id_rsa'",
-  "output": [
-   "✓ Command accepted. The workshop instructions describe what to expect."
-  ]
- },
- {
-  "page": 1,
+  "page": 3,
   "text": "sbx exec claude-project sh -c 'env | grep -i -E \"anthropic|claude_code\"'",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
+  "page": 3,
+  "text": "sbx secret ls | grep -E 'PLACEHOLDER|anthropic'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx exec claude-project sh -c 'ls ~/.claude/skills 2>/dev/null || echo \"no shared skills\"'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx exec claude-project python3 app.py",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx run -d --name codex-project codex",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx ls",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec codex-project sh -c 'mkdir -p /tmp/hello && echo \"hello from codex-project\" > /tmp/hello/index.html && (nohup python3 -m http.server 3000 --directory /tmp/hello >/tmp/hello.log 2>&1 &)'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec codex-project sh -c 'sleep 1; curl -sS http://localhost:3000/'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec codex-project sh -c 'ip -4 addr show eth0 | grep inet'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\\n' http://172.17.0.3:3000/",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\\n' http://host.docker.internal:8080/",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx port publish codex-project 8080:3000",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "curl -sS http://localhost:8080/",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx policy allow network --sandbox claude-project localhost:8080",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec claude-project curl -sS http://host.docker.internal:8080/",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec codex-project curl -sS -o /dev/null -w '%{http_code}\\n' http://host.docker.internal:8080/",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\\n' http://172.17.0.3:3000/",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx port ls codex-project\nsbx policy ls claude-project --wide | grep -E 'RESOURCES|localhost:8080'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx port unpublish codex-project 8080:3000\nsbx policy rm network --force --sandbox claude-project --resource localhost:8080",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx policy allow network api.internal.example.com",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx policy check network api.internal.example.com",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx policy rm network --resource api.internal.example.com --force",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx exec claude-project sh -c 'env | grep -i _proxy'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "printf '%s' 'my-fake-key-123' | sbx secret set-custom --sandbox claude-project --host httpbin.org --placeholder demo-placeholder --header Authorization --value-stdin",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\\n' -H 'Authorization: Bearer demo-placeholder' https://httpbin.org/headers",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx policy allow network --sandbox claude-project httpbin.org",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx exec claude-project curl -sS -H 'Authorization: Bearer demo-placeholder' https://httpbin.org/headers",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx policy log claude-project | grep -E 'PROXY|httpbin.org'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx secret rm --sandbox claude-project --placeholder demo-placeholder --force\nsbx policy rm network --force --sandbox claude-project --resource httpbin.org",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx settings ls | grep -E '^(KEY|proxy|no_proxy)'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "nohup python3 ../tools/upstream-proxy.py 3128 > /tmp/upstream-proxy.log 2>&1 &\necho $! > /tmp/upstream-proxy.pid\nsleep 1; cat /tmp/upstream-proxy.log",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx settings set proxy.sandbox http://127.0.0.1:3128",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx run shell -d --name proxy-demo",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx exec proxy-demo curl -sS -o /dev/null -w '%{http_code}\\n' https://api.anthropic.com/",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "cat /tmp/upstream-proxy.log",
+  "output": [
+   "18:00:28 CONNECT api.anthropic.com:443"
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx exec proxy-demo curl -sS -o /dev/null -w '%{http_code}\\n' https://example.org/",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "cat /tmp/upstream-proxy.log",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx policy log proxy-demo",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\\n' https://pypi.org/\ngrep -c pypi.org /tmp/upstream-proxy.log || true",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx settings set proxy http://user:pass@proxy.corp:3128   # auth goes in the URL\nsbx settings set no_proxy \"*.internal.corp,10.0.0.0/8\"    # skip the proxy for these\nsbx daemon restart                                         # apply to existing sandboxes and sbx itself",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx settings unset proxy.sandbox\nsbx rm --force proxy-demo\nkill \"$(cat /tmp/upstream-proxy.pid)\"",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "grep -v '^#' sbxenv.yaml | grep -v '^$'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
   "text": "sbx env plan",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
+  "page": 8,
   "text": "sbx env run",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
-  "text": "sbx setup ssh\nssh claude-project.sbx",
+  "page": 8,
+  "text": "sbx ls",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
-  "text": "sbx env rm --force\nsbx rm --force claude-project codex-project\nsbx ls",
+  "page": 9,
+  "text": "sbx setup ssh",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "ssh claude-project.sbx -- uname -s",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "ssh claude-project.sbx",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "scp app.py claude-project.sbx:/tmp/app.py",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "ssh claude-project.sbx -- ls -l /tmp/app.py",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "sbx setup ssh remove",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 10,
+  "text": "sbx env rm --force",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 10,
+  "text": "sbx rm --force claude-project codex-project",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 10,
+  "text": "sbx ls",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]

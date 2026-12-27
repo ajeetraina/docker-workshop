@@ -1,11 +1,9 @@
-# A shareable environment: the kits + args a teammate needs, declared once.
 schemaVersion: "1"
-name: acme-dev
-agent: shell
+name: web-test-env
+agent: claude
 kits:
-  - sbx/shell:1.1.0
-  - source: ./acme-api
+  - source: ./my-playwright
     args:
-      team: payments
-      environment: staging
+      site: example.com
+      screen: mobile
 workspace: .

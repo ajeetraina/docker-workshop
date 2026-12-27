@@ -1,5 +1,8 @@
 # Host test report: Docker Sandboxes 301 — Cloud & the Agentic Platform
 
+> **Older version.** This report is from before the lessons moved to the Playwright
+> example. Run the host test again to refresh it.
+
 - Date: 2026-12-20
 - `sbx version v0.57.0 9d19048e5ee8fb0caeefbb564ec858260a6ce6dc (build 49776327632.1)`
 - Host: Darwin arm64

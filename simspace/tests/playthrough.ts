@@ -24,6 +24,7 @@ import { Simulator } from "/usr/local/app/packages/simulator/src/engine/index.ts
 const labsDir = process.argv[2] ?? "/labs";
 const docsDir = process.argv[3] ?? "/docs";
 const expectedDir = process.argv[4] ?? "/expected";
+const labspacesDir = process.argv[5] ?? "/labspaces";
 const ACK = "✓ Command accepted. The workshop instructions describe what to expect.";
 
 let failures = 0, runs = 0, typed = 0, documented = 0;
@@ -57,9 +58,9 @@ for (const id of readdirSync(labsDir).sort()) {
 
   for (const section of labspace.sections) {
     const md = readFileSync(join(labDir, section.contentPath), "utf8");
-    const srcPath = md.match(/Generated from docs\/(\S+)/)?.[1];
+    const srcPath = md.match(/Generated from ((?:docs|labspaces)\/\S+)/)?.[1];
     if (!srcPath) { fail(`${id}: ${section.contentPath} has no source marker`); continue; }
-    const source = normalize(readFileSync(join(docsDir, srcPath), "utf8"));
+    const source = normalize(readFileSync(srcPath.replace(/^docs/, docsDir).replace(/^labspaces/, labspacesDir), "utf8"));
     const blocks = codeNodes(fromMarkdown(md)).filter((n) => !(n.meta ?? "").split(/\s+/).includes("no-run-button"));
 
     for (const b of blocks) {
@@ -79,7 +80,7 @@ for (const id of readdirSync(labsDir).sort()) {
       if (!(lines.length === 1 && lines[0] === ACK)) {
         documented++; labDocumented++;
         const printed = normalize(lines.join("\n")).replace(/^\n+|\n+$/g, "");
-        if (!source.includes(printed)) fail(`${where}: printed output is not verbatim from docs/${srcPath}\n${printed}`);
+        if (!source.includes(printed)) fail(`${where}: printed output is not verbatim from ${srcPath}\n${printed}`);
       }
       // 2. Typed lines: each raw line (the validator's view), plus each
       //    `\`-continued command joined into one line (how a learner types it).

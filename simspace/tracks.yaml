@@ -66,25 +66,56 @@ tracks:
     icon: science
     tag: "Docker & AI"
 
-  # Same three labs, same names and ids as the Labspace catalog (/labspace/).
+  # The three Docker Sandboxes Labspaces, lesson for lesson. `labspace` builds the
+  # lab from labspaces/sbx/<labspace>/labspace/ (the lessons learners clone), and
+  # `slides` puts pictures from the visual guide (`guide`) under a lesson's title.
   - id: docker-sandboxes-101
     title: "Docker Sandboxes 101"
-    nav: ["Docker and AI", "Docker Sandboxes", "Visual Guide (101, 201, 301)", "101: Run an Agent Safely"]
+    labspace: docker-sandboxes-101
+    guide: lab8/slides/101.md
+    slides:
+      01-introduction.md: [slide-03]
+      02-trust-boundary.md: [slide-04]
+      03-first-agent.md: [slide-09]
+      04-connect-sandboxes.md: [slide-21]
+      05-network-policy.md: [slide-22]
+      06-network-proxy.md: [slide-25]
+      07-upstream-proxy.md: [slide-23]
+      08-share-environment.md: [slide-27]
+      09-connect-with-ssh.md: [slide-28]
+      10-next-steps.md: [slide-29, slide-30]
     description: "Run your first AI agent safely inside a microVM sandbox."
     icon: rocket_launch
     tag: "Docker & AI"
 
   - id: docker-sandboxes-201
     title: "Docker Sandboxes 201"
-    nav: ["Docker and AI", "Docker Sandboxes", "Visual Guide (101, 201, 301)", "201: Write Your Own Kit"]
-    description: "Build, publish and sign your own sandbox kits."
+    labspace: docker-sandboxes-201
+    guide: lab8/slides/201.md
+    slides:
+      01-use-a-kit.md: [slide-33]
+      02-build-the-playwright-kit.md: [slide-35, slide-48]
+      03-run-with-your-values.md: [slide-49, slide-51]
+      04-network-and-setup.md: [slide-41]
+      05-send-a-report.md: [slide-44]
+      08-publish-and-share.md: [slide-53]
+      10-clean-up.md: [slide-54]
+    description: "Give the agent a browser, then build and publish your own Playwright kit."
     icon: inventory_2
     tag: "Docker & AI"
 
   - id: docker-sandboxes-301
     title: "Docker Sandboxes 301"
-    nav: ["Docker and AI", "Docker Sandboxes", "Visual Guide (101, 201, 301)", "301: Share It and Run It in the Cloud"]
-    description: "Share your kit with your team and run it in Docker's cloud."
+    labspace: docker-sandboxes-301
+    guide: lab8/slides/301.md
+    slides:
+      01-laptop-to-cloud.md: [slide-57, slide-59]
+      02-claude-code-in-the-cloud.md: [slide-61, slide-64]
+      03-network-policy.md: [slide-65]
+      05-kit-sets.md: [slide-71]
+      06-cloud-from-one-file.md: [slide-73]
+      07-agentic-platform.md: [slide-75, slide-76]
+    description: "Run Claude Code with Playwright in Docker's cloud, from one file."
     icon: cloud_upload
     tag: "Docker & AI"
 
@@ -174,3 +205,7 @@ outputs:
   - { doc: lab8/getting-started.md, first_line: "INFO: Starting Docker daemon" }
   - { doc: lab8/projects/declarative-environments.md, first_line: "── LOAD ENVIRONMENT" }
   - { doc: lab8/projects/local-models.md, first_line: "agent@dmr-test:dmr-test$" }
+
+# The reverse: a block that follows a command but is NOT its output.
+not_outputs:
+  - { doc: labspaces/sbx/docker-sandboxes-201/labspace/06-teach-the-agent.md, first_line: "Change the heading in hello.html. Then take a screenshot and tell me how the page looks." }
