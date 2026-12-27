@@ -100,6 +100,10 @@ nav:
     - Docker Sandboxes:
       - Overview: lab8/overview.md
       - Getting Started: lab8/getting-started.md
+      - Visual Guide (101, 201, 301):
+        - "101: Run an Agent Safely": lab8/slides/101.md
+        - "201: Write Your Own Kit": lab8/slides/201.md
+        - "301: Share It and Run It in the Cloud": lab8/slides/301.md
       - sbx on Windows:
         - Overview: lab8/windows/overview.md
         - How Sandboxes Work: lab8/windows/how-sandboxes-work.md

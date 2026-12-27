@@ -5,6 +5,10 @@
 
 The boundary is **structural**, enforced by the hypervisor - not by a permission dialog, a system prompt, or a policy document the agent has agreed to follow.
 
+!!! tip "New to sandboxes? Start with the visual guide"
+
+    Learn with pictures, one step at a time: [101: Run an Agent Safely](slides/101.md), [201: Write Your Own Kit](slides/201.md), [301: Share It and Run It in the Cloud](slides/301.md).
+
 ## What problem it solves?
 
 When a developer runs an AI coding agent on their laptop without sandboxing, the agent runs as their user. That means it has access to everything they have access to:
