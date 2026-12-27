@@ -19,7 +19,7 @@ hide:
 
     Run your first AI agent safely inside a microVM sandbox.
 
-    <span class="ls-chips"><span class="ls-chip">microVMs</span><span class="ls-chip">Kits</span><span class="ls-chip">Network rules</span><span class="ls-chip">sbxenv.yaml</span></span>
+    <span class="ls-chips"><span class="ls-chip">microVMs</span><span class="ls-chip">Network rules</span><span class="ls-chip">SSH</span><span class="ls-chip">sbxenv.yaml</span></span>
 
     [:material-play-circle: Get started](docker-sandboxes-101/index.md){ .md-button .md-button--primary }
 

@@ -43,6 +43,19 @@ Read a step, run it in the terminal, see it work.
 
 </div>
 
+## :material-format-list-numbered: What you'll cover (10 lessons)
+
+1. Use your first kit
+2. Read and build a Playwright kit
+3. Create a sandbox with your values
+4. Network rules and setup
+5. Send a report, keep the token safe
+6. Teach the agent
+7. sbxenv.yaml: write it all down
+8. Publish and share your kits
+9. The v3 kit file on one page
+10. Clean up and next steps
+
 ## :material-console: Run it
 
 ```bash

@@ -13,7 +13,7 @@ hide:
 
 <span class="ls-badge">101 · Beginner</span>
 
-<p class="ls-lead">Run your first AI agent in a microVM sandbox, customize it with a kit and a network rule, and capture it all in an <code>sbxenv.yaml</code>.</p>
+<p class="ls-lead">Run your first AI agent in a real microVM sandbox, connect two sandboxes, control the network, and capture the whole environment in an <code>sbxenv.yaml</code>.</p>
 
 <div class="ls-steps" markdown>
 
@@ -42,6 +42,19 @@ Read a step, run it in the terminal, see it work.
 </div>
 
 </div>
+
+## :material-format-list-numbered: What you'll cover (10 lessons)
+
+1. What is a sandbox?
+2. Why agents need a new trust boundary
+3. Run your first AI agent
+4. Connect two sandboxes
+5. Control what your sandbox can reach
+6. See the network proxy at work
+7. Network proxy: how it goes out
+8. Define and share your environment
+9. Connect with SSH
+10. Clean up and next steps
 
 ## :material-console: Run it
 

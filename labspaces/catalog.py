@@ -21,8 +21,8 @@ sbx_published = (yaml.safe_load(open(os.path.join(SBX, "published.yaml"))) or {}
 
 # One-line card summaries, condensed from each labspace.yaml description.
 SBX_SUMMARY = {
-    "docker-sandboxes-101": "Run your first AI agent in a microVM sandbox, customize it with a kit and a "
-                            "network rule, and capture it all in an `sbxenv.yaml`.",
+    "docker-sandboxes-101": "Run your first AI agent in a real microVM sandbox, connect two sandboxes, "
+                            "control the network, and capture the whole environment in an `sbxenv.yaml`.",
     "docker-sandboxes-201": "Author your own sandbox kits: tools, language runtimes, agent skills and "
                             "credentials, then publish and sign them.",
     "docker-sandboxes-301": "Take sandboxes to Docker's cloud: run a Codex agent there, enforce network "
@@ -34,7 +34,7 @@ WORKSHOP_PREREQS = ["Docker Desktop (or Docker Engine with Compose v2.39+)"]
 CARD = {
     "docker-sandboxes-101": dict(short="Run your first AI agent safely inside a microVM sandbox.",
                                  icon=":material-rocket-launch:", level="101 · Beginner",
-                                 chips=["microVMs", "Kits", "Network rules", "sbxenv.yaml"]),
+                                 chips=["microVMs", "Network rules", "SSH", "sbxenv.yaml"]),
     "docker-sandboxes-201": dict(short="Build, publish and sign your own sandbox kits.",
                                  icon=":material-package-variant-closed:", level="201 · Intermediate",
                                  chips=["Tools & runtimes", "Agent skills", "Credentials", "Signing"]),
@@ -89,6 +89,19 @@ STEPS = [
 ]
 
 
+def published_sections(p, spec):
+    """Lesson titles from the PUBLISHED repo's labspace.yaml: exactly what a learner gets
+    after `git clone`. Falls back to the local copy if GitHub can't be reached."""
+    import urllib.request
+    url = f"https://raw.githubusercontent.com/{p['repo']}/main/labspace/labspace.yaml"
+    try:
+        with urllib.request.urlopen(url, timeout=15) as r:
+            return yaml.safe_load(r.read())["sections"]
+    except Exception as e:  # offline: use the local copy
+        print(f"warning: {p['id']}: could not read {url} ({e}); using the local lesson list")
+        return spec["sections"]
+
+
 def lab_page(p, spec):
     """The lab's own page (/labspace/<id>/): how to get started."""
     lab_id = p["id"]
@@ -121,8 +134,13 @@ def lab_page(p, spec):
     ]
     for icon, h, body in STEPS:
         out += ['<div class="ls-step" markdown>', "", f"{icon} **{h}**", "", body, "", "</div>", ""]
+    sections = published_sections(p, spec)
     out += [
         "</div>",
+        "",
+        f"## :material-format-list-numbered: What you'll cover ({len(sections)} lessons)",
+        "",
+        *[f"{i}. {s['title']}" for i, s in enumerate(sections, 1)],
         "",
         "## :material-console: Run it",
         "",
