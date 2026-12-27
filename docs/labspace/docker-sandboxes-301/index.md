@@ -43,6 +43,16 @@ Read a step, run it in the terminal, see it work.
 
 </div>
 
+## :material-format-list-numbered: What you'll cover (7 lessons)
+
+1. From laptop to cloud
+2. Start Claude Code with Playwright in the cloud
+3. Deny beats allow
+4. What changes in the cloud
+5. One kit for the whole team
+6. Run it in the cloud from one file
+7. The Docker Agentic Platform & clean up
+
 ## :material-console: Run it
 
 ```bash
