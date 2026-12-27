@@ -23,10 +23,10 @@ sbx_published = (yaml.safe_load(open(os.path.join(SBX, "published.yaml"))) or {}
 SBX_SUMMARY = {
     "docker-sandboxes-101": "Run your first AI agent in a real microVM sandbox, connect two sandboxes, "
                             "control the network, and capture the whole environment in an `sbxenv.yaml`.",
-    "docker-sandboxes-201": "Author your own sandbox kits: tools, language runtimes, agent skills and "
-                            "credentials, then publish and sign them.",
-    "docker-sandboxes-301": "Take sandboxes to Docker's cloud: run a Codex agent there, enforce network "
-                            "policy at the edge, add MCP tools, and reproduce it all from one `sbxenv.yaml`.",
+    "docker-sandboxes-201": "Give the agent a browser with a ready-made Playwright kit, then build your own "
+                            "kit, read every line of it, and publish and sign it.",
+    "docker-sandboxes-301": "Take the Playwright sandbox to Docker's cloud: run Claude Code there, block sites "
+                            "with deny rules, share one kit with your team, and run it all from one `sbxenv.yaml`.",
 }
 WORKSHOP_PREREQS = ["Docker Desktop (or Docker Engine with Compose v2.39+)"]
 
@@ -35,12 +35,12 @@ CARD = {
     "docker-sandboxes-101": dict(guide="../lab8/slides/101.md", short="Run your first AI agent safely inside a microVM sandbox.",
                                  icon=":material-rocket-launch:", level="101 · Beginner",
                                  chips=["microVMs", "Network rules", "SSH", "sbxenv.yaml"]),
-    "docker-sandboxes-201": dict(guide="../lab8/slides/201.md", short="Build, publish and sign your own sandbox kits.",
+    "docker-sandboxes-201": dict(guide="../lab8/slides/201.md", short="Give the agent a browser, then build and publish your own Playwright kit.",
                                  icon=":material-package-variant-closed:", level="201 · Intermediate",
-                                 chips=["Tools & runtimes", "Agent skills", "Credentials", "Signing"]),
-    "docker-sandboxes-301": dict(guide="../lab8/slides/301.md", short="Run agents in Docker's cloud with policy and MCP tools.",
+                                 chips=["Playwright", "Kit YAML", "Credentials", "Signing"]),
+    "docker-sandboxes-301": dict(guide="../lab8/slides/301.md", short="Run Claude Code with Playwright in Docker's cloud, from one file.",
                                  icon=":material-cloud-outline:", level="301 · Advanced", cloud=True,
-                                 chips=["Cloud sandboxes", "Codex", "Edge policy", "MCP"]),
+                                 chips=["Cloud sandboxes", "Claude Code", "Deny rules", "Kit sets"]),
     "docker-101": dict(short="Learn containers with a real sample app, from code to secure image.",
                        icon=":fontawesome-brands-docker:", level="Beginner",
                        chips=["Inner loop", "Postgres", "Build", "Test"]),
@@ -97,7 +97,11 @@ def published_sections(p, spec):
     url = f"https://raw.githubusercontent.com/{p['repo']}/main/labspace/labspace.yaml"
     try:
         with urllib.request.urlopen(url, timeout=15) as r:
-            return yaml.safe_load(r.read())["sections"]
+            sections = yaml.safe_load(r.read())["sections"]
+        if sections != spec["sections"]:
+            print(f"warning: {p['id']}: labspaces/sbx/{p['id']} is out of date with {p['repo']}; "
+                  "Simspace is built from the local copy")
+        return sections
     except Exception as e:  # offline: use the local copy
         print(f"warning: {p['id']}: could not read {url} ({e}); using the local lesson list")
         return spec["sections"]

@@ -27,9 +27,9 @@ hide:
 
     ---
 
-    Build, publish and sign your own sandbox kits.
+    Give the agent a browser, then build and publish your own Playwright kit.
 
-    <span class="ls-chips"><span class="ls-chip">Tools &amp; runtimes</span><span class="ls-chip">Agent skills</span><span class="ls-chip">Credentials</span><span class="ls-chip">Signing</span></span>
+    <span class="ls-chips"><span class="ls-chip">Playwright</span><span class="ls-chip">Kit YAML</span><span class="ls-chip">Credentials</span><span class="ls-chip">Signing</span></span>
 
     [:material-play-circle: Get started](docker-sandboxes-201/index.md){ .md-button .md-button--primary } [:material-image-multiple-outline: Visual guide](../lab8/slides/201.md){ .md-button }
 
@@ -37,9 +37,9 @@ hide:
 
     ---
 
-    Run agents in Docker's cloud with policy and MCP tools.
+    Run Claude Code with Playwright in Docker's cloud, from one file.
 
-    <span class="ls-chips"><span class="ls-chip">Cloud sandboxes</span><span class="ls-chip">Codex</span><span class="ls-chip">Edge policy</span><span class="ls-chip">MCP</span></span>
+    <span class="ls-chips"><span class="ls-chip">Cloud sandboxes</span><span class="ls-chip">Claude Code</span><span class="ls-chip">Deny rules</span><span class="ls-chip">Kit sets</span></span>
 
     [:material-play-circle: Get started](docker-sandboxes-301/index.md){ .md-button .md-button--primary } [:material-image-multiple-outline: Visual guide](../lab8/slides/301.md){ .md-button }
 

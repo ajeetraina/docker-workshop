@@ -13,7 +13,7 @@ hide:
 
 <span class="ls-badge">201 · Intermediate</span>
 
-<p class="ls-lead">Author your own sandbox kits: tools, language runtimes, agent skills and credentials, then publish and sign them.</p>
+<p class="ls-lead">Give the agent a browser with a ready-made Playwright kit, then build your own kit, read every line of it, and publish and sign it.</p>
 
 <div class="ls-steps" markdown>
 
@@ -72,8 +72,9 @@ Then open [localhost:3030](http://localhost:3030). Press **Ctrl+C** to stop.
 - Any Docker Engine with Buildx and Compose v2.39+, used to serve the instructions panel and for the `docker buildx` / `docker login` steps. Docker Desktop is **not** required: `sbx` runs its own microVMs.
 - The `sbx` CLI, signed in (`sbx login`). macOS: `brew install docker/tap/sbx`
 - `ttyd`. macOS: `brew install ttyd` · Ubuntu/Debian: `sudo apt install ttyd`
-- Docker with `buildx`, and a Docker Hub account you can push to (lesson 6).
-- `kit-tck` from the [sandbox-kit-spec releases](https://github.com/docker/sandbox-kit-spec/releases) (lesson 6).
+- An Anthropic account or key for Claude Code (lesson 1, `sbx secret set anthropic`).
+- Docker with `buildx`, and a Docker Hub account you can push to (lesson 8).
+- `kit-tck` from the [sandbox-kit-spec releases](https://github.com/docker/sandbox-kit-spec/releases) (lesson 8).
 
 [:fontawesome-brands-github: Source](https://github.com/ajeetraina/labspace-docker-sandboxes-201) · [:material-check-decagram: Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-201/blob/main/HOST-TEST-REPORT.md){ .ls-meta }
 

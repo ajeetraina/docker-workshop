@@ -1,0 +1,14 @@
+schemaVersion: "1"
+name: web-cloud
+agent: web-tester
+args:
+  namespace:
+    required: true
+    description: Docker Hub name that holds web-tester
+kits:
+  - source: docker.io/${{ env.args.namespace }}/web-tester:1.0.0
+    args:
+      site: example.com
+sandboxOptions:
+  cpus: 2
+  memory: 4g

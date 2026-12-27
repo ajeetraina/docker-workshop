@@ -38,7 +38,7 @@ echo "==> Validating labs"
 docker run --rm -v "$HERE/labs:/labs:ro" "$AUTHORING_IMAGE" npm run --silent validate-lab -- /labs
 
 echo "==> Running playthrough tests"
-docker run --rm -v "$HERE/labs:/labs:ro" -v "$HERE/tests:/tests:ro" -v "$ROOT/docs:/docs:ro" \
+docker run --rm -v "$HERE/labs:/labs:ro" -v "$HERE/tests:/tests:ro" -v "$ROOT/docs:/docs:ro" -v "$ROOT/labspaces:/labspaces:ro" \
   -v "$HERE/generator/expected:/expected:ro" "$AUTHORING_IMAGE" \
   node scripts/run-ts.mjs /tests/playthrough.ts /labs /docs /expected
 

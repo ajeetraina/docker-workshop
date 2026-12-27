@@ -13,7 +13,7 @@ hide:
 
 <span class="ls-badge ls-badge--cloud">301 · Advanced</span>
 
-<p class="ls-lead">Take sandboxes to Docker's cloud: run a Codex agent there, enforce network policy at the edge, add MCP tools, and reproduce it all from one <code>sbxenv.yaml</code>.</p>
+<p class="ls-lead">Take the Playwright sandbox to Docker's cloud: run Claude Code there, block sites with deny rules, share one kit with your team, and run it all from one <code>sbxenv.yaml</code>.</p>
 
 <div class="ls-steps" markdown>
 
@@ -70,7 +70,8 @@ Then open [localhost:3030](http://localhost:3030). Press **Ctrl+C** to stop.
 - The `sbx` CLI, signed in (`sbx login`). macOS: `brew install docker/tap/sbx`
 - `ttyd`. macOS: `brew install ttyd` · Ubuntu/Debian: `sudo apt install ttyd`
 - **Docker Cloud Sandboxes access** (Docker Agentic Platform). Cloud sandboxes **bill while running**; every lesson tears down what it creates.
-- An OpenAI key or account for Codex (`sbx secret set openai --cloud`).
+- An Anthropic key for Claude Code (`sbx secret set anthropic --cloud`).
+- A Docker Hub account you can push to (lessons 5 and 6).
 - Docker Desktop with Model Runner and Docker Agent (last lesson).
 
 [:fontawesome-brands-github: Source](https://github.com/ajeetraina/labspace-docker-sandboxes-301) · [:material-check-decagram: Test report](https://github.com/ajeetraina/labspace-docker-sandboxes-301/blob/main/HOST-TEST-REPORT.md){ .ls-meta }

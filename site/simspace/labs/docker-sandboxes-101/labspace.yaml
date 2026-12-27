@@ -14,9 +14,54 @@ terminals:
   - id: "host"
     title: "Terminal 1"
     icon: "terminal"
+  - id: "term2"
+    title: "Terminal 2"
+    icon: "terminal"
 sections:
-  - title: "101: Run an Agent Safely"
-    contentPath: "pages/lab8/slides/101.md"
+  - title: "What is a sandbox?"
+    contentPath: "pages/01-introduction.md"
     steps:
       - id: "page-01"
-        title: "Run the commands on “101: Run an Agent Safely”"
+        title: "Run the commands on “What is a sandbox?”"
+  - title: "Why agents need a new trust boundary"
+    contentPath: "pages/02-trust-boundary.md"
+  - title: "Run your first AI agent"
+    contentPath: "pages/03-first-agent.md"
+    steps:
+      - id: "page-03"
+        title: "Run the commands on “Run your first AI agent”"
+  - title: "Connect two sandboxes"
+    contentPath: "pages/04-connect-sandboxes.md"
+    steps:
+      - id: "page-04"
+        title: "Run the commands on “Connect two sandboxes”"
+  - title: "Control what your sandbox can reach"
+    contentPath: "pages/05-network-policy.md"
+    steps:
+      - id: "page-05"
+        title: "Run the commands on “Control what your sandbox can reach”"
+  - title: "See the network proxy at work"
+    contentPath: "pages/06-network-proxy.md"
+    steps:
+      - id: "page-06"
+        title: "Run the commands on “See the network proxy at work”"
+  - title: "Network proxy: how it goes out"
+    contentPath: "pages/07-upstream-proxy.md"
+    steps:
+      - id: "page-07"
+        title: "Run the commands on “Network proxy: how it goes out”"
+  - title: "Define and share your environment"
+    contentPath: "pages/08-share-environment.md"
+    steps:
+      - id: "page-08"
+        title: "Run the commands on “Define and share your environment”"
+  - title: "Connect with SSH"
+    contentPath: "pages/09-connect-with-ssh.md"
+    steps:
+      - id: "page-09"
+        title: "Run the commands on “Connect with SSH”"
+  - title: "Clean up and next steps"
+    contentPath: "pages/10-next-steps.md"
+    steps:
+      - id: "page-10"
+        title: "Run the commands on “Clean up and next steps”"

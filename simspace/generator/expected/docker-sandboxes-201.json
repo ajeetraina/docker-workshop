@@ -1,63 +1,364 @@
 [
  {
   "page": 1,
-  "text": "sbx run claude --name claude-playwright --kit sbx/playwright",
+  "text": "sbx run claude ./project --name claude-playwright --kit sbx/playwright",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 1,
-  "text": "sbx exec claude-playwright playwright --version",
+  "text": "sbx exec claude-playwright bash -lc \"playwright --version\"",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 1,
-  "text": "sbx secret set test-reports",
+  "text": "sbx exec claude-playwright bash -lc 'playwright screenshot \"file://$PWD/hello.html\" hello.png'",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
   "page": 1,
+  "text": "ls -l project/hello.png",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 1,
+  "text": "sbx run claude ./project --name claude-playwright --kit sbx/playwright",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "cd project\nls my-playwright",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
+  "text": "cat -n my-playwright/my-playwright.yaml | sed -n '1,18p'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 2,
   "text": "docker buildx build -f my-playwright/my-playwright.yaml -t my-playwright:dev my-playwright/",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
+  "page": 3,
+  "text": "sbx create claude . --kit ./my-playwright --name web-test",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
+  "text": "sbx create claude . --name web-test --kit ./my-playwright --kit-arg site=Example.com",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
   "text": "sbx create claude . --name web-test --kit ./my-playwright --kit-arg site=example.com",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
+  "page": 3,
+  "text": "sbx exec web-test printenv SCREEN",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 3,
   "text": "sbx exec web-test bash -lc \"playwright --version\"",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
-  "text": "sbx exec web-test bash -lc \"playwright screenshot https://example.com page.png\"",
+  "page": 3,
+  "text": "sbx exec web-test bash -lc \"playwright screenshot https://example.com page.png\"\nls -l page.png",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
-  "text": "docker buildx build -f my-playwright/my-playwright.yaml \\\n  --platform linux/amd64,linux/arm64 \\\n  -t YOUR_NAME/my-playwright:1.0.0 --push my-playwright",
+  "page": 3,
+  "text": "sbx exec web-test bash -lc 'playwright screenshot --device \"iPhone 13\" \"file://$PWD/hello.html\" hello.png'\nls -l hello.png",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]
  },
  {
-  "page": 1,
-  "text": "sbx rm --force claude-playwright web-test\nsbx env rm --force\nsbx secret rm test-reports -f\nsbx ls",
+  "page": 3,
+  "text": "sbx exec web-test curl -sS -o /dev/null -w '%{http_code}\\n' https://example.org",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "cat -n my-playwright/my-playwright.yaml | sed -n '20,34p'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx policy ls web-test --wide",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec web-test curl -sS -o /dev/null -w '%{http_code}\\n' https://reports.example.com/v1/reports",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec web-test curl -sS -o /dev/null -w '%{http_code}\\n' -X POST https://reports.example.com/v1/reports",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "cat -n my-playwright/my-playwright.yaml | sed -n '36,53p'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec web-test ls /var/log/sbx-kits",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 4,
+  "text": "sbx exec web-test sh -c 'cat ~/.web-test/settings.json'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "cat -n my-playwright/my-playwright.yaml | sed -n '55,67p'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx secret set test-reports",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx create claude . --name web-report --kit ./my-playwright --kit-arg site=example.com",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx exec web-report printenv REPORT_TOKEN",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 5,
+  "text": "sbx exec web-report sh -c 'curl -sS -o /dev/null -w \"%{http_code}\\n\" -X POST -H \"Authorization: Bearer $REPORT_TOKEN\" https://reports.example.com/v1/reports'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "cat -n my-playwright/my-playwright.yaml | sed -n '69,77p'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "cat my-playwright/take-screenshot/SKILL.md",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "cat my-playwright/context.md",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx exec web-test sh -c 'ls ~/.claude/skills/take-screenshot'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx exec web-test sh -c 'grep -i playwright ~/.claude/CLAUDE.md'",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 6,
+  "text": "sbx run --name web-test",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "cat -n sbxenv.yaml",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx env plan",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx env run",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 7,
+  "text": "sbx env exec -- printenv SCREEN",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "docker login",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "export DOCKERHUB_USER=your-dockerhub-username",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "docker buildx build -f ./my-playwright/my-playwright.yaml --platform linux/amd64,linux/arm64 -t $DOCKERHUB_USER/my-playwright:1.0.0 --push ./my-playwright",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "./kit-tck validate $DOCKERHUB_USER/my-playwright:1.0.0",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "sbx kit sign $DOCKERHUB_USER/my-playwright:1.0.0",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "sbx kit sign --key cosign.key --tlog-upload=false $DOCKERHUB_USER/my-playwright:1.0.0\nsbx kit verify --key cosign.pub $DOCKERHUB_USER/my-playwright:1.0.0",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 8,
+  "text": "# on the consumer's machine\nsbx settings set kit.trustedSigners '[{\"identity\":\"you@example.com\",\"issuer\":\"https://github.com/login/oauth\"}]'\nsbx settings set kit.requireSignature true",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "mkdir -p my-first-kit\ncat > my-first-kit/my-first-kit.yaml <<'EOF'\n# syntax=docker/sandbox-kit:3\nschemaVersion: \"3\"\nkind: mixin\ndisplayName: My first kit\ndescription: Opens example.com for the agent\n\ncapabilities:\n  - type: com.docker.sandbox/network-policy@1\n    config:\n      runtime:\n        allow:\n          - example.com\nEOF",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 9,
+  "text": "docker buildx build -f my-first-kit/my-first-kit.yaml -t my-first-kit:dev my-first-kit/",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 10,
+  "text": "sbx env rm --force",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 10,
+  "text": "sbx rm --force claude-playwright web-test web-report",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 10,
+  "text": "rm -r my-first-kit\nrm -f hello.png page.png",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 10,
+  "text": "sbx secret rm test-reports -f",
+  "output": [
+   "✓ Command accepted. The workshop instructions describe what to expect."
+  ]
+ },
+ {
+  "page": 10,
+  "text": "sbx ls",
   "output": [
    "✓ Command accepted. The workshop instructions describe what to expect."
   ]

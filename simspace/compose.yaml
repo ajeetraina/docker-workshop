@@ -49,4 +49,5 @@ services:
       - ./labs:/labs:ro
       - ./tests:/tests:ro
       - ../docs:/docs:ro
+      - ../labspaces:/labspaces:ro
       - ./generator/expected:/expected:ro

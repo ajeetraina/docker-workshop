@@ -9,9 +9,9 @@ name: Validate Simspace labs
 on:
   push:
     branches: [main]
-    paths: ["simspace/**", "docs/**", "mkdocs.yml", ".github/workflows/simspace.yml"]
+    paths: ["simspace/**", "docs/**", "labspaces/sbx/**", "mkdocs.yml", ".github/workflows/simspace.yml"]
   pull_request:
-    paths: ["simspace/**", "docs/**", "mkdocs.yml", ".github/workflows/simspace.yml"]
+    paths: ["simspace/**", "docs/**", "labspaces/sbx/**", "mkdocs.yml", ".github/workflows/simspace.yml"]
   workflow_dispatch:
 
 permissions:
@@ -45,6 +45,7 @@ jobs:
             -v "$GITHUB_WORKSPACE/simspace/labs:/labs:ro" \
             -v "$GITHUB_WORKSPACE/simspace/tests:/tests:ro" \
             -v "$GITHUB_WORKSPACE/docs:/docs:ro" \
+            -v "$GITHUB_WORKSPACE/labspaces:/labspaces:ro" \
             -v "$GITHUB_WORKSPACE/simspace/generator/expected:/expected:ro" \
             "$AUTHORING_IMAGE" node scripts/run-ts.mjs /tests/playthrough.ts /labs /docs /expected
 

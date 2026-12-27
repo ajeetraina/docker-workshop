@@ -35,7 +35,39 @@ const UNMATCHED = [
 ];
 
 // ---------------------------------------------------------------- nav
-type Page = { titles: string[]; file: string };
+// `file` is relative to docs/, or to the repo root for Labspace lessons (`lab`).
+type Page = { titles: string[]; file: string; lab?: boolean; images?: string[] };
+
+/** Lab lessons are written for a real terminal on the learner's machine. In the
+ *  simulated lab, change only the few sentences where that is not true. */
+function forSimulator(src: string): string {
+  return src
+    .replace(/^> \*\*How this lab works\.\*\*.*\n(?:> .*\n)*/m,
+      "> **How this lab works.** This is a simulated lab. Press **Run** on a command to see it in the\n" +
+      "> terminal. Nothing runs on your machine.\n")
+    .replace(/Use the terminal tabs — they're your own\s+machine, where `sbx` can create microVMs\./,
+      "Use the terminal tabs. They are simulated here.")
+    .replace(/Press \*\*Ctrl\+C\*\* in the terminal where you ran `start-labspace\.sh` to\s+stop[^.]*\.\s*/, "");
+}
+
+/** A Labspace's own lessons (labspaces/sbx/<id>/labspace/), in labspace.yaml order.
+ *  `slides` adds pictures from the visual guide under a lesson's title. */
+function labLessons(track: any): Page[] {
+  const dir = posix.join("labspaces", "sbx", track.labspace, "labspace");
+  const spec = parse(readFileSync(join(repo, dir, "labspace.yaml"), "utf8"));
+  const guide = track.guide ? readFileSync(join(DOCS, track.guide), "utf8") : "";
+  const slides: Record<string, string[]> = track.slides ?? {};
+  const known = new Set(spec.sections.map((s: any) => s.contentPath));
+  for (const k of Object.keys(slides)) if (!known.has(k)) throw new Error(`${track.id}: slides for unknown lesson ${k}`);
+  return spec.sections.map((s: any) => ({
+    titles: [s.title], file: posix.join(dir, s.contentPath), lab: true,
+    images: (slides[s.contentPath] ?? []).map((n) => {
+      const m = guide.match(new RegExp(`!\\[([^\\]]*)\\]\\((images/${n}\\.webp)\\)`));
+      if (!m) throw new Error(`${track.id}: ${n} is not in docs/${track.guide}`);
+      return `![${m[1]}](/${posix.join(posix.dirname(track.guide), m[2])})`;
+    }),
+  }));
+}
 
 function loadNav(): any[] {
   const raw = readFileSync(join(repo, "mkdocs.yml"), "utf8").replace(/!!python\/name:\S*/g, "");
@@ -49,8 +81,6 @@ function findGroup(items: any[], path: string[]): any[] {
     if (!hit) throw new Error(`nav group not found: ${path.join(" > ")}`);
     cur = hit[name];
   }
-  // A track can also be a single page (a leaf in the nav).
-  if (typeof cur === "string") return [{ [path[path.length - 1]]: cur }];
   return cur;
 }
 
@@ -178,6 +208,8 @@ const manifest = parse(readFileSync(join(repo, "simspace", "tracks.yaml"), "utf8
 const tracks = manifest.tracks;
 const forced: { doc: string; first_line: string }[] = manifest.outputs ?? [];
 const forcedUsed = new Set<string>();
+// Blocks that follow a command but are not its output (e.g. a prompt to type).
+const notOutput: { doc: string; first_line: string }[] = manifest.not_outputs ?? [];
 const nav = loadNav();
 
 for (const d of existsSync(OUT) ? readdirSync(OUT) : []) rmSync(join(OUT, d), { recursive: true, force: true });
@@ -187,7 +219,8 @@ const report: string[] = [];
 const pairs: string[] = ["# Command → documented output pairings\n\nGenerated for review: each command below prints this output block, taken verbatim from the docs page.\n"];
 
 tracks.forEach((track: any, ti: number) => {
-  const pages = flatten(findGroup(nav, track.nav), [], track.exclude ?? []);
+  const pages = track.labspace ? labLessons(track) : flatten(findGroup(nav, track.nav), [], track.exclude ?? []);
+  const trackUrl = (p: Page) => (track.labspace ? `${SITE}labspace/${track.labspace}/` : pageUrl(p.file));
   const labDir = join(OUT, track.id);
   const scen: Scen[] = [];
   const sections: any[] = [];
@@ -195,7 +228,10 @@ tracks.forEach((track: any, ti: number) => {
   const usedSlugs = new Set<string>();
 
   pages.forEach((page, pi) => {
-    const src = readFileSync(join(DOCS, page.file), "utf8");
+    const srcPath = page.lab ? page.file : `docs/${page.file}`;
+    let src = readFileSync(join(repo, srcPath), "utf8");
+    if (page.lab) src = forSimulator(src);
+    if (page.images?.length) src = src.replace(/^(# .*\n)/, `$1\n${page.images.join("\n\n")}\n`);
     let lines = convertBlocks(src.replace(/\r\n/g, "\n").split("\n"));
     const blocks = findBlocks(lines);
     // Some pages label terminal transcripts with another language (e.g. `json`
@@ -253,7 +289,8 @@ tracks.forEach((track: any, ti: number) => {
         const nextShell = SHELL.has(next.lang) || (next.lang === "" && looksLikeCommand(next.body));
         const firstLine = next.body.find((l) => l.trim() !== "")?.trim();
         const f = forced.find((x) => x.doc === page.file && x.first_line === firstLine);
-        if (f) { output = next.body; forcedUsed.add(JSON.stringify(f)); }
+        if (notOutput.some((x) => x.doc === page.file && x.first_line === firstLine)) { /* not output */ }
+        else if (f) { output = next.body; forcedUsed.add(JSON.stringify(f)); }
         else if (noHeading && !nextShell && next.lang !== "mermaid") {
           const hint = OUTPUT_HINT.test(between);
           if ((OUTPUT_LANGS.has(next.lang) && (between.trim() === "" || hint)) || (!OUTPUT_LANGS.has(next.lang) && hint))
@@ -261,7 +298,7 @@ tracks.forEach((track: any, ti: number) => {
         }
       }
       if (output) { while (output.length && output[output.length - 1].trim() === "") output = output.slice(0, -1); }
-      if (output) pairs.push(`## ${track.id} — docs/${page.file}\n\nCommand:\n\n\`\`\`\n${text}\n\`\`\`\n\nOutput (${output.length} lines${inlineOut ? ", from the same block in the docs" : ""}):\n\n\`\`\`\n${output.slice(0, 8).join("\n")}${output.length > 8 ? "\n…" : ""}\n\`\`\`\n`);
+      if (output) pairs.push(`## ${track.id} — ${srcPath}\n\nCommand:\n\n\`\`\`\n${text}\n\`\`\`\n\nOutput (${output.length} lines${inlineOut ? ", from the same block in the docs" : ""}):\n\n\`\`\`\n${output.slice(0, 8).join("\n")}${output.length > 8 ? "\n…" : ""}\n\`\`\`\n`);
 
       const lang = b.lang === "powershell" || b.lang === "pwsh" || b.lang === "ps1" || b.lang === "ps" ? "console" : "bash";
       const newLines = [fenceLine(lang), ...bodyLines(cmdBody), close];
@@ -338,18 +375,19 @@ tracks.forEach((track: any, ti: number) => {
     });
 
     let md = finalLines.join("\n").replace(/\$\$/g, "\\$\\$");
-    const header = [`<!-- Generated from docs/${page.file} by simspace/generator/generate.ts. Edit the docs page, not this file. -->`, ""];
+    const header = [`<!-- Generated from ${srcPath} by simspace/generator/generate.ts. Edit the ${page.lab ? "lesson" : "docs page"}, not this file. -->`, ""];
     if (pi === 0) {
       header.push(
         "> [!IMPORTANT]",
-        `> **This lab follows the [${track.title}](${pageUrl(page.file)}) Labspace track.** ` +
+        `> **This lab follows the [${track.title}](${trackUrl(page)}) Labspace track.** ` +
           "Commands run in the browser, not on your machine, and print the output shown in the workshop " +
-          "instructions. To run them on your own machine, follow the Labspace track.",
+          "instructions. To run them on your own machine, follow the Labspace track." +
+          (track.guide ? ` Prefer pictures? See the [visual guide](${pageUrl(track.guide)}).` : ""),
         "",
       );
     }
     md = header.join("\n") + "\n" + md;
-    const contentPath = `pages/${page.file}`;
+    const contentPath = `pages/${page.lab ? posix.basename(page.file) : page.file}`;
     mkdirSync(dirname(join(labDir, contentPath)), { recursive: true });
     writeFileSync(join(labDir, contentPath), md.endsWith("\n") ? md : md + "\n");
 
@@ -455,7 +493,10 @@ tracks.forEach((track: any, ti: number) => {
       order: ti + 1,
     },
     simulator: "simulator.yaml",
-    terminals: [{ id: "host", title: "Terminal 1", icon: "terminal" }],
+    terminals: [
+      { id: "host", title: "Terminal 1", icon: "terminal" },
+      ...(track.labspace ? [{ id: "term2", title: "Terminal 2", icon: "terminal" }] : []),
+    ],
     sections,
   };
   const banner = "# GENERATED by simspace/generator/generate.ts from ../../../docs — do not edit by hand.\n";

@@ -2,20 +2,18 @@
 # This lab creates real (billed) cloud sandboxes; every one is removed by the
 # lessons themselves and again by cleanup below.
 substitute:
-  - run: sbx attach codex-demo --cloud
-    with: sbx ls --cloud | grep -E 'SANDBOX|codex-demo'
+  - run: sbx attach web-demo --cloud
+    with: sbx ls --cloud | grep -E 'SANDBOX|web-demo'
     reason: attach opens an interactive agent session; the test checks the sandbox is up instead.
-  - run: sbx env run dhi-mixin
-    with: sbx env create --force dhi-mixin
-    reason: env run asks for approval and attaches the agent; env create --force applies the same file without attaching.
-  - run: sbx env plan dhi-mixin
-    with: export OPENAI_API_KEY=sk-test-not-real GITHUB_TOKEN=ghp-test-not-real; sbx env plan dhi-mixin
-    reason: "the lesson exports the learner's real keys first (a no-test block); the test exports dummy values, so the sandbox is created with sandbox-scoped dummy secrets and Codex is never called."
+  - run: export DOCKERHUB_USER=your-dockerhub-username
+    with: export DOCKERHUB_USER=ajeetraina777
+    reason: the learner puts their own namespace here; the test pushes to the workshop's test namespace.
+  - run: sbx --cloud env create
+    with: sbx --cloud env create --force --env-arg namespace=$DOCKERHUB_USER --ttl 1h --on-timeout delete cloud/sbxenv.yaml
+    reason: env create asks for approval; --force applies the same file.
+  - run: sbx --cloud env rm
+    with: sbx --cloud env rm --force --env-arg namespace=$DOCKERHUB_USER cloud/sbxenv.yaml
+    reason: env rm asks for approval; --force removes the same environment.
 cleanup:
-  - sbx rm --force my-project-cloud codex-demo codex-dhi-demo --cloud >/dev/null 2>&1 || true
-  - sbx env rm --force dhi-mixin >/dev/null 2>&1 || true
-  - sbx rm --force my-project codex-dhi-demo >/dev/null 2>&1 || true
-expect_fail:
-  - run: sbx policy init balanced --sandbox codex-dhi-demo --cloud
-    error: "network policy is in Docker governance"
-    reason: "the test account's network policy is managed by Docker governance; the lesson says this step is then refused and to skip to the deny rules (which still apply). Without governance it succeeds."
+  - sbx rm --force web-test-cloud web-demo web-cloud --cloud >/dev/null 2>&1 || true
+  - sbx rm --force web-test >/dev/null 2>&1 || true

@@ -13,61 +13,147 @@ defaults:
       - "Use the Run buttons in the instructions, or type a command exactly as shown."
     exit: 127
 scenarios:
-  - id: "c8"
+  - id: "c55"
     when:
       command:
-        - "docker"
-        - "buildx"
-        - "build"
+        - "mkdir"
       args:
-        "0": "\\\n"
-        "1": "\\\n"
-        --f: "my-playwright/my-playwright.yaml"
-        --platform: "linux/amd64,linux/arm64"
-        --t: "YOUR_NAME/my-playwright:1.0.0"
-        --push: "my-playwright"
+        "0": ">"
+        "1": "my-first-kit/my-first-kit.yaml"
+        "2": "<<EOF\n#"
+        "3": "syntax=docker/sandbox-kit:3
+
+          schemaVersion:"
+        "4": "3\nkind:"
+        "5": "mixin\ndisplayName:"
+        "6": "My"
+        "7": "first"
+        "8": "kit\ndescription:"
+        "9": "Opens"
+        "10": "example.com"
+        "11": "for"
+        "12": "the"
+        "13": "agent\n\ncapabilities:\n"
+        "14": "-"
+        "15": "type:"
+        "16": "com.docker.sandbox/network-policy@1\n"
+        "17": "config:\n"
+        "18": "runtime:\n"
+        "19": "allow:\n"
+        "20": "-"
+        "21": "example.com\nEOF"
+        --p: "my-first-kit\ncat"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c13"
+        page: 9
+  - id: "c25"
     when:
       command:
         - "sbx"
-        - "rm"
+        - "exec"
+        - "web-test"
+        - "curl"
       args:
-        "0": "web-test\nsbx"
-        "1": "env"
-        "2": "rm"
-        "3": "rm"
-        "4": "test-reports"
-        --force: "claude-playwright"
-        "--force\nsbx": "secret"
-        "--f\nsbx": "ls"
+        "0": "https://reports.example.com/v1/reports"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
+        --X: "POST"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-    completes: "page-01"
-  - id: "c9"
+        page: 4
+  - id: "c49"
+    when:
+      command:
+        - "sbx"
+        - "kit"
+        - "sign"
+      args:
+        "0": "$DOCKERHUB_USER/my-playwright:1.0.0
+
+          sbx"
+        "1": "kit"
+        "2": "verify"
+        "3": "$DOCKERHUB_USER/my-playwright:1.0.0"
+        --key: "cosign.pub"
+        --tlog-upload: "false"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+  - id: "c46"
     when:
       command:
         - "docker"
         - "buildx"
         - "build"
       args:
-        --f: "my-playwright/my-playwright.yaml"
+        --f: "./my-playwright/my-playwright.yaml"
         --platform: "linux/amd64,linux/arm64"
-        --t: "YOUR_NAME/my-playwright:1.0.0"
-        --push: "my-playwright"
+        --t: "$DOCKERHUB_USER/my-playwright:1.0.0"
+        --push: "./my-playwright"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c5"
+        page: 8
+  - id: "c21"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-test"
+        - "curl"
+      args:
+        "0": "https://example.org"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+    completes: "page-03"
+  - id: "c24"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-test"
+        - "curl"
+      args:
+        "0": "https://reports.example.com/v1/reports"
+        --sS: true
+        --o: "/dev/null"
+        --w: "%{http_code}\\n"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c11"
+    when:
+      command:
+        - "sbx"
+        - "create"
+        - "claude"
+        - "."
+      args:
+        --name: "web-test"
+        --kit: "./my-playwright"
+        --kit-arg: "site=Example.com"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c12"
     when:
       command:
         - "sbx"
@@ -82,8 +168,291 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
+        page: 3
+  - id: "c31"
+    when:
+      command:
+        - "sbx"
+        - "create"
+        - "claude"
+        - "."
+      args:
+        --name: "web-report"
+        --kit: "./my-playwright"
+        --kit-arg: "site=example.com"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+  - id: "c1-p1-2"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
         page: 1
-  - id: "c4"
+        seq.c1: "1:1"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+    completes: "page-01"
+  - id: "c1-p1"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 1
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c1-at0-any"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 0
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c1-at2-any"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 2
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c1-at3-any"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 3
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c1-at4-any"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 4
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c1-at5-any"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 5
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c1-at6-any"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 6
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c1-at7-any"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 7
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c1-at8-any"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 8
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c1-at9-any"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 9
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c1-at10-any"
+    when:
+      command:
+        - "sbx"
+        - "run"
+        - "claude"
+        - "./project"
+      args:
+        --name: "claude-playwright"
+        --kit: "sbx/playwright"
+      state:
+        page: 10
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+        seq.c1: "1:1"
+  - id: "c10"
+    when:
+      command:
+        - "sbx"
+        - "create"
+        - "claude"
+        - "."
+      args:
+        --kit: "./my-playwright"
+        --name: "web-test"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c15"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-test"
+        - "bash"
+      args:
+        --lc: "playwright screenshot https://example.com page.png
+
+          ls"
+        --l: "page.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c18"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-test"
+        - "bash"
+      args:
+        --lc: "playwright screenshot --device \"iPhone 13\" \"file://$PWD/hello.html\" hello.png
+
+          ls"
+        --l: "hello.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c9"
     when:
       command:
         - "docker"
@@ -97,22 +466,133 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c1"
+        page: 2
+    completes: "page-02"
+  - id: "c69"
+    when:
+      command:
+        - "docker"
+        - "buildx"
+        - "build"
+      args:
+        "0": "my-first-kit/"
+        --f: "my-first-kit/my-first-kit.yaml"
+        --t: "my-first-kit:dev"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 9
+    completes: "page-09"
+  - id: "c50"
     when:
       command:
         - "sbx"
-        - "run"
-        - "claude"
+        - "kit"
+        - "sign"
       args:
-        --name: "claude-playwright"
-        --kit: "sbx/playwright"
+        "0": "$DOCKERHUB_USER/my-playwright:1.0.0"
+        --key: "cosign.key"
+        --tlog-upload: "false"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+  - id: "c8"
+    when:
+      command:
+        - "cat"
+      args:
+        "0": "|"
+        "1": "sed"
+        --n: "1,18p"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 2
+  - id: "c22"
+    when:
+      command:
+        - "cat"
+      args:
+        "0": "|"
+        "1": "sed"
+        --n: "20,34p"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c26"
+    when:
+      command:
+        - "cat"
+      args:
+        "0": "|"
+        "1": "sed"
+        --n: "36,53p"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c29"
+    when:
+      command:
+        - "cat"
+      args:
+        "0": "|"
+        "1": "sed"
+        --n: "55,67p"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+  - id: "c34"
+    when:
+      command:
+        - "cat"
+      args:
+        "0": "|"
+        "1": "sed"
+        --n: "69,77p"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c2"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-playwright"
+        - "bash"
+      args:
+        --lc: "playwright --version"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
         page: 1
-  - id: "c6"
+  - id: "c3"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "claude-playwright"
+        - "bash"
+      args:
+        --lc: "playwright screenshot \"file://$PWD/hello.html\" hello.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 1
+  - id: "c14"
     when:
       command:
         - "sbx"
@@ -125,8 +605,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c7"
+        page: 3
+  - id: "c16"
     when:
       command:
         - "sbx"
@@ -139,22 +619,215 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c2"
+        page: 3
+  - id: "c19"
     when:
       command:
         - "sbx"
         - "exec"
-        - "claude-playwright"
-        - "playwright"
+        - "web-test"
+        - "bash"
       args:
-        --version: true
+        --lc: "playwright screenshot --device \"iPhone 13\" \"file://$PWD/hello.html\" hello.png"
     then:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c16"
+        page: 3
+  - id: "c28"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-test"
+        - "sh"
+      args:
+        --c: "cat ~/.web-test/settings.json"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+    completes: "page-04"
+  - id: "c33"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-report"
+        - "sh"
+      args:
+        --c: "curl -sS -o /dev/null -w \"%{http_code}\\n\" -X POST -H \"Authorization: Bearer $REPORT_TOKEN\" https://reports.example.com/v1/reports"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+    completes: "page-05"
+  - id: "c37"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-test"
+        - "sh"
+      args:
+        --c: "ls ~/.claude/skills/take-screenshot"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c38"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-test"
+        - "sh"
+      args:
+        --c: "grep -i playwright ~/.claude/CLAUDE.md"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c43"
+    when:
+      command:
+        - "sbx"
+        - "env"
+        - "exec"
+      args:
+        "0": "SCREEN"
+        --: "printenv"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+    completes: "page-07"
+  - id: "c51"
+    when:
+      command:
+        - "sbx"
+        - "kit"
+        - "verify"
+      args:
+        "0": "$DOCKERHUB_USER/my-playwright:1.0.0"
+        --key: "cosign.pub"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+  - id: "c71"
+    when:
+      command:
+        - "sbx"
+        - "rm"
+      args:
+        "0": "web-test"
+        "1": "web-report"
+        --force: "claude-playwright"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 10
+  - id: "c72"
+    when:
+      command:
+        - "rm"
+      args:
+        "0": "page.png"
+        --r: "my-first-kit\nrm"
+        --f: "hello.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 10
+  - id: "c13"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-test"
+        - "printenv"
+        - "SCREEN"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c27"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-test"
+        - "ls"
+        - "/var/log/sbx-kits"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c32"
+    when:
+      command:
+        - "sbx"
+        - "exec"
+        - "web-report"
+        - "printenv"
+        - "REPORT_TOKEN"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 5
+  - id: "c53"
+    when:
+      command:
+        - "sbx"
+        - "settings"
+        - "set"
+        - "kit.trustedSigners"
+        - "[{\"identity\":\"you@example.com\",\"issuer\":\"https://github.com/login/oauth\"}]"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+  - id: "c54"
+    when:
+      command:
+        - "sbx"
+        - "settings"
+        - "set"
+        - "kit.requireSignature"
+        - "true"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+  - id: "c23"
+    when:
+      command:
+        - "sbx"
+        - "policy"
+        - "ls"
+        - "web-test"
+      args:
+        --wide: true
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 4
+  - id: "c75"
     when:
       command:
         - "sbx"
@@ -167,21 +840,8 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c14"
-    when:
-      command:
-        - "sbx"
-        - "rm"
-      args:
-        "0": "web-test"
-        --force: "claude-playwright"
-    then:
-      output:
-        - "✓ Command accepted. The workshop instructions describe what to expect."
-      state:
-        page: 1
-  - id: "c3"
+        page: 10
+  - id: "c30"
     when:
       command:
         - "sbx"
@@ -192,8 +852,49 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c15"
+        page: 5
+  - id: "c48"
+    when:
+      command:
+        - "sbx"
+        - "kit"
+        - "sign"
+        - "$DOCKERHUB_USER/my-playwright:1.0.0"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+  - id: "c52"
+    when:
+      command:
+        - "#"
+        - "on"
+        - "the"
+        - "consumers machine
+
+          sbx settings set kit.trustedSigners [{identity:you@example.com,issuer:https://github.com/login/oauth}]
+
+          sbx settings set kit.requireSignature true"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+    completes: "page-08"
+  - id: "c57"
+    when:
+      command:
+        - "cat"
+        - ">"
+        - "my-first-kit/my-first-kit.yaml"
+        - "<<EOF"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 9
+  - id: "c70"
     when:
       command:
         - "sbx"
@@ -205,8 +906,203 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
+        page: 10
+  - id: "c39"
+    when:
+      command:
+        - "sbx"
+        - "run"
+      args:
+        --name: "web-test"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+    completes: "page-06"
+  - id: "c74"
+    when:
+      command:
+        - "rm"
+      args:
+        "0": "page.png"
+        --f: "hello.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 10
+  - id: "c5"
+    when:
+      command:
+        - "cd"
+        - "project\nls"
+        - "my-playwright"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 2
+  - id: "c41"
+    when:
+      command:
+        - "sbx"
+        - "env"
+        - "plan"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c42"
+    when:
+      command:
+        - "sbx"
+        - "env"
+        - "run"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c47"
+    when:
+      command:
+        - "./kit-tck"
+        - "validate"
+        - "$DOCKERHUB_USER/my-playwright:1.0.0"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+  - id: "c4"
+    when:
+      command:
+        - "ls"
+      args:
+        --l: "project/hello.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
         page: 1
   - id: "c17"
+    when:
+      command:
+        - "ls"
+      args:
+        --l: "page.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c20"
+    when:
+      command:
+        - "ls"
+      args:
+        --l: "hello.png"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 3
+  - id: "c40"
+    when:
+      command:
+        - "cat"
+      args:
+        --n: "sbxenv.yaml"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 7
+  - id: "c56"
+    when:
+      command:
+        - "mkdir"
+      args:
+        --p: "my-first-kit"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 9
+  - id: "c73"
+    when:
+      command:
+        - "rm"
+      args:
+        --r: "my-first-kit"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 10
+  - id: "c6"
+    when:
+      command:
+        - "cd"
+        - "project"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 2
+  - id: "c7"
+    when:
+      command:
+        - "ls"
+        - "my-playwright"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 2
+  - id: "c35"
+    when:
+      command:
+        - "cat"
+        - "my-playwright/take-screenshot/SKILL.md"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c36"
+    when:
+      command:
+        - "cat"
+        - "my-playwright/context.md"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 6
+  - id: "c44"
+    when:
+      command:
+        - "docker"
+        - "login"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+  - id: "c45"
+    when:
+      command:
+        - "export"
+        - "DOCKERHUB_USER=your-dockerhub-username"
+    then:
+      output:
+        - "✓ Command accepted. The workshop instructions describe what to expect."
+      state:
+        page: 8
+  - id: "c76"
     when:
       command:
         - "sbx"
@@ -215,31 +1111,115 @@ scenarios:
       output:
         - "✓ Command accepted. The workshop instructions describe what to expect."
       state:
-        page: 1
-  - id: "c10"
+        page: 10
+    completes: "page-10"
+  - id: "c61"
     when:
       command:
-        - "docker"
-        - "buildx"
-        - "build"
+        - "description:"
+        - "Opens"
+        - "example.com"
+        - "for"
+        - "the"
+        - "agent"
     then:
       stderr:
         - "simspace: this line is only part of a multi-line command in the instructions."
         - "Use the Run button on its code block to run the whole command."
       exit: 1
-  - id: "c11"
+  - id: "c60"
     when:
       command:
-        - "--platform"
+        - "displayName:"
+        - "My"
+        - "first"
+        - "kit"
     then:
       stderr:
         - "simspace: this line is only part of a multi-line command in the instructions."
         - "Use the Run button on its code block to run the whole command."
       exit: 1
-  - id: "c12"
+  - id: "c63"
     when:
       command:
-        - "-t"
+        - "-"
+        - "type:"
+        - "com.docker.sandbox/network-policy@1"
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1
+  - id: "c58"
+    when:
+      command:
+        - "schemaVersion:"
+        - "3"
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1
+  - id: "c59"
+    when:
+      command:
+        - "kind:"
+        - "mixin"
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1
+  - id: "c67"
+    when:
+      command:
+        - "-"
+        - "example.com"
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1
+  - id: "c62"
+    when:
+      command:
+        - "capabilities:"
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1
+  - id: "c64"
+    when:
+      command:
+        - "config:"
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1
+  - id: "c65"
+    when:
+      command:
+        - "runtime:"
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1
+  - id: "c66"
+    when:
+      command:
+        - "allow:"
+    then:
+      stderr:
+        - "simspace: this line is only part of a multi-line command in the instructions."
+        - "Use the Run button on its code block to run the whole command."
+      exit: 1
+  - id: "c68"
+    when:
+      command:
+        - "EOF"
     then:
       stderr:
         - "simspace: this line is only part of a multi-line command in the instructions."
